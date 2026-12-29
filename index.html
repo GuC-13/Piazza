@@ -33,6 +33,7 @@ p{margin:0}
 .wahl{display:flex;background:var(--bg);border-radius:12px;padding:4px;margin:10px 0;position:relative;z-index:1}
 .wahl button{flex:1;text-align:center;min-height:44px;border-radius:9px;font-weight:600}
 .wahl [aria-pressed=true]{background:var(--h);color:#fff}
+.zahl{background:var(--akz);color:var(--bg);border-radius:9px;padding:0 6px;font-size:12px}
 .rund{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--h2);color:var(--ht)}
 .rund svg,.knopf svg,nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .weiter{display:flex;gap:12px;align-items:center;width:100%;background:var(--h);color:#fff;padding:14px 16px}
@@ -97,6 +98,15 @@ nav svg{display:block;margin:0 auto 2px}nav a[aria-current]{color:var(--ht);font
 .karte{background:var(--h2);border-radius:18px;padding:28px 18px;min-height:230px;display:grid;place-content:center;gap:14px;text-align:center}
 .zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.zahlen button{background:var(--fl);border-radius:10px;padding:10px;text-align:center;min-height:60px}.zahlen b{display:block;font-size:20px}
 .zw{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--li)}
+.lue{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--akz)}
+.tab{overflow-x:auto;margin:0 0 16px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--li);vertical-align:baseline}.vt th{width:42%}th{font-weight:500;color:var(--ink2);font-size:15px}td{font:600 17px/1.35 "Noto Serif",Georgia,serif}td button{min-height:36px;font:inherit}.eng th,.eng td{font-size:14.5px;padding-right:7px}
+.bau{min-height:62px;border-bottom:2px solid var(--li);display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px;align-content:flex-start}.steine{display:flex;flex-wrap:wrap;gap:8px}
+.bau button,.steine button{min-height:46px;padding:8px 14px;border-radius:10px;background:var(--fl);border:1px solid var(--li);font:600 18px "Noto Serif",Georgia,serif}.bau button{background:var(--h2)}.steine button:disabled{opacity:.25}
+.niv{font:700 52px/1.15 "Noto Serif",Georgia,serif;color:var(--ht)}
+.leiter,.tage{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px 0 10px;text-align:center;font-size:14px;color:var(--ink2)}.leiter i{display:block;height:12px;border-radius:3px;margin-bottom:4px;background:linear-gradient(90deg,var(--gut) var(--f),var(--li) var(--f))}
+.tage{grid-template-columns:repeat(7,1fr)}.tage i{display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 4px;border:2px solid var(--li)}.tage i.an{background:var(--gut);border-color:var(--gut)}
+.mass{padding:10px 0}.mass .balken{margin-top:6px;border-radius:3px;overflow:hidden}.mass .balken i{background:var(--gut)}
+.standz{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:var(--h2);color:var(--ink)}.standz span{flex:1}.standz b{display:block}
 .hinw{background:var(--sky2);padding:12px 14px;border-radius:10px;font-size:15px}
 .ab{margin-top:26px}
 details{border-bottom:1px solid var(--li)}summary{font:700 19px/1.2 "Noto Serif",Georgia,serif;padding:16px 0;cursor:pointer}details[open]{padding-bottom:16px}
@@ -1237,6 +1247,709 @@ querer | wollen | yo quiero | tú quieres | usted quiere | nosotros queremos
 poder | können, dürfen | yo puedo | tú puedes | usted puede | nosotros podemos
 ir | gehen | yo voy | tú vas | usted va | nosotros vamos
 </script>
+<!-- Grammatik: # id | Titel | Stufe | Suchwörter | & Erklärung | | Tabellenzeile ; Zelle | * Beispiel | ? Lücke | richtig | falsch -->
+<script type="text/plain" id="d-gram-it">
+# artikel | Der, die, das | A1 | Artikel il la lo un una
+& Italienisch kennt nur männlich und weiblich. Wörter auf -o sind meist männlich, Wörter auf -a meist weiblich.
+| ; der/die/das ; ein/eine
+| männlich ; il treno ; un treno
+| männlich vor s + Mitlaut, z, gn, ps ; lo zaino ; uno zaino
+| weiblich ; la casa ; una casa
+| vor Selbstlaut ; l'amico, l'amica ; un amico, un'amica
+* Il treno è in ritardo. = Der Zug hat Verspätung.
+* Lo zaino è nero. = Der Rucksack ist schwarz.
+? ___ casa è grande. (Das Haus ist gross.) | La | Il | Lo
+? ___ treno parte adesso. (Der Zug fährt jetzt.) | Il | La | Lo
+? ___ zaino è nuovo. (Der Rucksack ist neu.) | Lo | Il | La
+? Vorrei ___ birra. (Ich hätte gern ein Bier.) | una | un | uno
+# mehrzahl | Mehrzahl | A1 | Plural Artikel i le gli
+& Die Mehrzahl hat kein -s. Der letzte Buchstabe ändert sich, und der Artikel auch.
+| Einzahl ; Mehrzahl
+| il libro ; i libri
+| la casa ; le case
+| il cane, la notte ; i cani, le notti
+| lo zaino, l'amico ; gli zaini, gli amici
+| il caffè, la città ; i caffè, le città
+& Wörter mit Akzent am Ende bleiben gleich.
+* Due birre e due caffè, per favore. = Zwei Bier und zwei Kaffee, bitte.
+? due ___ (zwei Häuser) | case | casi | casa
+? tre ___ (drei Bücher) | libri | libre | libro
+? due ___ (zwei Nächte) | notti | notte | notta
+? ___ amici sono qui. (Die Freunde sind hier.) | Gli | I | Le
+# praesens | Verben in der Gegenwart | A1 | Präsens Konjugation konjugieren presente -are -ere -ire Zeitform
+& Du nimmst die Grundform, streichst -are, -ere oder -ire und hängst die Endung der Person an.
+| ; parlare ; prendere ; dormire
+| io ; parlo ; prendo ; dormo
+| tu ; parli ; prendi ; dormi
+| lui, lei, Lei ; parla ; prende ; dorme
+| noi ; parliamo ; prendiamo ; dormiamo
+| voi ; parlate ; prendete ; dormite
+| loro ; parlano ; prendono ; dormono
+& Einige Verben auf -ire schieben -isc- ein: capisco, capisci, capisce, capiamo, capite, capiscono.
+& Das Fürwort lässt man meist weg: «Parlo italiano» genügt.
+* Prendo un caffè. = Ich nehme einen Kaffee.
+* Dove abiti? = Wo wohnst du?
+? Io ___ a Basilea. (abitare) | abito | abita | abiti
+? Tu ___ italiano? (parlare) | parli | parla | parlo
+? Noi ___ il treno. (prendere) | prendiamo | prendono | prendete
+? Loro non ___. (capire) | capiscono | capisce | capite
+# sein | Sein, haben, es gibt | A1 | essere avere c'è ci sono
+& «Essere» heisst sein, «avere» heisst haben. Beide sind unregelmässig, du brauchst sie ständig.
+| ; essere ; avere
+| io ; sono ; ho
+| tu ; sei ; hai
+| lui, lei, Lei ; è ; ha
+| noi ; siamo ; abbiamo
+| voi ; siete ; avete
+| loro ; sono ; hanno
+& «Es gibt» heisst «c'è» bei einer Sache und «ci sono» bei mehreren.
+& Beim Alter, bei Hunger und Durst steht «avere»: Ho trent'anni. Ho fame. Ho sete.
+* C'è un bagno qui? = Gibt es hier eine Toilette?
+* Ci sono due treni. = Es gibt zwei Züge.
+? Io ___ svizzero. (Ich bin Schweizer.) | sono | ho | è
+? ___ due farmacie. (Es gibt zwei Apotheken.) | Ci sono | C'è | Sono ci
+? Lena ___ trent'anni. (Lena ist dreissig.) | ha | è | sono
+? Noi ___ stanchi. (Wir sind müde.) | siamo | abbiamo | sono
+# adjektiv | Eigenschaften | A1 | Adjektiv Farben Endung Übereinstimmung
+& Das Eigenschaftswort richtet sich nach dem Hauptwort und steht meist dahinter.
+| ; Einzahl ; Mehrzahl
+| männlich ; il vino rosso ; i vini rossi
+| weiblich ; la casa rossa ; le case rosse
+| auf -e ; il cane grande ; i cani grandi
+& Kurze, häufige Wörter wie bello, buono, grande, piccolo stehen oft davor: una bella serata.
+* La borsa è nera. = Die Tasche ist schwarz.
+? La casa è ___. (alt) | vecchia | vecchio | vecchie
+? I pomodori sono ___. (rot) | rossi | rosso | rosse
+? due birre ___ (gross) | grandi | grande | grando
+? un vino ___ (weiss) | bianco | bianca | bianchi
+# fragen | Fragen und verneinen | A1 | Fragewörter nicht kein non dove quando
+& Eine Frage hat dieselbe Wortstellung wie der Satz, nur die Stimme geht nach oben. «Nicht» und «kein» heissen beide «non» und stehen vor dem Verb.
+| che cosa? ; was?
+| chi? ; wer?
+| dove? ; wo, wohin?
+| quando? ; wann?
+| come? ; wie?
+| perché? ; warum?
+| quanto? ; wie viel?
+| quale? ; welcher?
+& Mit «niente» (nichts), «mai» (nie) und «nessuno» (niemand) nach dem Verb bleibt «non» trotzdem stehen.
+* Non ho tempo. = Ich habe keine Zeit.
+* Non capisco niente. = Ich verstehe nichts.
+? ___ è il bagno? (Wo ist die Toilette?) | Dov' | Quand' | Com'
+? ___ parte il treno? (Wann fährt der Zug?) | Quando | Dove | Chi
+? ___ capisco. (Ich verstehe nicht.) | Non | No | Niente
+? Non bevo ___ vino. (Ich trinke nie Wein.) | mai | nessuno | no
+# besitz | Mein, dein, sein | A1 | Possessiv mio tuo suo Besitz
+& Vor dem Besitzwort steht meist der Artikel. Es richtet sich nach der Sache, nicht nach der Person.
+| ; männlich ; weiblich ; Mehrzahl
+| mein ; il mio ; la mia ; i miei, le mie
+| dein ; il tuo ; la tua ; i tuoi, le tue
+| sein, ihr, Ihr ; il suo ; la sua ; i suoi, le sue
+| unser ; il nostro ; la nostra ; i nostri, le nostre
+& Bei Familie in der Einzahl fällt der Artikel weg: mia madre, tuo fratello.
+* Ecco il mio passaporto. = Hier ist mein Pass.
+? Dov'è ___ borsa? (meine) | la mia | il mio | mia
+? ___ madre abita a Roma. (meine) | Mia | La mia | Mio
+? Qual è ___ numero? (deine) | il tuo | la tua | i tuoi
+? ___ amici sono simpatici. (unsere) | I nostri | Le nostre | Il nostro
+# moegen | Mögen: mi piace | A1 | piacere gefallen gern
+& «Mi piace» heisst wörtlich «mir gefällt». Bei einer Sache oder einem Verb steht «piace», bei mehreren Sachen «piacciono».
+| mi piace ; ich mag
+| ti piace ; du magst
+| gli piace, le piace ; er mag, sie mag
+| Le piace ; Sie mögen
+| ci piace ; wir mögen
+| vi piace ; ihr mögt
+* Mi piace il caffè. = Ich mag Kaffee.
+* Mi piacciono le montagne. = Ich mag die Berge.
+* Non mi piace cucinare. = Ich koche nicht gern.
+? Mi ___ il gelato. | piace | piacciono | piaccio
+? Mi ___ le fragole. (Ich mag Erdbeeren.) | piacciono | piace | piaci
+? ___ piace ballare? (Tanzt du gern?) | Ti | Tu | Tuo
+? Ci piace ___. (Wir reisen gern.) | viaggiare | viaggiamo | viaggio
+# praeposition | In, zu, von, bei | A2 | Präpositionen a in da di su al del nel
+& Diese kleinen Wörter verschmelzen mit dem Artikel.
+| ; il ; lo ; la ; l' ; i ; gli ; le
+| a ; al ; allo ; alla ; all' ; ai ; agli ; alle
+| da ; dal ; dallo ; dalla ; dall' ; dai ; dagli ; dalle
+| di ; del ; dello ; della ; dell' ; dei ; degli ; delle
+| in ; nel ; nello ; nella ; nell' ; nei ; negli ; nelle
+| su ; sul ; sullo ; sulla ; sull' ; sui ; sugli ; sulle
+& Städte: «a Roma». Länder: «in Italia». Zu einer Person: «dal medico». Seit: «da due giorni».
+* Vado al mercato. = Ich gehe auf den Markt.
+* Il libro è sulla sedia. = Das Buch ist auf dem Stuhl.
+? Abito ___ Roma. | a | in | al
+? Vado ___ Italia. | in | a | alla
+? Andiamo ___ mercato. | al | alla | a
+? Lena va ___ medico. (zum Arzt) | dal | nel | del
+# perfekt | Vergangenheit: ho mangiato | A2 | Perfekt passato prossimo Zeitform gestern Partizip
+& Für einmalige, abgeschlossene Ereignisse. Gebildet wie das deutsche Perfekt: haben oder sein + Partizip.
+| -are ; -ato ; parlare, parlato
+| -ere ; -uto ; avere, avuto
+| -ire ; -ito ; dormire, dormito
+& Häufig unregelmässig: fatto (gemacht), detto (gesagt), preso (genommen), visto (gesehen), scritto (geschrieben), letto (gelesen).
+& Mit «essere» stehen vor allem Verben der Bewegung und der Veränderung. Dann passt sich das Ende an: Marco è andato, Lena è andata, siamo andati.
+* Ieri ho mangiato una pizza. = Gestern habe ich eine Pizza gegessen.
+* Siamo arrivati alle otto. = Wir sind um acht angekommen.
+? Ieri ___ un libro. (Ich habe gekauft.) | ho comprato | sono comprato | ho compro
+? Lena ___ a casa. (ist gegangen) | è andata | ha andato | è andato
+? Hai ___ Marco? (gesehen) | visto | veduta | vedere
+? Che cosa hai ___? (gemacht) | fatto | faciuto | fare
+# imperfekt | Früher und Umstände: era | A2 | Imperfekt imperfetto Zeitform früher Gewohnheit
+& Für Gewohnheiten von früher, Beschreibungen und das, was gerade im Gang war. Das «passato prossimo» erzählt, was dann passierte.
+| ; parlare ; avere ; essere
+| io ; parlavo ; avevo ; ero
+| tu ; parlavi ; avevi ; eri
+| lui, lei, Lei ; parlava ; aveva ; era
+| noi ; parlavamo ; avevamo ; eravamo
+| voi ; parlavate ; avevate ; eravate
+| loro ; parlavano ; avevano ; erano
+* Da bambino abitavo a Berna. = Als Kind wohnte ich in Bern.
+* Dormivo quando hai chiamato. = Ich schlief, als du angerufen hast.
+? Da bambina ___ sempre al mare. (ich ging) | andavo | sono andata | andrò
+? ___ le otto e pioveva. (Es war acht Uhr.) | Erano | Sono stati | Saranno
+? Mentre mangiavo, ___ il telefono. (klingelte einmal) | ha suonato | suonava | suona
+? Noi ___ un cane. (Früher hatten wir) | avevamo | abbiamo | avremo
+# pronomen | Ihn, sie, es, mir, dir | A2 | Pronomen lo la li le mi ti gli Objekt
+& Kurze Fürwörter stehen vor dem Verb. Bei der Grundform hängen sie hinten an.
+| ; wen? was? ; wem?
+| ich ; mi ; mi
+| du ; ti ; ti
+| er, es ; lo ; gli
+| sie ; la ; le
+| Sie ; La ; Le
+| wir ; ci ; ci
+| ihr ; vi ; vi
+| sie (mehrere) ; li, le ; gli
+* Il vestito? Lo prendo. = Das Kleid? Ich nehme es.
+* Posso provarla? = Kann ich sie anprobieren?
+* Ti scrivo domani. = Ich schreibe dir morgen.
+? La giacca? ___ prendo. | La | Lo | Le
+? I pomodori? ___ compro io. | Li | Lo | Gli
+? Vedo Marco e ___ do il libro. (ihm) | gli | lo | le
+? Posso ___? (es sehen: il libro) | vederlo | lo vedere | vederla
+# reflexiv | Sich waschen, sich freuen | A2 | reflexive Verben mi ti si chiamarsi alzarsi
+& Verben auf -si brauchen ein passendes kleines Wort vor dem Verb.
+| io ; mi alzo ; ich stehe auf
+| tu ; ti alzi ; du stehst auf
+| lui, lei, Lei ; si alza ; er steht auf
+| noi ; ci alziamo ; wir stehen auf
+| voi ; vi alzate ; ihr steht auf
+| loro ; si alzano ; sie stehen auf
+& In der Vergangenheit immer mit «essere»: Mi sono alzato, mi sono alzata.
+* Come ti chiami? = Wie heisst du?
+* Mi sveglio alle sette. = Ich erwache um sieben.
+? ___ chiamo Lena. | Mi | Ti | Si
+? A che ora ___ alzi? | ti | mi | si
+? Noi ___ riposiamo un po'. (Wir ruhen uns aus.) | ci | vi | si
+? Lena si ___ alzata tardi. | è | ha | sono
+# zukunft | Zukunft: andrò | A2 | Futur futuro Zeitform morgen
+& Im Gespräch genügt oft die Gegenwart: «Domani vado a Roma.» Die Zukunftsform steht für Pläne, Versprechen und Vermutungen.
+| ; parlare ; prendere ; partire
+| io ; parlerò ; prenderò ; partirò
+| tu ; parlerai ; prenderai ; partirai
+| lui, lei, Lei ; parlerà ; prenderà ; partirà
+| noi ; parleremo ; prenderemo ; partiremo
+| voi ; parlerete ; prenderete ; partirete
+| loro ; parleranno ; prenderanno ; partiranno
+& Unregelmässig: sarò (essere), avrò (avere), andrò (andare), farò (fare), verrò (venire), potrò (potere).
+* Domani sarà bello. = Morgen wird es schön.
+? Domani ___ a Napoli. (ich werde fahren) | andrò | andavo | andrà
+? Quando ___? (wirst du kommen) | verrai | venivi | verrà
+? Noi ___ in treno. (reisen) | viaggeremo | viaggeranno | viaggiavamo
+? Domani ___ il sole. (wird es geben) | ci sarà | c'era | ci saranno
+# vergleich | Vergleichen | A2 | Steigerung più meno Komparativ Superlativ
+& «Più» heisst mehr, «meno» weniger. «Als» heisst meist «di», mit dem Artikel verschmolzen.
+| più grande di ; grösser als
+| meno caro di ; weniger teuer als
+| grande come ; so gross wie
+| il più grande ; der grösste
+| grandissimo ; sehr gross
+& Besonders: migliore (besser, bei Sachen), meglio (besser, bei Tätigkeiten), peggiore (schlechter).
+* Roma è più grande di Pisa. = Rom ist grösser als Pisa.
+? Il treno è più veloce ___ autobus. | dell' | che l' | come l'
+? Questa pizza è la ___ buona di Napoli. | più | molto | tanto
+? Oggi sto ___. (besser) | meglio | migliore | più buono
+? Il caffè è ___ caro del tè. (weniger) | meno | poco | minore
+# konditional | Höflich und möglich: vorrei | B1 | Konditional condizionale würde Zeitform Höflichkeit
+& Für höfliche Bitten, Wünsche und «würde»-Sätze. Der Stamm ist derselbe wie in der Zukunft.
+| ; parlare ; volere ; essere
+| io ; parlerei ; vorrei ; sarei
+| tu ; parleresti ; vorresti ; saresti
+| lui, lei, Lei ; parlerebbe ; vorrebbe ; sarebbe
+| noi ; parleremmo ; vorremmo ; saremmo
+| voi ; parlereste ; vorreste ; sareste
+| loro ; parlerebbero ; vorrebbero ; sarebbero
+* Vorrei un caffè. = Ich hätte gern einen Kaffee.
+* Potrebbe aiutarmi? = Könnten Sie mir helfen?
+? ___ un'informazione. (Ich hätte gern) | Vorrei | Vorrò | Volevi
+? ___ parlare più piano? (Könnten Sie) | Potrebbe | Potrà | Poteva
+? Mi ___ vivere al mare. (würde gefallen) | piacerebbe | piacerà | piaceva
+? Noi ___ volentieri. (würden kommen) | verremmo | verremo | venivamo
+# konjunktiv | Meinung und Wunsch: che sia | B1 | Konjunktiv congiuntivo Zeitform penso che
+& Nach Meinung, Wunsch, Zweifel und Gefühl mit «che» steht der Konjunktiv: penso che, spero che, voglio che, è possibile che.
+| ; parlare ; prendere ; essere
+| io, tu, lui, lei ; parli ; prenda ; sia
+| noi ; parliamo ; prendiamo ; siamo
+| voi ; parliate ; prendiate ; siate
+| loro ; parlino ; prendano ; siano
+& Bei Tatsachen bleibt die normale Form: So che è vero.
+* Penso che sia giusto. = Ich denke, dass es richtig ist.
+* Spero che tu stia bene. = Ich hoffe, dass es dir gut geht.
+? Penso che Lena ___ a casa. | sia | siano | essere
+? Spero che voi ___ tempo. | abbiate | avere | avendo
+? So che Marco ___ ragione. (Tatsache) | ha | abbia | avere
+? Voglio che tu ___ con me. (kommst) | venga | vieni | verrai
+</script>
+<script type="text/plain" id="d-gram-es">
+# artikel | Der, die, das | A1 | Artikel el la un una
+& Spanisch kennt nur männlich und weiblich. Wörter auf -o sind meist männlich, Wörter auf -a meist weiblich.
+| ; der/die/das ; ein/eine
+| männlich ; el tren ; un tren
+| weiblich ; la casa ; una casa
+& Wörter auf -ión und -dad sind weiblich: la estación, la ciudad. Ausnahmen: el día, el problema, la mano.
+& a + el wird zu «al», de + el wird zu «del».
+* El tren llega tarde. = Der Zug kommt zu spät.
+* Voy al mercado. = Ich gehe auf den Markt.
+? ___ casa es grande. (Das Haus ist gross.) | La | El | Los
+? ___ tren sale ahora. (Der Zug fährt jetzt.) | El | La | Una
+? ¿Dónde está ___ estación? | la | el | los
+? Quiero ___ cerveza. (Ich möchte ein Bier.) | una | un | uno
+# mehrzahl | Mehrzahl | A1 | Plural Artikel los las
+& Nach einem Selbstlaut kommt -s, nach einem Mitlaut -es. Aus -z wird -ces.
+| Einzahl ; Mehrzahl
+| el libro ; los libros
+| la casa ; las casas
+| el tren ; los trenes
+| la vez ; las veces
+* Dos cervezas, por favor. = Zwei Bier, bitte.
+? dos ___ (zwei Häuser) | casas | casa | cases
+? tres ___ (drei Züge) | trenes | trens | tren
+? ___ libros son nuevos. (Die Bücher sind neu.) | Los | Las | El
+? muchas ___ (viele Male) | veces | vezes | vez
+# praesens | Verben in der Gegenwart | A1 | Präsens Konjugation konjugieren presente -ar -er -ir Zeitform
+& Du nimmst die Grundform, streichst -ar, -er oder -ir und hängst die Endung der Person an.
+| ; hablar ; comer ; vivir
+| yo ; hablo ; como ; vivo
+| tú ; hablas ; comes ; vives
+| él, ella, usted ; habla ; come ; vive
+| nosotros ; hablamos ; comemos ; vivimos
+| vosotros ; habláis ; coméis ; vivís
+| ellos, ustedes ; hablan ; comen ; viven
+& Bei manchen Verben ändert sich der Selbstlaut, ausser bei «wir» und «ihr»: puedo, podemos; quiero, queremos.
+& Das Fürwort lässt man meist weg: «Hablo español» genügt.
+* Vivo en Suiza. = Ich wohne in der Schweiz.
+* ¿Qué comes? = Was isst du?
+? Yo ___ en Basilea. (vivir) | vivo | vive | vives
+? ¿Tú ___ español? (hablar) | hablas | habla | hablo
+? Nosotros ___ pan. (comer) | comemos | comen | coméis
+? Ellos no ___ venir. (poder) | pueden | poden | podemos
+# sein | Sein: ser oder estar | A1 | ser estar Unterschied
+& Spanisch hat zwei Verben für «sein». «Ser» sagt, wer oder was etwas ist. «Estar» sagt, wo etwas ist oder wie es jemandem geht.
+| ; ser ; estar
+| yo ; soy ; estoy
+| tú ; eres ; estás
+| él, ella, usted ; es ; está
+| nosotros ; somos ; estamos
+| vosotros ; sois ; estáis
+| ellos, ustedes ; son ; están
+| ser ; Herkunft, Beruf, Eigenschaft, Uhrzeit
+| estar ; Ort, Befinden, Zustand
+* Soy de Suiza. = Ich bin aus der Schweiz.
+* Estoy cansado. = Ich bin müde.
+? Yo ___ suizo. | soy | estoy | es
+? El museo ___ en el centro. | está | es | son
+? ¿Cómo ___? (Wie geht es dir?) | estás | eres | es
+? ___ las tres. (Es ist drei Uhr.) | Son | Están | Es
+# haben | Haben und es gibt | A1 | tener hay tengo que müssen
+& «Tener» heisst haben. «Hay» heisst «es gibt» und ändert sich nie. «Tener que» + Grundform heisst müssen.
+| yo ; tengo
+| tú ; tienes
+| él, ella, usted ; tiene
+| nosotros ; tenemos
+| vosotros ; tenéis
+| ellos, ustedes ; tienen
+& Beim Alter, bei Hunger und Durst steht «tener»: Tengo treinta años. Tengo hambre. Tengo sed.
+& «Hay» für Unbekanntes (hay un bar), «está» für Bestimmtes (el bar está allí).
+* ¿Hay un baño aquí? = Gibt es hier eine Toilette?
+* Tengo que cambiar. = Ich muss umsteigen.
+? ___ dos farmacias. (Es gibt zwei Apotheken.) | Hay | Están | Son
+? Tom ___ treinta años. | tiene | es | está
+? Tengo ___ trabajar. (Ich muss arbeiten.) | que | de | a
+? Nosotros ___ hambre. | tenemos | somos | estamos
+# adjektiv | Eigenschaften | A1 | Adjektiv Farben Endung Übereinstimmung
+& Das Eigenschaftswort richtet sich nach dem Hauptwort und steht meist dahinter.
+| ; Einzahl ; Mehrzahl
+| männlich ; el vino tinto ; los vinos tintos
+| weiblich ; la casa roja ; las casas rojas
+| auf -e oder Mitlaut ; el perro grande ; los perros grandes
+& Vor männlichen Wörtern kürzt man: un buen vino, un mal día. «Grande» wird vorne zu «gran».
+* La bolsa es negra. = Die Tasche ist schwarz.
+? La casa es ___. (alt) | vieja | viejo | viejas
+? Los tomates son ___. (rot) | rojos | rojo | rojas
+? dos cervezas ___ (gross) | grandes | grande | grandas
+? un ___ vino (ein guter Wein) | buen | buena | buenos
+# fragen | Fragen und verneinen | A1 | Fragewörter nicht kein no dónde cuándo
+& Fragen beginnen mit ¿ und enden mit ?. Fragewörter haben immer einen Akzent. «Nicht» und «kein» heissen beide «no» und stehen vor dem Verb.
+| ¿qué? ; was?
+| ¿quién? ; wer?
+| ¿dónde? ; wo?
+| ¿adónde? ; wohin?
+| ¿cuándo? ; wann?
+| ¿cómo? ; wie?
+| ¿por qué? ; warum?
+| ¿cuánto? ; wie viel?
+& Mit «nada» (nichts), «nunca» (nie) und «nadie» (niemand) nach dem Verb bleibt «no» trotzdem stehen.
+* No tengo tiempo. = Ich habe keine Zeit.
+* No entiendo nada. = Ich verstehe nichts.
+? ¿___ está el baño? (Wo ist die Toilette?) | Dónde | Cuándo | Quién
+? ¿___ sale el tren? (Wann fährt der Zug?) | Cuándo | Dónde | Qué
+? ___ entiendo. (Ich verstehe nicht.) | No | Nada | Ni
+? No bebo ___ vino. (Ich trinke nie Wein.) | nunca | nadie | nada
+# moegen | Mögen: me gusta | A1 | gustar gefallen gern
+& «Me gusta» heisst wörtlich «mir gefällt». Bei einer Sache oder einem Verb steht «gusta», bei mehreren Sachen «gustan».
+| me gusta ; ich mag
+| te gusta ; du magst
+| le gusta ; er mag, sie mag, Sie mögen
+| nos gusta ; wir mögen
+| os gusta ; ihr mögt
+| les gusta ; sie mögen
+* Me gusta el café. = Ich mag Kaffee.
+* Me gustan las montañas. = Ich mag die Berge.
+* No me gusta cocinar. = Ich koche nicht gern.
+? Me ___ el helado. | gusta | gustan | gusto
+? Me ___ las fresas. (Ich mag Erdbeeren.) | gustan | gusta | gustas
+? ¿___ gusta bailar? (Tanzt du gern?) | Te | Tú | Tu
+? Nos gusta ___. (Wir reisen gern.) | viajar | viajamos | viaje
+# besitz | Mein, dein, sein | A1 | Possessiv mi tu su Besitz
+& Das Besitzwort steht ohne Artikel vor der Sache.
+| ; Einzahl ; Mehrzahl
+| mein ; mi ; mis
+| dein ; tu ; tus
+| sein, ihr, Ihr ; su ; sus
+| unser ; nuestro, nuestra ; nuestros, nuestras
+| euer ; vuestro, vuestra ; vuestros, vuestras
+* Aquí está mi pasaporte. = Hier ist mein Pass.
+? ¿Dónde está ___ bolsa? (meine) | mi | mis | mía
+? ___ amigos son simpáticos. (deine) | Tus | Tu | Tú
+? ___ casa es pequeña. (unser Haus) | Nuestra | Nuestro | Nuestras
+? Señor, ¿es ___ maleta? (Ihr) | su | sus | tu
+# perfekt | Vergangenheit: he comido | A2 | Perfekt pretérito perfecto Zeitform heute Partizip
+& Für Vergangenes, das noch mit jetzt zu tun hat: heute, diese Woche, schon einmal. Immer mit «haber» + Partizip.
+| yo ; he comido
+| tú ; has comido
+| él, ella, usted ; ha comido
+| nosotros ; hemos comido
+| vosotros ; habéis comido
+| ellos, ustedes ; han comido
+| -ar ; -ado ; hablado
+| -er, -ir ; -ido ; comido, vivido
+& Häufig unregelmässig: hecho (gemacht), dicho (gesagt), visto (gesehen), escrito (geschrieben), puesto (gelegt), vuelto (zurückgekehrt).
+* Hoy he comido paella. = Heute habe ich Paella gegessen.
+? Hoy ___ mucho. (Ich habe gearbeitet.) | he trabajado | soy trabajado | he trabajar
+? ¿Has ___ a Carmen? (gesehen) | visto | veído | ver
+? Nosotros ___ comido bien. | hemos | han | somos
+? ¿Qué has ___? (gemacht) | hecho | hacido | hacer
+# indefinido | Vergangenheit: comí | A2 | Indefinido pretérito indefinido Zeitform gestern
+& Für abgeschlossene Ereignisse in einer beendeten Zeit: gestern, letzte Woche, im Jahr 2020.
+| ; hablar ; comer ; ir, ser
+| yo ; hablé ; comí ; fui
+| tú ; hablaste ; comiste ; fuiste
+| él, ella, usted ; habló ; comió ; fue
+| nosotros ; hablamos ; comimos ; fuimos
+| vosotros ; hablasteis ; comisteis ; fuisteis
+| ellos, ustedes ; hablaron ; comieron ; fueron
+& «Ir» und «ser» sind hier gleich. Weitere unregelmässige: tuve (tener), hice (hacer), estuve (estar), dije (decir).
+* Ayer fui al cine. = Gestern ging ich ins Kino.
+? Ayer ___ con Pilar. (Ich sprach) | hablé | hablo | hablaré
+? Tom ___ una receta. (fand) | encontró | encontré | encontraron
+? La semana pasada ___ a Sevilla. (wir gingen) | fuimos | vamos | iremos
+? ¿Qué ___ ayer? (hast du gemacht) | hiciste | haces | harás
+# imperfekt | Früher und Umstände: era | A2 | Imperfekt imperfecto Zeitform früher Gewohnheit
+& Für Gewohnheiten von früher, Beschreibungen und das, was gerade im Gang war. Das «indefinido» erzählt, was dann passierte.
+| ; hablar ; comer ; ser ; ir
+| yo ; hablaba ; comía ; era ; iba
+| tú ; hablabas ; comías ; eras ; ibas
+| él, ella, usted ; hablaba ; comía ; era ; iba
+| nosotros ; hablábamos ; comíamos ; éramos ; íbamos
+| vosotros ; hablabais ; comíais ; erais ; ibais
+| ellos, ustedes ; hablaban ; comían ; eran ; iban
+* De niño vivía en Berna. = Als Kind wohnte ich in Bern.
+* Dormía cuando llamaste. = Ich schlief, als du anriefst.
+? De niña ___ mucho al mar. (ich ging) | iba | iré | voy
+? ___ las ocho y llovía. (Es war acht Uhr.) | Eran | Serán | Estaban
+? Mientras comía, ___ el teléfono. (klingelte einmal) | sonó | sonará | suena
+? Antes nosotros ___ un perro. (hatten) | teníamos | tenemos | tendremos
+# praeposition | In, zu, von, für | A2 | Präpositionen a en de por para con
+& Die wichtigsten kleinen Wörter:
+| a ; Richtung, Uhrzeit ; Voy a Madrid. A las tres.
+| en ; Ort, Verkehrsmittel ; Estoy en casa. En tren.
+| de ; Herkunft, Besitz ; Soy de Suiza. La casa de Ana.
+| con ; mit ; Con leche. Conmigo.
+| para ; Zweck, Empfänger, Ziel ; Es para ti. Para comer.
+| por ; Grund, Weg, Tageszeit ; Por la tarde. Por la playa.
+& Bei Personen als Ziel der Handlung steht «a»: Busco a Carmen.
+* Un billete para Sevilla. = Ein Billett nach Sevilla.
+? Vivo ___ Suiza. | en | a | por
+? Vamos ___ Granada mañana. | a | en | con
+? Este regalo es ___ ti. | para | por | con
+? Trabajo ___ la mañana. | por | para | con
+# pronomen | Ihn, sie, es, mir, dir | A2 | Pronomen lo la los las me te le se Objekt
+& Kurze Fürwörter stehen vor dem Verb. Bei der Grundform hängen sie hinten an.
+| ; wen? was? ; wem?
+| ich ; me ; me
+| du ; te ; te
+| er, es ; lo ; le
+| sie, Sie ; la, lo ; le
+| wir ; nos ; nos
+| ihr ; os ; os
+| sie (mehrere) ; los, las ; les
+& Treffen «le» und «lo» zusammen, wird «le» zu «se»: Se lo doy.
+* ¿El vestido? Me lo llevo. = Das Kleid? Ich nehme es.
+* ¿Puedo probarla? = Kann ich sie probieren?
+? ¿La chaqueta? Me ___ llevo. | la | lo | le
+? ¿Los tomates? ___ compro yo. | Los | Lo | Les
+? Veo a Tom y ___ doy el libro. (ihm) | le | lo | la
+? ¿El libro? ___ lo doy a Ana. | Se | Le | La
+# reflexiv | Sich waschen, sich freuen | A2 | reflexive Verben me te se llamarse levantarse
+& Verben auf -se brauchen ein passendes kleines Wort vor dem Verb.
+| yo ; me levanto ; ich stehe auf
+| tú ; te levantas ; du stehst auf
+| él, ella, usted ; se levanta ; er steht auf
+| nosotros ; nos levantamos ; wir stehen auf
+| vosotros ; os levantáis ; ihr steht auf
+| ellos, ustedes ; se levantan ; sie stehen auf
+* ¿Cómo te llamas? = Wie heisst du?
+* Me despierto a las siete. = Ich erwache um sieben.
+? ___ llamo Tom. | Me | Te | Se
+? ¿A qué hora ___ levantas? | te | me | se
+? Nosotros ___ quedamos aquí. (Wir bleiben hier.) | nos | os | se
+? Tom se ___ levantado tarde. | ha | es | está
+# zukunft | Zukunft: voy a hablar | A2 | Futur futuro Zeitform morgen ir a
+& Am häufigsten: «ir a» + Grundform. Die eigene Zukunftsform steht für Versprechen, Pläne und Vermutungen. Ihre Endungen kommen direkt an die Grundform.
+| ; ir a ; hablar
+| yo ; voy a hablar ; hablaré
+| tú ; vas a hablar ; hablarás
+| él, ella, usted ; va a hablar ; hablará
+| nosotros ; vamos a hablar ; hablaremos
+| vosotros ; vais a hablar ; hablaréis
+| ellos, ustedes ; van a hablar ; hablarán
+& Unregelmässig: tendré (tener), haré (hacer), podré (poder), vendré (venir), saldré (salir), diré (decir).
+* Mañana voy a cocinar. = Morgen werde ich kochen.
+? Mañana ___ a comer paella. (wir werden) | vamos | fuimos | íbamos
+? Voy ___ llamar a Pilar. | a | de | que
+? Mañana ___ sol. (es wird geben: hacer) | hará | hacía | hizo
+? Yo ___ más tarde. (werde kommen) | vendré | venía | viene
+# vergleich | Vergleichen | A2 | Steigerung más menos Komparativ Superlativ
+& «Más» heisst mehr, «menos» weniger. «Als» heisst «que».
+| más grande que ; grösser als
+| menos caro que ; weniger teuer als
+| tan grande como ; so gross wie
+| el más grande ; der grösste
+| grandísimo ; sehr gross
+& Besonders: mejor (besser), peor (schlechter), mayor (älter), menor (jünger).
+* Madrid es más grande que Granada. = Madrid ist grösser als Granada.
+? El tren es más rápido ___ el autobús. | que | de | como
+? Esta paella es la ___ famosa de Valencia. | más | muy | tan
+? Hoy estoy ___. (besser) | mejor | más bien | bueno
+? Ana es tan alta ___ yo. | como | que | de
+# konditional | Höflich und möglich: me gustaría | B1 | Konditional condicional würde Zeitform Höflichkeit
+& Für höfliche Bitten, Wünsche und «würde»-Sätze. Die Endungen kommen an die Grundform oder den Stamm der Zukunft.
+| ; hablar ; poder ; ser
+| yo ; hablaría ; podría ; sería
+| tú ; hablarías ; podrías ; serías
+| él, ella, usted ; hablaría ; podría ; sería
+| nosotros ; hablaríamos ; podríamos ; seríamos
+| vosotros ; hablaríais ; podríais ; seríais
+| ellos, ustedes ; hablarían ; podrían ; serían
+* Me gustaría reservar una mesa. = Ich würde gern einen Tisch reservieren.
+* ¿Podría ayudarme? = Könnten Sie mir helfen?
+? Me ___ vivir en la playa. (würde gefallen) | gustaría | gustará | gustó
+? ¿___ hablar más despacio? (Könnten Sie) | Podría | Podrá | Pudo
+? Yo no ___ eso. (würde tun) | haría | haré | hacía
+? Nosotros ___ mañana. (würden kommen) | vendríamos | vendremos | veníamos
+# konjunktiv | Meinung und Wunsch: que sea | B1 | Konjunktiv subjuntivo Zeitform quiero que
+& Nach Wunsch, Gefühl, Zweifel und verneinter Meinung mit «que» steht der Konjunktiv: quiero que, espero que, no creo que, es posible que.
+| ; hablar ; comer ; ser
+| yo ; hable ; coma ; sea
+| tú ; hables ; comas ; seas
+| él, ella, usted ; hable ; coma ; sea
+| nosotros ; hablemos ; comamos ; seamos
+| vosotros ; habléis ; comáis ; seáis
+| ellos, ustedes ; hablen ; coman ; sean
+& Nach «creo que» ohne Verneinung bleibt die normale Form: Creo que es verdad.
+* Espero que estés bien. = Ich hoffe, dass es dir gut geht.
+* No creo que sea verdad. = Ich glaube nicht, dass es wahr ist.
+? Quiero que tú ___ conmigo. (kommst) | vengas | vienes | vendrás
+? No creo que Tom ___ razón. | tenga | tiene | tendrá
+? Creo que Pilar ___ en casa. | está | esté | estar
+? Espero que ellos ___ pronto. (ankommen) | lleguen | llegan | llegar
+</script>
+<!-- Einstufung: ? Frage | richtig | falsch … ; > Hörsatz | Frage | richtig | falsch … -->
+<script type="text/plain" id="d-test-it">
+# A1
+? Io ___ svizzero. | sono | ho | sei | è
+? ___ casa è grande. | La | Il | Lo | I
+? Loro ___ a Roma. | abitano | abita | abitiamo | abitate
+? «Come ti chiami?» «___ chiamo Paolo.» | Mi | Ti | Si | Ci
+? Was heisst «domani»? | morgen | gestern | heute | am Abend
+? Vorrei due ___. | birre | birra | birri | birro
+> Il treno parte alle otto e mezza. | Wann fährt der Zug? | um halb neun | um halb acht | um acht | um neun
+> Vorrei un chilo di mele, per favore. | Was möchte die Person? | Äpfel | Honig | Milch | Brot
+> Il museo è chiuso il lunedì. | Was erfährst du über das Museum? | Am Montag ist es geschlossen | Am Montag ist es offen | Am Sonntag ist es geschlossen | Am Dienstag ist es geschlossen
+# A2
+? Ieri ___ al cinema. | sono andato | ho andato | vado | andrò
+? Da bambino ___ sempre al mare. | andavo | andrò | vado | andare
+? «Hai comprato il pane?» «Sì, ___ ho comprato.» | l' | gli | ci | le
+? Questo vino è ___ buono di quello. | più | molto | troppo | così
+? Domani non posso, ___ lavorare. | devo | ho | sono | faccio
+? Was heisst «la settimana scorsa»? | letzte Woche | nächste Woche | diese Woche | jede Woche
+> Se piove, restiamo a casa e guardiamo un film. | Was machen sie bei Regen? | zu Hause einen Film schauen | ins Kino gehen | trotzdem spazieren | Freunde besuchen
+> Mi dispiace, la camera con vista sul mare è già occupata. | Was ist das Problem? | Das Zimmer mit Meerblick ist besetzt | Das Zimmer ist zu teuer | Das Zimmer ist noch nicht bereit | Das Hotel liegt nicht am Meer
+> Ho dimenticato l'ombrello sull'autobus. | Was ist passiert? | Der Schirm blieb im Bus | Der Bus war verspätet | Die Person verpasste den Bus | Die Person kaufte einen Schirm
+# B1
+? Penso che Marco ___ ragione. | abbia | abbiano | avere | avendo
+? Se avessi tempo, ___ di più. | viaggerei | viaggerò | viaggiassi | viaggiato
+? È la città ___ sono nato. | in cui | che | la quale | di cui
+? «Vai spesso al cinema?» «No, non ___ vado mai.» | ci | ne | lo | gli
+? Quando sono arrivato, il treno ___ già partito. | era | aveva | fosse | avrebbe
+? Was heisst «nonostante»? | trotz | wegen | während | anstatt
+> Avrei preferito restare, ma dovevo prendere l'ultimo treno. | Was ist wahr? | Die Person ging, wäre aber lieber geblieben | Die Person verpasste den letzten Zug | Die Person blieb über Nacht | Die Person wollte früh gehen
+> Appena finisco la riunione, ti richiamo. | Wann ruft die Person zurück? | gleich nach der Sitzung | vor der Sitzung | während der Sitzung | erst morgen
+> Il concerto è stato rimandato alla settimana prossima. | Was ist mit dem Konzert? | Es wurde verschoben | Es wurde ganz abgesagt | Es findet heute statt | Es war letzte Woche
+# B2
+? Se l'avessi saputo, non ___ venuto. | sarei | avrei | fossi | sarò
+? Benché ___ stanco, è uscito. | fosse | era | sarebbe | sarà
+? Ti presto il libro purché tu me lo ___. | restituisca | restituisci | restituirai | restituire
+? Il libro, ___ autore è sconosciuto, ha vinto un premio. | il cui | di cui | che il | dal quale
+? Was heisst «mettersi d'accordo»? | sich einigen | sich streiten | sich verabschieden | sich beeilen
+? «Hai comprato il latte?» «No, me ne ___ dimenticato.» | sono | ho | abbia | sia
+> Non è che non mi piaccia, è che costa un occhio della testa. | Warum kauft die Person es nicht? | Es ist viel zu teuer | Es gefällt ihr nicht | Sie sieht es nicht gut | Die Qualität ist schlecht
+> Avresti potuto avvisarmi prima, ormai ho già prenotato. | Was ärgert die Person? | Sie wurde zu spät informiert | Es wurde nicht reserviert | Alles ist ausgebucht | Es wurde das Falsche reserviert
+> Più ci penso, meno mi convince. | Was meint die Person? | Ihre Zweifel werden grösser | Sie ist immer mehr überzeugt | Sie will nicht darüber nachdenken | Sie hat bereits zugesagt
+# C1
+? ___ lo avesse detto, nessuno gli avrebbe creduto. | Anche se | Poiché | Purché | Affinché
+? Qualora ___ problemi, ci chiami. | ci fossero | ci sono | ci saranno | ci sarebbero
+? Che io ___, non è mai stato sposato. | sappia | so | sapevo | saprei
+? ___ stanco, continuò a lavorare. | Pur essendo | Essendo pure che | Nonostante era | Sebbene essendo
+? Was heisst «dare per scontato»? | für selbstverständlich halten | einen Rabatt geben | etwas aufgeben | eine Rechnung begleichen
+? Was heisst «tutt'altro»? | ganz im Gegenteil | so gut wie | vor allem | alles in allem
+> Non gliel'ho detto io, se l'è lasciato sfuggire lui. | Was ist passiert? | Er hat sich selbst verplappert | Die Person hat es ihm verraten | Er hat den Termin vergessen | Er ist weggelaufen
+> A furia di rimandare, ha perso l'occasione. | Warum ist die Gelegenheit weg? | Es wurde immer wieder aufgeschoben | Es gab einen Wutausbruch | Jemand anderes war schneller | Es wurde zu früh entschieden
+> Sarà anche bravo, ma se la tira un po' troppo. | Wie wirkt er auf die Person? | eingebildet | schüchtern | faul | hilfsbereit
+</script>
+<script type="text/plain" id="d-test-es">
+# A1
+? Yo ___ suizo. | soy | estoy | tengo | es
+? ___ casa es grande. | La | El | Los | Un
+? Ellos ___ en Madrid. | viven | vive | vivimos | vivo
+? «¿Cómo te llamas?» «___ llamo Pablo.» | Me | Te | Se | Nos
+? Was heisst «ayer»? | gestern | morgen | heute | am Abend
+? Quiero dos ___. | cervezas | cerveza | cervezos | cervezo
+> El tren sale a las ocho y media. | Wann fährt der Zug? | um halb neun | um halb acht | um acht | um neun
+> Quiero un kilo de manzanas, por favor. | Was möchte die Person? | Äpfel | Honig | Milch | Brot
+> El museo está cerrado los lunes. | Was erfährst du über das Museum? | Am Montag ist es geschlossen | Am Montag ist es offen | Am Sonntag ist es geschlossen | Am Dienstag ist es geschlossen
+# A2
+? Ayer ___ al cine. | fui | iré | voy | ir
+? De niño siempre ___ a la playa. | iba | iré | voy | ir
+? «¿Has comprado el pan?» «Sí, ___ he comprado.» | lo | le | la | se
+? Este vino es ___ que ese. | mejor | muy bueno | bien | tan bueno
+? Mañana no puedo, ___ que trabajar. | tengo | debo | soy | voy
+? Was heisst «la semana pasada»? | letzte Woche | nächste Woche | diese Woche | jede Woche
+> Si llueve, nos quedamos en casa y vemos una película. | Was machen sie bei Regen? | zu Hause einen Film schauen | ins Kino gehen | trotzdem spazieren | Freunde besuchen
+> Lo siento, la habitación con vistas al mar ya está ocupada. | Was ist das Problem? | Das Zimmer mit Meerblick ist besetzt | Das Zimmer ist zu teuer | Das Zimmer ist noch nicht bereit | Das Hotel liegt nicht am Meer
+> He olvidado el paraguas en el autobús. | Was ist passiert? | Der Schirm blieb im Bus | Der Bus war verspätet | Die Person verpasste den Bus | Die Person kaufte einen Schirm
+# B1
+? No creo que Marcos ___ razón. | tenga | tiene | tendrá | tener
+? Si tuviera tiempo, ___ más. | viajaría | viajaré | viaje | viajo
+? Es la ciudad ___ nací. | donde | que | la cual | cuya
+? Quiero que me ___ la verdad. | digas | dices | decir | dirás
+? Cuando llegué, el tren ya ___ salido. | había | ha | haya | era
+? Was heisst «sin embargo»? | jedoch | deshalb | sofort | ohne Grund
+> Habría preferido quedarme, pero tenía que coger el último tren. | Was ist wahr? | Die Person ging, wäre aber lieber geblieben | Die Person verpasste den letzten Zug | Die Person blieb über Nacht | Die Person wollte früh gehen
+> En cuanto termine la reunión, te llamo. | Wann ruft die Person an? | gleich nach der Sitzung | vor der Sitzung | während der Sitzung | erst morgen
+> El concierto se ha aplazado hasta la semana que viene. | Was ist mit dem Konzert? | Es wurde verschoben | Es wurde ganz abgesagt | Es findet heute statt | Es war letzte Woche
+# B2
+? Si lo hubiera sabido, no ___ venido. | habría | había | he | haya
+? Te lo digo para que lo ___. | sepas | sabes | sabrás | saber
+? Me molestó que no me ___. | llamaras | llamas | llamarás | llamar
+? El libro, ___ autor es desconocido, ganó un premio. | cuyo | cuya | quien | cual
+? Lleva tres años ___ español. | estudiando | estudiar | estudiado | estudia
+? Was heisst «ponerse de acuerdo»? | sich einigen | sich streiten | sich verabschieden | sich beeilen
+> No es que no me guste, es que cuesta un ojo de la cara. | Warum kauft die Person es nicht? | Es ist viel zu teuer | Es gefällt ihr nicht | Sie sieht es nicht gut | Die Qualität ist schlecht
+> Podrías haberme avisado antes, ya he reservado. | Was ärgert die Person? | Sie wurde zu spät informiert | Es wurde nicht reserviert | Alles ist ausgebucht | Es wurde das Falsche reserviert
+> Cuanto más lo pienso, menos me convence. | Was meint die Person? | Ihre Zweifel werden grösser | Sie ist immer mehr überzeugt | Sie will nicht darüber nachdenken | Sie hat bereits zugesagt
+# C1
+? ___ lo hubiera dicho, nadie le habría creído. | Aunque | Puesto que | Para que | Ya que
+? De haberlo ___, no habría ido. | sabido | saber | sabiendo | supiera
+? Que yo ___, nunca ha estado casado. | sepa | sé | supe | sabría
+? Por mucho que ___, no lo conseguirás. | insistas | insistirás | insistir | insistiendo
+? Was heisst «dar por sentado»? | für selbstverständlich halten | sich hinsetzen | etwas aufgeben | einen Platz reservieren
+? Was heisst «ni mucho menos»? | ganz und gar nicht | mindestens | umso mehr | fast immer
+> No se lo dije yo, se le escapó a él. | Was ist passiert? | Er hat sich selbst verplappert | Die Person hat es ihm verraten | Er hat den Termin vergessen | Er ist weggelaufen
+> A fuerza de aplazarlo, perdió la oportunidad. | Warum ist die Gelegenheit weg? | Es wurde immer wieder aufgeschoben | Es wurde Druck gemacht | Jemand anderes war schneller | Es wurde zu früh entschieden
+> Será muy listo, pero es un creído. | Wie wirkt er auf die Person? | eingebildet | schüchtern | faul | hilfsbereit
+</script>
+<!-- Verben: Grundform | deutsch | Partizip | Gegenwart | Futurstamm | Konjunktiv | Imperfekt | it: e = mit essere, es: Indefinido ; - = regelmässig -->
+<script type="text/plain" id="d-verb-it">
+essere | sein | stato | sono sei è siamo siete sono | sar | sia sia sia siamo siate siano | ero eri era eravamo eravate erano | e
+avere | haben | avuto | ho hai ha abbiamo avete hanno | avr | abbia abbia abbia abbiamo abbiate abbiano | - | -
+andare | gehen, fahren | andato | vado vai va andiamo andate vanno | andr | vada vada vada andiamo andiate vadano | - | e
+venire | kommen | venuto | vengo vieni viene veniamo venite vengono | verr | venga venga venga veniamo veniate vengano | - | e
+fare | machen | fatto | faccio fai fa facciamo fate fanno | far | faccia faccia faccia facciamo facciate facciano | facevo facevi faceva facevamo facevate facevano | -
+stare | bleiben, sich fühlen | stato | sto stai sta stiamo state stanno | star | stia stia stia stiamo stiate stiano | - | e
+dare | geben | dato | do dai dà diamo date danno | dar | dia dia dia diamo diate diano | - | -
+dire | sagen | detto | dico dici dice diciamo dite dicono | dir | dica dica dica diciamo diciate dicano | dicevo dicevi diceva dicevamo dicevate dicevano | -
+potere | können, dürfen | potuto | posso puoi può possiamo potete possono | potr | possa possa possa possiamo possiate possano | - | -
+volere | wollen | voluto | voglio vuoi vuole vogliamo volete vogliono | vorr | voglia voglia voglia vogliamo vogliate vogliano | - | -
+dovere | müssen | dovuto | devo devi deve dobbiamo dovete devono | dovr | debba debba debba dobbiamo dobbiate debbano | - | -
+sapere | wissen, können | saputo | so sai sa sappiamo sapete sanno | sapr | sappia sappia sappia sappiamo sappiate sappiano | - | -
+uscire | hinausgehen, ausgehen | uscito | esco esci esce usciamo uscite escono | - | esca esca esca usciamo usciate escano | - | e
+bere | trinken | bevuto | bevo bevi beve beviamo bevete bevono | berr | beva beva beva beviamo beviate bevano | bevevo bevevi beveva bevevamo bevevate bevevano | -
+parlare | sprechen | - | - | - | - | - | -
+abitare | wohnen | - | - | - | - | - | -
+lavorare | arbeiten | - | - | - | - | - | -
+comprare | kaufen | - | - | - | - | - | -
+mangiare | essen | mangiato | mangio mangi mangia mangiamo mangiate mangiano | manger | mangi mangi mangi mangiamo mangiate mangino | - | -
+arrivare | ankommen | - | - | - | - | - | e
+prendere | nehmen | preso | - | - | - | - | -
+vedere | sehen | visto | - | vedr | - | - | -
+leggere | lesen | letto | - | - | - | - | -
+scrivere | schreiben | scritto | - | - | - | - | -
+dormire | schlafen | - | - | - | - | - | -
+partire | abfahren, abreisen | - | - | - | - | - | e
+capire | verstehen | - | capisco capisci capisce capiamo capite capiscono | - | capisca capisca capisca capiamo capiate capiscano | - | -
+finire | beenden | - | finisco finisci finisce finiamo finite finiscono | - | finisca finisca finisca finiamo finiate finiscano | - | -
+</script>
+<script type="text/plain" id="d-verb-es">
+ser | sein (wer, was, woher) | sido | soy eres es somos sois son | - | sea seas sea seamos seáis sean | era eras era éramos erais eran | fui fuiste fue fuimos fuisteis fueron
+estar | sein (wo, wie es geht) | estado | estoy estás está estamos estáis están | - | esté estés esté estemos estéis estén | - | estuve estuviste estuvo estuvimos estuvisteis estuvieron
+tener | haben | tenido | tengo tienes tiene tenemos tenéis tienen | tendr | tenga tengas tenga tengamos tengáis tengan | - | tuve tuviste tuvo tuvimos tuvisteis tuvieron
+ir | gehen, fahren | ido | voy vas va vamos vais van | - | vaya vayas vaya vayamos vayáis vayan | iba ibas iba íbamos ibais iban | fui fuiste fue fuimos fuisteis fueron
+venir | kommen | venido | vengo vienes viene venimos venís vienen | vendr | venga vengas venga vengamos vengáis vengan | - | vine viniste vino vinimos vinisteis vinieron
+hacer | machen | hecho | hago haces hace hacemos hacéis hacen | har | haga hagas haga hagamos hagáis hagan | - | hice hiciste hizo hicimos hicisteis hicieron
+decir | sagen | dicho | digo dices dice decimos decís dicen | dir | diga digas diga digamos digáis digan | - | dije dijiste dijo dijimos dijisteis dijeron
+poder | können, dürfen | podido | puedo puedes puede podemos podéis pueden | podr | pueda puedas pueda podamos podáis puedan | - | pude pudiste pudo pudimos pudisteis pudieron
+querer | wollen, lieben | querido | quiero quieres quiere queremos queréis quieren | querr | quiera quieras quiera queramos queráis quieran | - | quise quisiste quiso quisimos quisisteis quisieron
+saber | wissen, können | sabido | sé sabes sabe sabemos sabéis saben | sabr | sepa sepas sepa sepamos sepáis sepan | - | supe supiste supo supimos supisteis supieron
+ver | sehen | visto | veo ves ve vemos veis ven | - | vea veas vea veamos veáis vean | veía veías veía veíamos veíais veían | vi viste vio vimos visteis vieron
+dar | geben | dado | doy das da damos dais dan | - | dé des dé demos deis den | - | di diste dio dimos disteis dieron
+poner | setzen, legen, stellen | puesto | pongo pones pone ponemos ponéis ponen | pondr | ponga pongas ponga pongamos pongáis pongan | - | puse pusiste puso pusimos pusisteis pusieron
+salir | hinausgehen, abfahren | salido | salgo sales sale salimos salís salen | saldr | salga salgas salga salgamos salgáis salgan | - | -
+dormir | schlafen | dormido | duermo duermes duerme dormimos dormís duermen | - | duerma duermas duerma durmamos durmáis duerman | - | dormí dormiste durmió dormimos dormisteis durmieron
+entender | verstehen | - | entiendo entiendes entiende entendemos entendéis entienden | - | entienda entiendas entienda entendamos entendáis entiendan | - | -
+hablar | sprechen | - | - | - | - | - | -
+trabajar | arbeiten | - | - | - | - | - | -
+comprar | kaufen | - | - | - | - | - | -
+tomar | nehmen, trinken | - | - | - | - | - | -
+necesitar | brauchen | - | - | - | - | - | -
+comer | essen | - | - | - | - | - | -
+beber | trinken | - | - | - | - | - | -
+vender | verkaufen | - | - | - | - | - | -
+vivir | leben, wohnen | - | - | - | - | - | -
+escribir | schreiben | escrito | - | - | - | - | -
+abrir | öffnen | abierto | - | - | - | - | -
+</script>
 <script type="text/plain" id="d-zwillinge">
 burro | Butter | burro | Esel
 salire | hinaufgehen, einsteigen | salir | hinausgehen
@@ -1277,17 +1990,24 @@ for(const l of ['it','es']){
     else t.s.push(paar(x))}
   const gl={};for(const x of $('#d-gloss-'+l).textContent.split(';')){const i=x.indexOf('=');gl[x.slice(0,i).trim()]=x.slice(i+1).trim()}
   const bs={};let k;for(const x of roh('d-basis-'+l)){if(x[0]==='#')bs[k=x.slice(2)]=[];else bs[k].push(x)}
-  D[l]={orte,texte,gl,bs};
+  const gram=[];let g;for(const x of roh('d-gram-'+l)){const c=x[0],y=x.slice(2);
+    if(c==='#'){const [id,n,st,such='']=y.split(' | ');gram.push(g={id,n,st,such,b:[],q:[]})}
+    else if(c==='?'){const [q,...a]=y.split(' | ');g.q.push({q,a})}
+    else if(c==='|'){const v=g.b[g.b.length-1],z=x.slice(1).split(';').map(w=>w.trim());if(v&&v.k==='|'&&v.z[0].length===z.length)v.z.push(z);else g.b.push({k:'|',z:[z]})}
+    else g.b.push(c==='*'?{k:c,...paar(y)}:{k:c,t:y})}
+  const test=[];for(const x of roh('d-test-'+l)){const y=x.slice(2).split(' | ');if(x[0]==='#')test.push([]);else test[test.length-1].push(x[0]==='>'?{hoer:y[0],q:y[1],a:y.slice(2)}:{q:y[0],a:y.slice(1)})}
+  const verb=roh('d-verb-'+l).map(z=>{const x=z.split(' | ');return {inf:x[0],de:x[1],x}});
+  D[l]={orte,texte,gl,bs,gram,test,verb};
 }
 const ZW=roh('d-zwillinge').map(x=>x.split(' | '));
 const L={it:{n:'Italiano',de:'Italienisch',tag:'it-IT',platz:'Piazza',nix:{t:'Scusi, non ho capito. Può ripetere?',de:'Entschuldigung, ich habe nicht verstanden. Können Sie das wiederholen?'},bitte:'Può ripetere, per favore?'},
  es:{n:'Español',de:'Spanisch',tag:'es-ES',platz:'Plaza',nix:{t:'Perdone, no le he entendido. ¿Puede repetir?',de:'Entschuldigung, ich habe Sie nicht verstanden. Können Sie das wiederholen?'},bitte:'¿Puede repetir, por favor?'}};
 
 /* ---------- Spielstand ---------- */
-const KEY='piazza-v1', leer=()=>({ort:{},text:{},karten:{}});
-let S={l:'it',name:'',g:'',tempo:.9,it:leer(),es:leer()};
+const KEY='piazza-v1', leer=()=>({ort:{},text:{},karten:{},gram:{},zeit:{},test:[]});
+let S={l:'it',name:'',g:'',tempo:.9,tage:[],it:leer(),es:leer()};
 const uebernimm=x=>{if(!x||typeof x!=='object'||!x.it||!x.es)return false;
-  S={...S,...x,it:{...leer(),...x.it},es:{...leer(),...x.es}};if(!L[S.l])S.l='it';S.tempo=Number(S.tempo)||.9;return true};
+  S={...S,...x,it:{...leer(),...x.it},es:{...leer(),...x.es}};if(!L[S.l])S.l='it';S.tempo=Number(S.tempo)||.9;if(!Array.isArray(S.tage))S.tage=[];return true};
 try{uebernimm(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const speichern=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const M=()=>S[S.l], heute=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
@@ -1401,31 +2121,163 @@ const SIL={it:'<circle cx="300" cy="34" r="20" fill="#fff6dc" opacity=".85"/><pa
 const geh=h=>{location.hash=h};
 const stufen=id=>M().ort[id]||(M().ort[id]=[0,0,0]);
 const SN=['Vorbereiten','Gespräch mit Hilfe','Gespräch ohne Hilfe'],SK=['ueben','hilfe','frei'];
-const nav=a=>`<nav aria-label="Hauptmenü">${[['orte','Orte',IC.haus],['lesen','Lesen',IC.buch],['woerter','Wörter',IC.kart],['basis','Grundlagen',IC.abc]].map(([h,n,i])=>`<a href="#${h}"${h===a?' aria-current="page"':''}>${i}${n}</a>`).join('')}</nav>`;
+const nav=a=>`<nav aria-label="Hauptmenü">${[['orte','Orte',IC.haus],['lesen','Lesen',IC.buch],['woerter','Wörter'+(faellig().length?` <b class="zahl" aria-label="${faellig().length} fällig">${faellig().length}</b>`:''),IC.kart],['basis','Grundlagen',IC.abc]].map(([h,n,i])=>`<a href="#${h}"${h===a?' aria-current="page"':''}>${i}${n}</a>`).join('')}</nav>`;
 const oben=(t,u,z)=>`<header class="oben"><button class="rund" data-geh="${z}" aria-label="Zurück">${IC.zur}</button><div><b>${esc(t)}</b><small>${esc(u)}</small></div></header>`;
 const zeige=(h,voll)=>{app.className=voll?'voll':'';app.innerHTML=h;scrollTo(0,0)};
 const tonKnopf=(t,l)=>`<button class="rund" data-ton="${esc(t)}"${l?` data-sp="${l}"`:''} aria-label="Anhören: ${esc(t)}">${IC.ton}</button>`;
 
+/* ---------- Verben beugen ---------- */
+const PERS={it:['io','tu','lui, lei, Lei','noi','voi','loro'],es:['yo','tú','él, ella, usted','nosotros','vosotros','ellos, ustedes']},
+ PDE=['ich','du','er, sie, Sie','wir','ihr','sie, Sie (mehrere)'];
+const ZEIT={it:[['Gegenwart','presente','praesens'],['Vergangenheit','passato prossimo','perfekt'],['Früher, Umstände','imperfetto','imperfekt'],['Zukunft','futuro','zukunft'],['Würde-Form','condizionale','konditional'],['Konjunktiv','congiuntivo','konjunktiv']],
+ es:[['Gegenwart','presente','praesens'],['Vergangenheit, noch aktuell','pretérito perfecto','perfekt'],['Vergangenheit, abgeschlossen','pretérito indefinido','indefinido'],['Früher, Umstände','pretérito imperfecto','imperfekt'],['Zukunft','futuro','zukunft'],['Würde-Form','condicional','konditional'],['Konjunktiv','subjuntivo','konjunktiv']]};
+const beuge=(v,l=S.l)=>{
+  const x=v.x,g=k=>x[k]&&x[k]!=='-'?x[k].split(' '):null,an=(s,e)=>e.split(' ').map(y=>s+y),i=v.inf;
+  if(l==='it'){const s=i.slice(0,-3),e=i.slice(-3),f=x[4]==='-'?(e==='are'?s+'er':i.slice(0,-1)):x[4],p=x[2]==='-'?s+{are:'ato',ere:'uto',ire:'ito'}[e]:x[2],ess=x[7]==='e';
+    return [g(3)||an(s,e==='are'?'o i a iamo ate ano':e==='ere'?'o i e iamo ete ono':'o i e iamo ite ono'),
+      (ess?['sono','sei','è','siamo','siete','sono']:['ho','hai','ha','abbiamo','avete','hanno']).map((h,k)=>h+' '+(ess?p.slice(0,-1)+(k<3?'o/a':'i/e'):p)),
+      g(6)||an(i.slice(0,-2),'vo vi va vamo vate vano'),an(f,'ò ai à emo ete anno'),an(f,'ei esti ebbe emmo este ebbero'),
+      g(5)||an(s,e==='are'?'i i i iamo iate ino':'a a a iamo iate ano')]}
+  const s=i.slice(0,-2),e=i.slice(-2),ar=e==='ar',f=x[4]==='-'?i:x[4],p=x[2]==='-'?s+(ar?'ado':'ido'):x[2];
+  return [g(3)||an(s,ar?'o as a amos áis an':e==='er'?'o es e emos éis en':'o es e imos ís en'),['he','has','ha','hemos','habéis','han'].map(h=>h+' '+p),
+    g(7)||an(s,ar?'é aste ó amos asteis aron':'í iste ió imos isteis ieron'),g(6)||an(s,ar?'aba abas aba ábamos abais aban':'ía ías ía íamos íais ían'),
+    an(f,'é ás á emos éis án'),an(f,'ía ías ía íamos íais ían'),g(5)||an(s,ar?'e es e emos éis en':'a as a amos áis an')]};
+
+/* ---------- Frage mit Auswahl (Grammatik, Konjugieren, Einstufung) ---------- */
+const mischen=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* weiter(richtig, gewählt); sofort: Rückmeldung zeigen */
+function frage(x,kopf,sofort,weiter){
+  const ganz=x.q.includes('___')?x.q.replace('___',x.a[0]).replace(/(['’]) /,'$1').replace(/ \([^)]*\)$/,''):x.ganz||'',hoer=x.hoer&&kannSprechen();
+  zeige(kopf+`<div class="p stapel" style="gap:14px;padding-top:26px">${hoer?`<div class="reihe" style="justify-content:center"><button class="mik" style="margin:0" id="ton" aria-label="Anhören">${IC.ton}</button><button class="rund" id="lang" aria-label="Langsam anhören">${IC.schnecke}</button></div>`:x.hoer?`<p class="satz">${esc(x.hoer)}</p>`:''}
+  <p class="satz" id="fq" style="font-size:22px">${esc(x.q).replace('___','<span class="lue">&nbsp;</span>')}</p><div class="wahl2" id="aw">${mischen(x.a.map((t,k)=>({t,k}))).map(o=>`<button data-k="${o.k}">${esc(o.t)}</button>`).join('')}${sofort?'':'<button data-k="-1" class="kl">Weiss ich nicht</button>'}</div>
+  <p class="mel" id="mel" aria-live="polite"></p>${sofort?'<button class="knopf" id="w" style="visibility:hidden">Weiter</button>':''}</div>`,1);
+  if(hoer){sag(x.hoer);$('#ton').onclick=()=>sag(x.hoer);$('#lang').onclick=()=>sag(x.hoer,{langsam:true})}
+  let zu=false;$('#aw').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||zu)return;zu=true;const k=+b.dataset.k,ok=k===0;
+    if(!sofort)return weiter(ok,k);
+    b.classList.add(ok?'r':'x');$('#aw [data-k="0"]').classList.add('r');$('#mel').innerHTML=ok?'<b class="ok">Richtig!</b>':`Richtig ist: <b>${esc(x.a[0])}</b>`;
+    if(ganz){$('#fq').textContent=ganz;sag(ganz)}
+    $('#w').style.visibility='visible';$('#w').onclick=()=>weiter(ok,k)}}
+/* Übungsrunde: falsch Beantwortetes kommt am Schluss nochmals */
+function runde(titel,zurueck,items,fertig){
+  const q=items.map(x=>({x,neu:true})),n=q.length;let gut=0,done=0;
+  const male=()=>{if(!q.length)return fertig(gut,n);const {x,neu}=q[0];
+    frage(x,oben(titel,neu?'Übung':'Nochmals',zurueck)+`<div class="balken"><i style="width:${done/n*100}%"></i></div>`,true,ok=>{const f=q.shift();if(ok){done++;if(neu)gut++}else q.push({x:f.x,neu:false});male()})};
+  male()}
+const geuebt=()=>{const h=heute();if(!S.tage.includes(h))S.tage=[...S.tage,h].slice(-60)};
+
+/* ---------- Satz aus Wörtern bauen ---------- */
+const satzWoerter=t=>t.split(/\s+/).map(w=>w.replace(/[.,!?¡¿«»:]/g,'')).filter(w=>/\p{L}/u.test(w)).map((w,i)=>i?w:w[0].toLowerCase()+w.slice(1));
+function bauen(o,ph,fertig){
+  const q=[...ph],alle=[...new Set(ph.flatMap(p=>satzWoerter(p.t)))],n=ph.length;let done=0;
+  const male=()=>{if(!q.length)return fertig();const p=q[0],ziel=satzWoerter(p.t),fremd=mischen(alle.filter(w=>!ziel.some(z=>norm(z).join()===norm(w).join()))).slice(0,Math.max(2,5-ziel.length)),st=mischen([...ziel,...fremd]),wahl=[];
+    zeige(oben(o.n,'Sätze selbst bauen','ort-'+o.id)+`<div class="balken"><i style="width:${done/n*100}%"></i></div><div class="p stapel" style="gap:16px;padding-top:26px"><p class="kl">Baue den Satz auf ${L[S.l].de}. Zwei oder mehr Wörter bleiben übrig.</p><p style="font-size:21px;font-weight:600">${esc(p.de)}</p>
+    <div class="bau" id="sa" aria-live="polite"></div><div class="steine" id="ka"></div><p class="mel" id="mel" aria-live="polite"></p><button class="knopf" id="w">Prüfen</button></div>`,1);
+    let zu=false;const m=()=>{$('#sa').innerHTML=wahl.map((k,i)=>`<button data-r="${i}">${esc(st[k])}</button>`).join('');$('#ka').innerHTML=st.map((w,k)=>`<button data-s="${k}" ${wahl.includes(k)?'disabled':''}>${esc(w)}</button>`).join('');$('#w').disabled=!zu&&!wahl.length};m();
+    $('#ka').onclick=e=>{const k=e.target.dataset.s;if(k===undefined||zu||wahl.includes(+k))return;wahl.push(+k);m()};
+    $('#sa').onclick=e=>{const r=e.target.dataset.r;if(r===undefined||zu)return;wahl.splice(+r,1);m()};
+    $('#w').onclick=()=>{if(zu)return male();zu=true;const ok=wahl.map(k=>norm(st[k]).join()).join(' ')===ziel.map(w=>norm(w).join()).join(' ');q.shift();if(ok)done++;else q.push(p);
+      $('#mel').innerHTML=ok?`<b class="ok">Richtig!</b>`:`So heisst es: <b>${esc(p.t)}</b>`;sag(p.t);$('#w').textContent='Weiter'}};
+  male()}
+
+/* ---------- Grammatik: nachschlagen und üben ---------- */
+const them=id=>D[S.l].gram.find(x=>x.id===id);
+const STUFE=['A1','A2','B1','B2','C1'];
+const suchtext=s=>norm(s).join(' ');
+function vGram(){
+  const G=D[S.l].gram,V=D[S.l].verb;
+  const tz=t=>`<a class="zeile" href="#thema-${t.id}"><span><b>${esc(t.n)}</b><small>${t.st}</small></span>${M().gram[t.id]?'<span class="hk">geübt</span>':IC.vor.replace('<svg','<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"')}</a>`,
+    vz=(v,zus)=>`<a class="zeile" href="#verb-${v.inf}"><span><b>${esc(v.inf)}</b><small>${esc(v.de)}${zus?`: ${esc(zus)}`:''}</small></span>${IC.vor.replace('<svg','<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"')}</a>`;
+  zeige(oben('Grammatik','Nachschlagen und üben','basis')+`<div class="p"><input class="feld" id="su" type="search" aria-label="Grammatik durchsuchen" autocomplete="off" autocapitalize="off" placeholder="Suchen: ${S.l==='it'?'Zukunft, vado, Artikel':'Zukunft, fui, Artikel'}"><div id="li"></div></div>`,1);
+  const F=V.map(v=>({v,f:beuge(v)}));
+  const male=()=>{const s=suchtext($('#su').value);
+    if(!s){$('#li').innerHTML=`<button class="knopf" style="margin-top:14px" data-geh="konj">Konjugieren üben</button>`+['A1','A2','B1'].map(a=>`<h3 class="ab">${a}: ${{A1:'Grundlagen',A2:'Erzählen und genauer werden',B1:'Höflich sein und Meinungen'}[a]}</h3>`+G.filter(t=>t.st===a).map(tz).join('')).join('')+`<h3 class="ab">Verben in allen Zeiten</h3>`+V.map(v=>vz(v)).join('');return}
+    const t=G.filter(t=>suchtext(t.n+' '+t.such).includes(s));
+    const v=F.map(({v,f})=>{if(suchtext(v.inf).startsWith(s)||suchtext(v.de).includes(s))return vz(v);
+      for(let z=0;z<f.length;z++)for(let p=0;p<6;p++)if(suchtext(f[z][p])===s||suchtext(f[z][p].replace(/\/[ae]$/,''))===s)return vz(v,`${f[z][p]}, ${PDE[p]}, ${ZEIT[S.l][z][0]}`);return ''}).join('');
+    $('#li').innerHTML=t.map(tz).join('')+v||'<p class="kl" style="margin-top:16px">Nichts gefunden. Versuche ein deutsches Stichwort oder eine Verbform.</p>'};
+  $('#su').oninput=male;male()}
+function vThema(t){
+  const de=D[S.l].gram,n=de[de.indexOf(t)+1];
+  zeige(oben(t.n,'Grammatik '+t.st,'gram')+`<div class="p">${t.b.map(b=>b.k==='&'?`<p style="margin:0 0 12px">${esc(b.t)}</p>`:
+    b.k==='|'?`<div class="tab${b.z[0].length>3?' eng':''}"><table>${b.z.map((z,i)=>`<tr>${z.map((c,j)=>i===0&&z[0]===''||j===0&&z.length>1?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`:
+    `<div class="zeile"><span><b>${esc(b.t)}</b><small>${esc(b.de)}</small></span>${tonKnopf(b.t)}</div>`).join('')}
+  <div class="stapel ab"><button class="knopf" data-geh="thema-${t.id}-ueben">${M().gram[t.id]?'Nochmals üben':'Jetzt üben'}</button>${ZEIT[S.l].some(z=>z[2]===t.id)?`<button class="knopf z" data-geh="konj-${ZEIT[S.l].findIndex(z=>z[2]===t.id)}">Diese Zeitform konjugieren</button>`:''}${n?`<button class="knopf z" data-geh="thema-${n.id}">Weiter: ${esc(n.n)}</button>`:''}</div></div>`,1)}
+function vThemaUeben(t){
+  runde(t.n,'thema-'+t.id,mischen(t.q),(gut,n)=>{const ok=gut>=n-1;if(ok){M().gram[t.id]=1;t.b.filter(b=>b.k==='*').forEach(b=>karteDazu(b.t,b.de))}geuebt();speichern();
+    zeige(oben(t.n,'Fertig','thema-'+t.id)+`<div class="p stapel"><h2>${gut} von ${n} beim ersten Mal richtig</h2><p>${ok?'Das sitzt fürs Erste. Die Beispielsätze liegen jetzt bei deinen Wörtern.':'Lies die Erklärung nochmals und versuch es dann erneut.'}</p>${ok?'<button class="knopf" data-geh="orte">Zurück zum Platz</button>':`<button class="knopf" data-geh="thema-${t.id}">Erklärung ansehen</button>`}<button class="knopf z" data-geh="gram">Alle Themen</button></div>`,1)})}
+function vVerb(v){
+  const f=beuge(v);
+  zeige(oben(v.inf,v.de,'gram')+`<div class="p"><p class="kl">Tippe auf eine Form, um sie zu hören.${S.l==='it'&&v.x[7]==='e'?' In der Vergangenheit steht «essere»: -o/-i für Männer, -a/-e für Frauen.':''}</p>${ZEIT[S.l].map((z,i)=>`<h3 class="ab">${z[0]}</h3><p class="kl">${z[1]} · <a href="#thema-${z[2]}" style="color:var(--ht)">Erklärung</a></p><div class="tab vt"><table>${f[i].map((x,p)=>`<tr><th>${PERS[S.l][p]}</th><td><button data-ton="${esc(x.replace(/\/[ae]$/,''))}">${esc(x)}</button></td></tr>`).join('')}</table></div>`).join('')}
+  <div class="stapel ab"><button class="knopf z" data-geh="gram">Alle Themen und Verben</button></div></div>`,1)}
+function vKonj(start){
+  const V=D[S.l].verb,Z=ZEIT[S.l];let z=Math.min(Math.max(+start||0,0),Z.length-1);
+  zeige(oben('Konjugieren üben','Zehn Formen','gram')+`<div class="p stapel"><label for="ze">Welche Zeitform?</label><select class="feld" id="ze">${Z.map((x,i)=>`<option value="${i}"${i===z?' selected':''}>${x[0]} (${x[1]})</option>`).join('')}<option value="-1">alle gemischt</option></select><button class="knopf" id="los">Los</button><button class="knopf z" id="er">Erklärung dazu</button></div>`,1);
+  $('#er').onclick=()=>geh(+$('#ze').value<0?'gram':'thema-'+Z[+$('#ze').value][2]);
+  $('#los').onclick=()=>{const w=+$('#ze').value,items=[],da=new Set();
+    while(items.length<10){const v=V[Math.floor(Math.random()*V.length)],i=w<0?Math.floor(Math.random()*Z.length):w,p=Math.floor(Math.random()*6),k=v.inf+i+p;if(da.has(k))continue;da.add(k);
+      const f=beuge(v),r=f[i][p],falsch=[...new Set([...mischen(f[i]).slice(0,3),...mischen(f.filter((_,j)=>j!==i).map(y=>y[p]))])].filter(y=>y!==r).slice(0,3);
+      items.push({q:`${PERS[S.l][p].split(',')[0]} ___ (${v.inf}: ${v.de}, ${Z[i][0]})`,a:[r,...falsch]})}
+    runde('Konjugieren','konj',items,(gut,n)=>{geuebt();speichern();zeige(oben('Konjugieren','Fertig','gram')+`<div class="p stapel"><h2>${gut} von ${n} beim ersten Mal richtig</h2><button class="knopf" data-geh="konj-${Math.max(w,0)}">Noch eine Runde</button><button class="knopf z" data-geh="gram">Zur Grammatik</button></div>`,1)})}}
+
+/* ---------- Einstufung: 6 Fragen pro Stufe, ab 4 richtigen geht es weiter ---------- */
+const NIV={0:['Vor A1','Du stehst am Anfang. Die ersten Orte und Grammatikthemen sind genau richtig.'],1:['A1','Du verstehst einfache Sätze und vertraute Wörter.'],2:['A2','Du verstehst häufige Alltagssätze, auch über gestern und morgen.'],
+ 3:['B1','Du verstehst das Wichtigste, wenn klar über Vertrautes gesprochen wird.'],4:['B2','Du verstehst auch längere und verschachtelte Sätze.'],5:['C1','Du verstehst auch Feinheiten und feste Wendungen. Vielleicht bist du noch weiter, C2 misst dieser Test nicht.']};
+const letzterTest=()=>M().test[M().test.length-1];
+function vTest(){
+  zeige(oben('Einstufung',L[S.l].de,'stand')+`<div class="p stapel"><h2>Wo stehst du?</h2><p>Der Test beginnt bei A1 und wird schwieriger. Pro Stufe kommen sechs Fragen. Sind vier richtig, geht es zur nächsten Stufe, höchstens bis C1.</p><p>Rate nicht: «Weiss ich nicht» macht das Ergebnis genauer. Dauer: etwa 2 bis 8 Minuten, mit Ton.</p><button class="knopf" id="los">Test starten</button></div>`,1);
+  $('#los').onclick=()=>{let s=0;const punkte=[],fehler=[];
+    const stufe=()=>{const P=D[S.l].test[s],F=[...mischen(P.filter(x=>!x.hoer)).slice(0,4),...mischen(P.filter(x=>x.hoer)).slice(0,2)];let i=0,g=0;
+      const nx=()=>{if(i<F.length)return frage(F[i],oben('Einstufung',`Stufe ${STUFE[s]}, Frage ${i+1} von 6`,'stand')+`<div class="balken"><i style="width:${i/6*100}%"></i></div>`,false,ok=>{if(ok)g++;else fehler.push({...F[i],s:STUFE[s]});i++;nx()});
+        punkte.push(g);if(g>=4&&++s<5)return stufe();ende()};nx()};
+    const ende=()=>{const n=punkte.filter(g=>g>=4).length,alt=letzterTest();M().test=[...M().test,{d:heute(),n,p:punkte}].slice(-20);geuebt();speichern();
+      zeige(oben('Einstufung','Ergebnis','stand')+`<div class="p"><p class="kl">Geschätzter Stand</p><p class="niv">${NIV[n][0]}</p><p>${NIV[n][1]}</p>${n<5?`<p style="margin-top:10px">Stufe ${STUFE[n]}: ${punkte[n]} von 6 richtig, vier braucht es.</p>`:''}${alt?`<p style="margin-top:10px">Beim letzten Mal: ${NIV[alt.n][0]}.</p>`:''}
+      ${fehler.length?`<h3 class="ab">Das war noch nicht klar</h3>${fehler.map(x=>`<div class="zeile"><span><small>${x.s}${x.hoer?' · '+esc(x.hoer):''}</small><b>${esc(x.q.replace('___','…'))}</b><small class="ok">${esc(x.a[0])}</small></span></div>`).join('')}`:''}
+      <p class="kl ab">Der Test prüft Lesen, Hören und Grammatik mit wenigen Fragen. Das ist eine grobe Schätzung und kein Sprachzertifikat. Sprechen und Schreiben misst er nicht.</p>
+      <div class="stapel" style="margin-top:14px"><button class="knopf" data-geh="stand">Dein Stand</button><button class="knopf z" data-geh="orte">Zurück zum Platz</button></div></div>`,1)};
+    stufe()}}
+
+/* ---------- Dein Stand ---------- */
+const KANN={bar:'im Café bestellen und bezahlen',ristorante:'im Restaurant bestellen und eine Allergie nennen',mercato:'auf dem Markt einkaufen',negozio:'Kleider anprobieren und kaufen',hotel:'im Hotel einchecken',stazione:'ein Billett kaufen und das Gleis finden',strada:'nach dem Weg fragen und ihn verstehen',incontro:'mich vorstellen und plaudern',farmacia:'in der Apotheke Beschwerden schildern',smarrito:'einen Verlust melden'};
+const kannich=()=>D[S.l].orte.filter(o=>stufen(o.id)[2]).length;
+function vStand(){
+  const t=letzterTest(),K=Object.values(M().karten),O=D[S.l].orte,h=heute(),sicher=K.filter(k=>k.b>=4).length,mitte=K.filter(k=>k.b>=2&&k.b<4).length;
+  const lv=o=>{const s=stufen(o.id),z=M().zeit[o.id],alt=s[2]&&z&&h-z>=30;return s[2]?[alt?'auffrischen':'ohne Hilfe',alt?`zuletzt vor ${h-z} Tagen`:'Das kannst du.',!alt]:s[1]?['mit Hilfe','Als Nächstes ohne Hilfe versuchen.']:s[0]?['vorbereitet','Als Nächstes ins Gespräch.']:['offen','Noch nicht begonnen.']};
+  const mass=(n,a,b)=>`<div class="mass"><div class="reihe"><span>${n}</span><b>${a} von ${b}</b></div><div class="balken"><i style="width:${b?a/b*100:0}%"></i></div></div>`;
+  zeige(oben('Dein Stand',L[S.l].de,'orte')+`<div class="p"><p class="kl">Geschätzter Stand beim Verstehen</p><p class="niv">${t?NIV[t.n][0]:'Noch offen'}</p><p>${t?NIV[t.n][1]:'Der kurze Test schätzt dich zwischen A1 und C1 ein.'}</p>
+  <div class="leiter" aria-hidden="true">${STUFE.map((s,i)=>`<div><i style="--f:${t&&t.p[i]!==undefined?(i<t.n?100:t.p[i]/6*100):0}%"></i>${s}</div>`).join('')}</div>
+  ${t?`<p class="kl">Test vor ${h-t.d} Tagen.${M().test.length>1?` Verlauf: ${M().test.slice(-6).map(x=>NIV[x.n][0]).join(', ')}.`:''} Ein neuer Test lohnt sich etwa einmal im Monat.</p>`.replace('vor 0 Tagen','von heute').replace('vor 1 Tagen','von gestern'):''}
+  <button class="knopf ${t&&h-t.d<30?'z':''}" style="margin-top:12px" data-geh="test">${t?'Test wiederholen':'Stand einschätzen'}</button>
+  <h3 class="ab">Ich kann im Gespräch …</h3><p class="kl">Zählt, sobald du ein Gespräch ohne Hilfe geschafft hast.</p>${O.map(o=>{const [a,b,gut]=lv(o);return `<a class="zeile" href="#ort-${o.id}"><span><b style="font-size:17px">${KANN[o.id]}</b><small>${b}</small></span><span class="${gut?'hk':'kl'}" style="flex:none">${a}</span></a>`}).join('')}
+  <h3 class="ab">Gelernt</h3>${mass('Gespräche ohne Hilfe',kannich(),O.length)+mass('Grammatik geübt',D[S.l].gram.filter(x=>M().gram[x.id]).length,D[S.l].gram.length)+mass('Texte verstanden',D[S.l].texte.filter(x=>M().text[x.id]).length,D[S.l].texte.length)+mass('Karten sicher',sicher,K.length)}
+  <p class="kl" style="margin-top:8px">${K.length?`${sicher} sicher, ${mitte} im Aufbau, ${K.length-sicher-mitte} neu. «Sicher» heisst: viermal in wachsenden Abständen gewusst.`:'Karten entstehen beim Üben und Lesen.'}</p>
+  <h3 class="ab">Letzte sieben Tage</h3><div class="tage" role="img" aria-label="An ${S.tage.filter(d=>h-d<7).length} von 7 Tagen geübt">${[6,5,4,3,2,1,0].map(d=>`<div><i class="${S.tage.includes(h-d)?'an':''}"></i>${['So','Mo','Di','Mi','Do','Fr','Sa'][(new Date().getDay()-d+7)%7]}</div>`).join('')}</div>
+  <p class="kl ab">Die Gespräche und Texte in Piazza decken den Reisealltag auf A1 ab und führen in A2 hinein, die Grammatik reicht bis B1. Für mehr brauchst du zusätzlich echte Gespräche, Filme und Bücher.</p></div>`,1)}
+
 function naechstes(){
   const f=faellig().length;if(f>=8)return {t:'Wörter wiederholen',u:f+' Karten sind heute fällig',h:'wdh'};
-  // Nach jedem fertigen Ort kommt ein Lesetext dran
+  // Nach jedem fertigen Ort kommen ein Grammatikthema und ein Lesetext dran
+  const te=letzterTest(),G=D[S.l].gram,gt=t=>({t:'Grammatik: '+t.n,u:'Kurz erklärt, dann üben',h:'thema-'+t.id});
+  if(D[S.l].orte.reduce((a,o)=>a+stufen(o.id).filter(Boolean).length,0)>=6&&(!te||heute()-te.d>=30))return {t:'Stand einschätzen',u:te?'Der letzte Test ist über einen Monat her':'Kurzer Test von A1 bis C1',h:'test'};
   const T=D[S.l].texte,O=D[S.l].orte,text=t=>({t:'Lesen: '+t.n,u:t.de,h:'text-'+t.id});
   for(let i=0;i<O.length;i++){const o=O[i],k=stufen(o.id).indexOf(0);if(k>=0)return {t:o.n+': '+SN[k],u:o.de,h:`ort-${o.id}-${SK[k]}`};
+    if(G[i]&&!M().gram[G[i].id])return gt(G[i]);
     if(T[i]&&!M().text[T[i].id])return text(T[i])}
+  const gr=G.find(t=>!M().gram[t.id]);if(gr)return gt(gr);
   if(f)return {t:'Wörter wiederholen',u:f+(f>1?' Karten sind':' Karte ist')+' heute fällig',h:'wdh'};
-  const o=O[heute()%O.length];return {t:o.n+' ohne Hilfe',u:'Alle Lichter brennen. Bleib im Gespräch.',h:`ort-${o.id}-frei`}}
+  const o=[...O].sort((a,b)=>(M().zeit[a.id]||0)-(M().zeit[b.id]||0))[0];return {t:o.n+' ohne Hilfe',u:'Alle Lichter brennen. Bleib im Gespräch.',h:`ort-${o.id}-frei`}}
 function vOrte(){
   const n=naechstes(),n1=D[S.l].orte.reduce((a,o)=>a+stufen(o.id).filter(Boolean).length,0);
   zeige(`<div class="kopf"><div class="reihe"><h1>${L[S.l].platz}</h1><button class="rund" data-geh="einst" aria-label="Einstellungen">${IC.rad}</button></div>
   <div class="wahl" role="group" aria-label="Sprache">${['it','es'].map(l=>`<button data-l2="${l}" aria-pressed="${l===S.l}">${L[l].n}</button>`).join('')}</div>
   <svg class="sil" viewBox="0 0 360 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SIL[S.l]}</svg></div>
   <button class="weiter" data-geh="${n.h}"><span><small>Als Nächstes</small><b>${esc(n.t)}</b><small>${esc(n.u)}</small></span><span style="flex:none" class="knopfpfeil">${'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500"><path d="M9 5l7 7-7 7"/></svg>'}</span></button>
+  <button class="standz" data-geh="stand"><span><b>Dein Stand: ${letzterTest()?NIV[letzterTest().n][0]+' (geschätzt)':'noch nicht eingeschätzt'}</b><small>${kannich()} von ${D[S.l].orte.length} Gesprächen ohne Hilfe geschafft</small></span>${IC.vor.replace('<svg','<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"')}</button>
   <div class="platz">${D[S.l].orte.map((o,i)=>{const st=stufen(o.id),a=st.filter(Boolean).length;return `<button class="haus" data-geh="ort-${o.id}" aria-label="${esc(o.n)}, ${esc(o.de)}, ${a} von 3 Stufen geschafft">${hausBild(o,i,st)}<span><b>${esc(o.n)}</b><small>${esc(o.de)}</small></span></button>`}).join('')}</div>
   <p class="p kl">Jedes Haus hat drei Fenster. Mit jeder geschafften Stufe geht ein Licht an. Bis jetzt ${n1===1?'brennt 1 Licht':`brennen ${n1} Lichter`} von ${D[S.l].orte.length*3}.</p>`+nav('orte'))}
 
 function vOrt(o){
-  const st=stufen(o.id),T=['Die wichtigsten Sätze hören und nachsprechen','Du siehst mögliche Antworten und sprichst eine davon','Du hörst nur zu und antwortest frei, höchstens einmal mit Hilfe'];
-  zeige(oben(o.n,o.de,'orte')+`<div class="p"><p>${esc(o.ziel)}.</p>
+  const st=stufen(o.id),T=['Die wichtigsten Sätze hören, nachsprechen und selbst bauen','Du siehst mögliche Antworten und sprichst eine davon','Du hörst nur zu und antwortest frei, höchstens einmal mit Hilfe'];
+  zeige(oben(o.n,o.de,'orte')+`<div class="p"><p>${esc(o.ziel)}.</p>${o.id==='incontro'&&!S.name?'<button class="knopf z" style="margin-top:12px" data-geh="einst">Zuerst deinen Vornamen eintragen</button>':''}
   ${SN.map((n,i)=>`<button class="stufe" data-geh="ort-${o.id}-${SK[i]}"><i class="${st[i]?'an':''}"></i><span style="flex:1"><b>${n}</b><small>${T[i]}</small></span>${st[i]?'<span class="hk">geschafft</span>':''}</button>`).join('')}
   <h3 class="ab">Wichtige Sätze</h3>${o.phr.map(mein).map(p=>`<div class="zeile"><span><b>${esc(p.t)}</b><small>${esc(p.de)}</small></span>${tonKnopf(p.t)}</div>`).join('')}
   <h3 class="ab">Gut zu wissen</h3>${o.tipps.map(t=>`<p style="margin-top:10px">${esc(t)}</p>`).join('')}</div>`+nav('orte'))}
@@ -1445,15 +2297,16 @@ function vUeben(o){
     <div class="p stapel mitte" style="gap:18px;padding-top:34px"><p class="satz" id="satz">${esc(p.t)}</p><p>${esc(p.de)}</p>
     <div class="reihe" style="justify-content:center">${tonKnopf(p.t)}<button class="rund" id="lang" aria-label="Langsam anhören">${IC.schnecke}</button></div>
     <button class="mik" id="mik" aria-label="Nachsprechen">${IC.mik}</button><p class="mel" id="mel" aria-live="polite">Hör zu und sprich nach</p>
-    <button class="knopf" id="w">${i<ph.length-1?'Nächster Satz':'Fertig'}</button></div>`,1);
+    <button class="knopf" id="w">${i<ph.length-1?'Nächster Satz':'Jetzt selbst bauen'}</button></div>`,1);
     sag(p.t);$('#lang').onclick=()=>sag(p.t,{langsam:true});
     $('#mik').onclick=async e=>{const a=await aufnehmen(e.currentTarget,$('#mel'));if(!a)return;
       const b=a.reduce((x,y)=>treffer(p.t,y,S.l,false)>treffer(p.t,x,S.l,false)?y:x),q=treffer(p.t,b,S.l,false);
       $('#satz').innerHTML=markiert(p.t,b);$('#mel').innerHTML=q>=.99?'<b class="ok">Alles verstanden!</b>':q>=.6?'Gut verstanden. Die unterstrichenen Wörter kamen nicht klar an.':`Gehört: «${esc(b)}». Hör nochmals langsam zu.`};
-    $('#w').onclick=()=>{if(++i<ph.length)return male();
-      const n=o.phr.reduce((s,p)=>s+karteDazu(p.t,p.de),0);stufen(o.id)[0]=1;speichern();
+    $('#w').onclick=()=>{if(++i<ph.length)return male();still();bauen(o,ph,schluss)}};
+  const schluss=()=>{
+      const n=o.phr.reduce((s,p)=>s+karteDazu(p.t,p.de),0);stufen(o.id)[0]=1;geuebt();speichern();
       zeige(oben(o.n,'Vorbereiten','ort-'+o.id)+`<div class="p stapel"><h2>Das erste Licht brennt</h2><p>${n?n+' Sätze liegen jetzt bei deinen Wörtern und kommen zur Wiederholung.':'Die Sätze sind schon bei deinen Wörtern.'}</p>
-      <button class="knopf" data-geh="ort-${o.id}-hilfe">Zum Gespräch</button><button class="knopf z" data-geh="wdh">Zuerst Sätze abfragen</button><button class="knopf z" data-geh="orte">Zurück zum Platz</button></div>`,1)}};
+      <button class="knopf" data-geh="ort-${o.id}-hilfe">Zum Gespräch</button><button class="knopf z" data-geh="wdh">Zuerst Sätze abfragen</button><button class="knopf z" data-geh="orte">Zurück zum Platz</button></div>`,1)};
   male()}
 
 function vGespraech(o,frei){
@@ -1494,7 +2347,7 @@ function vGespraech(o,frei){
 
 function auswertung(o,frei,log){
   still();let neu=0;const gesagt=log.filter(x=>x.wie!=='wahl').length,half=log.filter(x=>x.half).length;
-  const licht=frei?half<=1:gesagt*2>=log.length,schon=stufen(o.id)[frei?2:1];if(licht)stufen(o.id)[frei?2:1]=1;
+  const licht=frei?half<=1:gesagt*2>=log.length,schon=stufen(o.id)[frei?2:1];if(licht){stufen(o.id)[frei?2:1]=1;if(frei)M().zeit[o.id]=heute()}geuebt();
   const teile=log.map(x=>{const g=x.wie==='wahl'?null:x.geh,q=g?treffer(x.op.t,g):0; // Füllwörter wie «grazie» zählen im Gespräch nicht als Fehler
     
     const gut=g&&q>=.85;if(!gut&&!x.op.auch)neu+=karteDazu(x.op.roh.t,x.op.roh.de);
@@ -1536,7 +2389,7 @@ function vText(t){
   t.q.forEach((q,i)=>{const d=document.createElement('div');d.className='wahl2';d.style.marginTop='16px';const a=q.a.map((x,k)=>({x,k})).sort(()=>Math.random()-.5);
     d.innerHTML=`<b>${esc(q.f)}</b>`+a.map(y=>`<button data-k="${y.k}">${esc(y.x)}</button>`).join('');fr.append(d);
     d.onclick=e=>{const k=e.target.dataset.k;if(k===undefined||ok.has(i))return;if(k!=='0'){e.target.classList.add('x');return}
-      e.target.classList.add('r');ok.add(i);if(ok.size===t.q.length){M().text[t.id]=1;speichern();const T=D[S.l].texte,n=T[T.indexOf(t)+1];
+      e.target.classList.add('r');ok.add(i);if(ok.size===t.q.length){M().text[t.id]=1;geuebt();speichern();const T=D[S.l].texte,n=T[T.indexOf(t)+1];
         fr.insertAdjacentHTML('beforeend',`<div class="stapel ab"><p class="ok"><b>Text verstanden!</b></p>${n?`<button class="knopf" data-geh="text-${n.id}">Weiter: ${esc(n.n)}</button>`:''}<button class="knopf z" data-geh="lesen">Alle Texte</button></div>`)}}})}
 
 /* Wörter */
@@ -1552,10 +2405,15 @@ function vWdh(){
     const t=q[0],k=M().karten[t],p=mein({t,de:k.de});
     zeige(oben('Wiederholen',`Noch ${q.length}`,'woerter')+`<div class="balken"><i style="width:${fertig/n*100}%"></i></div><div class="p stapel" style="gap:16px"><div class="karte"><p style="font-size:21px;font-weight:600">${esc(p.de)}</p>${k.sd?`<p class="kl">Im Satz: ${esc(k.sd)}</p>`:''}<p class="satz" id="lo" hidden></p>${k.s?`<p class="f" id="bs" hidden>${esc(k.s)}</p>`:''}</div>
     <button class="mik" id="mik" aria-label="Auf ${L[S.l].de} sagen">${IC.mik}</button><p class="mel" id="mel" aria-live="polite">Sag es auf ${L[S.l].de}</p><div id="kn"><button class="knopf z" id="auf">Lösung zeigen</button></div></div>`,1);
+    if(kannSprechen()&&k.b>=2&&k.b%2===0){ // gefestigte Karten jedes zweite Mal übers Ohr
+      const [a]=$('.karte').children;a.textContent='Was heisst das?';a.insertAdjacentHTML('afterend',tonKnopf(p.t).replace('class="rund"','class="rund" style="margin:0 auto"').replace(/aria-label="[^"]*"/,'aria-label="Anhören"'));
+      const im=$('.karte .kl');if(im)im.remove();$('#mik').remove();$('#mel').textContent='Hör zu und überlege dir die Bedeutung';sag(p.t);
+      $('#auf').onclick=()=>{a.textContent=p.de;auf()}}
     const auf=(h)=>{const lo=$('#lo');lo.hidden=false;lo.innerHTML=h||esc(p.t);if(k.s)$('#bs').hidden=false;sag(k.s?p.t+'. '+k.s:p.t);
       $('#kn').innerHTML='<div class="reihe"><button class="knopf z" id="no">Nochmals</button><button class="knopf" id="ja">Gewusst</button></div>';
       $('#no').onclick=()=>{k.b=0;k.d=heute();q.push(q.shift());speichern();male()};
-      $('#ja').onclick=()=>{k.b=Math.min(k.b+1,IV.length-1);k.d=heute()+IV[k.b];q.shift();fertig++;speichern();male()}};
+      $('#ja').onclick=()=>{k.b=Math.min(k.b+1,IV.length-1);k.d=heute()+IV[k.b];q.shift();fertig++;geuebt();speichern();male()}};
+    if(!$('#mik'))return;
     $('#auf').onclick=()=>auf();
     $('#mik').onclick=async e=>{const a=await aufnehmen(e.currentTarget,$('#mel'));if(!a)return;const b=a.reduce((x,y)=>treffer(p.t,y,S.l,false)>treffer(p.t,x,S.l,false)?y:x),r=treffer(p.t,b,S.l,false);
       auf(markiert(p.t,b));$('#mel').innerHTML=r>=.85?'<b class="ok">Richtig!</b>':`Gehört: «${esc(b)}»`}};
@@ -1566,7 +2424,7 @@ function vBasis(){
   const b=D[S.l].bs,satz=b['Rettungssätze'].map(paar),zeil=p=>`<div class="zeile"><span><b>${esc(p.t)}</b><small>${esc(p.de)}</small></span>${tonKnopf(p.t)}</div>`,da=satz.every(p=>Object.hasOwn(M().karten,p.t));
   const zu=(t,h,auf)=>`<details${auf?' open':''}><summary>${t}</summary>${h}</details>`;
   zeige(`<div class="p"><h2 style="margin-bottom:12px">Grundlagen</h2>
-  <button class="knopf" data-geh="zahlen">${IC.ton}Zahlen und Preise üben</button><div style="height:8px"></div>`
+  <button class="knopf" data-geh="zahlen">${IC.ton}Zahlen und Preise üben</button><div style="height:10px"></div><button class="knopf z" data-geh="gram">${IC.buch}Grammatik und Verben nachschlagen</button><div style="height:8px"></div>`
   +zu('Rettungssätze',`<p class="kl">Diese Sätze helfen in jedem Gespräch weiter.</p>${satz.map(zeil).join('')}<button class="knopf z" id="alle" style="margin-top:12px" ${da?'disabled':''}>${da?'Bei deinen Wörtern':'Alle zu meinen Wörtern'}</button>`,1)
   +zu('Erste Wörter',b['Erste Wörter'].map(paar).map(zeil).join(''))
   +zu('Aussprache',b.Aussprache.map(x=>x.split(' | ')).map(([s,r,w,d])=>`<div class="zeile"><span><b>${esc(s)}</b><small>${esc(r)}</small><small><span class="f" style="color:var(--ink);font-weight:600">${esc(w)}</span> (${esc(d)})</small></span>${tonKnopf(w)}</div>`).join(''))
@@ -1609,7 +2467,7 @@ function vEinst(){
   <p class="kl" style="margin-top:10px">Beim Sprechen schickt der Browser die Aufnahme meist an seinen Erkennungsdienst (bei Chrome: Google). Die App selbst speichert keine Aufnahmen.</p>
   <h3 class="ab">Lernstand sichern</h3><p class="kl" style="margin:6px 0">Der Lernstand liegt nur auf diesem Gerät. Kopiere den Text, um ihn zu sichern oder auf ein anderes Gerät zu nehmen.</p>
   <textarea class="feld" id="si" rows="4" aria-label="Lernstand"></textarea><div class="reihe" style="margin-top:8px"><button class="knopf z" id="ko">Kopieren</button><button class="knopf z" id="ei">Einlesen</button></div><p class="mel" id="mel" aria-live="polite"></p>
-  <p class="kl ab">Piazza <span id="appVersionLabel">v2026-12-29.3</span></p></div>`,1);
+  <p class="kl ab">Piazza <span id="appVersionLabel">v2026-12-29.4</span></p></div>`,1);
   $('#ge').value=S.g;$('#te').value=String(S.tempo);$('#si').value=JSON.stringify(S);
   const neu=()=>{speichern();$('#si').value=JSON.stringify(S)};
   $('#na').oninput=e=>{S.name=e.target.value.trim();neu()};$('#ge').onchange=e=>{S.g=e.target.value;neu()};$('#te').onchange=e=>{S.tempo=+e.target.value;neu();sag(S.l==='it'?'Buongiorno, come va?':'Buenos días, ¿qué tal?')};
@@ -1622,7 +2480,10 @@ function route(){
   const [a,b,c]=location.hash.slice(1).split('-'),o=D[S.l].orte.find(x=>x.id===b),t=D[S.l].texte.find(x=>x.id===b);
   if(a==='ort'&&o)return c==='ueben'?vUeben(o):c==='hilfe'?vGespraech(o,false):c==='frei'?vGespraech(o,true):vOrt(o);
   if(a==='text'&&t)return vText(t);
-  ({lesen:vLesen,woerter:vWoerter,wdh:vWdh,basis:vBasis,zahlen:vZahlen,einst:vEinst}[a]||vOrte)()}
+  if(a==='thema'&&them(b))return c==='ueben'?vThemaUeben(them(b)):vThema(them(b));
+  const v=D[S.l].verb.find(x=>x.inf===b);if(a==='verb'&&v)return vVerb(v);
+  if(a==='konj')return vKonj(b);
+  ({lesen:vLesen,woerter:vWoerter,wdh:vWdh,gram:vGram,test:vTest,stand:vStand,basis:vBasis,zahlen:vZahlen,einst:vEinst}[a]||vOrte)()}
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-geh]');if(g&&!g.disabled){if(location.hash==='#'+g.dataset.geh)route();else geh(g.dataset.geh);return}
   const t=e.target.closest('[data-ton]');if(t){hoerAuf();sag(t.dataset.ton,{sprache:t.dataset.sp||S.l});return}
@@ -1630,7 +2491,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden){still();hoerAuf()}});
 if(kannSprechen())speechSynthesis.onvoiceschanged=()=>{if(location.hash==='#einst'&&document.activeElement===document.body)vEinst()};
 addEventListener('hashchange',route);route();
-window.PIAZZA={D,L,zahlwort,waehle,norm,treffer,mein,willWiederholen}; // für Tests
+window.PIAZZA={D,L,beuge,zahlwort,waehle,norm,treffer,mein,willWiederholen}; // für Tests
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
