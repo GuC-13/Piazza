@@ -1254,7 +1254,7 @@ carta | Papier, Karte | carta | Brief, Speisekarte
 <script>
 "use strict";
 {
-const $=(s,e=document)=>e.querySelector(s), app=$('#app'), VERSION='v2026-12-29.2';
+const $=(s,e=document)=>e.querySelector(s), app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const roh=id=>$('#'+id).textContent.trim().split('\n');
 const paar=s=>{const i=s.indexOf(' = ');return {t:s.slice(0,i).trim(),de:s.slice(i+3).trim()}};
@@ -1609,7 +1609,7 @@ function vEinst(){
   <p class="kl" style="margin-top:10px">Beim Sprechen schickt der Browser die Aufnahme meist an seinen Erkennungsdienst (bei Chrome: Google). Die App selbst speichert keine Aufnahmen.</p>
   <h3 class="ab">Lernstand sichern</h3><p class="kl" style="margin:6px 0">Der Lernstand liegt nur auf diesem Gerät. Kopiere den Text, um ihn zu sichern oder auf ein anderes Gerät zu nehmen.</p>
   <textarea class="feld" id="si" rows="4" aria-label="Lernstand"></textarea><div class="reihe" style="margin-top:8px"><button class="knopf z" id="ko">Kopieren</button><button class="knopf z" id="ei">Einlesen</button></div><p class="mel" id="mel" aria-live="polite"></p>
-  <p class="kl ab">Piazza <span id="appVersionLabel">${VERSION}</span></p></div>`,1);
+  <p class="kl ab">Piazza <span id="appVersionLabel">v2026-12-29.3</span></p></div>`,1);
   $('#ge').value=S.g;$('#te').value=String(S.tempo);$('#si').value=JSON.stringify(S);
   const neu=()=>{speichern();$('#si').value=JSON.stringify(S)};
   $('#na').oninput=e=>{S.name=e.target.value.trim();neu()};$('#ge').onchange=e=>{S.g=e.target.value;neu()};$('#te').onchange=e=>{S.tempo=+e.target.value;neu();sag(S.l==='it'?'Buongiorno, come va?':'Buenos días, ¿qué tal?')};

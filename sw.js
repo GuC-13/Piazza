@@ -1,4 +1,4 @@
-const CACHE_NAME = "piazza-cache-v2";
+const CACHE_NAME = "piazza-cache-v3";
 const FILES_TO_CACHE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
