@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Piazza</title>
+<meta name="theme-color" content="#0b5d4b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--h:#0b5d4b;--h2:#d9ece4;--akz:#cf3521;--sky:#ffb79d;--sky2:#ffd9c4;--bg:#fff;--fl:#f0f3f1;--ink:#17211e;--ink2:#55625d;--li:#d5dcd8;--gut:#0b6b45;--auf:#fff;--ht:#0b5d4b}
+[data-l=es]{--h:#1d3c9c;--h2:#dfe5fa;--akz:#b8390f;--sky:#ffc835;--sky2:#ffe48f;--fl:#f1f3f9;--ink:#171c2b;--ink2:#565d72;--li:#d6dae6;--ht:#1d3c9c}
+@media(prefers-color-scheme:dark){
+:root{--h:#12705b;--h2:#16382f;--akz:#ff7a63;--sky:#4a2f3c;--sky2:#2a2030;--bg:#101614;--fl:#1b2421;--ink:#eef4f1;--ink2:#a6b4ae;--li:#33403b;--gut:#63d3a0;--ht:#7fd9bf}
+[data-l=es]{--h:#3353bd;--h2:#1d2a57;--akz:#ff9468;--sky:#3b3357;--sky2:#22223f;--bg:#10131d;--fl:#1b2030;--ink:#eef1fa;--ink2:#a8b0c8;--li:#343b52;--ht:#a9bbff}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+:focus-visible{outline:3px solid var(--akz);outline-offset:2px}
+.f{font-family:"Noto Serif",Georgia,serif}
+#app{max-width:720px;margin:0 auto;min-height:100dvh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+#app.voll{padding-bottom:0}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.15;margin:0}
+h2{font-size:26px}h3{font-size:19px}
+p{margin:0}
+.kopf{background:linear-gradient(var(--sky),var(--sky2));position:relative;overflow:hidden;padding:18px 16px 0}
+.kopf h1{font-size:46px;color:#2a1712}[data-l=es] .kopf h1{color:#171c2b}
+@media(prefers-color-scheme:dark){.kopf h1,[data-l=es] .kopf h1{color:#fff}}
+.kopf svg.sil{display:block;width:calc(100% + 32px);height:96px;margin:-26px -16px 0}
+.reihe{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.wahl{display:flex;background:var(--bg);border-radius:12px;padding:4px;margin:10px 0;position:relative;z-index:1}
+.wahl button{flex:1;text-align:center;min-height:44px;border-radius:9px;font-weight:600}
+.wahl [aria-pressed=true]{background:var(--h);color:#fff}
+.rund{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--h2);color:var(--ht)}
+.rund svg,.knopf svg,nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.weiter{display:flex;gap:12px;align-items:center;width:100%;background:var(--h);color:#fff;padding:14px 16px}
+.weiter b{display:block;font-size:18px}.weiter span{flex:1}
+.platz{display:grid;grid-template-columns:1fr 1fr}
+@media(min-width:600px){.platz{grid-template-columns:repeat(5,1fr)}}
+.haus{display:block;background:var(--sky2);padding:0}
+.haus svg{display:block;width:100%}
+.haus span{display:block;background:var(--bg);padding:8px 10px 16px;border-top:5px solid var(--ink2)}
+.haus b{display:block;font:700 18px/1.2 "Noto Serif",Georgia,serif}
+.haus small{color:var(--ink2);font-size:14px}
+.p{padding:18px 16px}
+.kl{color:var(--ink2);font-size:15px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--li);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{flex:1;max-width:160px;text-align:center;color:var(--ink2);text-decoration:none;padding:8px 0;font-size:13px;min-height:56px}
+nav svg{display:block;margin:0 auto 2px}nav a[aria-current]{color:var(--ht);font-weight:700}
+.oben{display:flex;align-items:center;gap:6px;padding:8px;background:var(--h);color:#fff;position:sticky;top:0;z-index:4;padding-top:calc(8px + env(safe-area-inset-top))}
+.oben .rund{background:none;color:#fff}.oben div{flex:1}.oben b{font:700 19px/1.2 "Noto Serif",Georgia,serif;display:block}.oben small{opacity:.9;font-size:14px}
+.knopf{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 18px;border-radius:12px;background:var(--h);color:#fff;font-weight:600;width:100%;text-align:center}
+.knopf.z{background:var(--h2);color:var(--ink)}
+.knopf:disabled{opacity:.45}
+.stapel{display:grid;gap:10px}
+.stufe{display:flex;gap:14px;align-items:center;width:100%;padding:16px 0;border-bottom:1px solid var(--li)}
+.stufe i{width:34px;height:44px;border-radius:17px 17px 3px 3px;border:3px solid var(--ink2);background:#33465c;flex:none}
+.stufe i.an{background:#ffd34d}
+.stufe b{display:block;font-size:18px}.stufe small{color:var(--ink2);font-size:15px}
+.satz{font:600 25px/1.3 "Noto Serif",Georgia,serif}
+.mitte{text-align:center}
+.mik{width:84px;height:84px;border-radius:50%;background:var(--akz);color:#fff;display:grid;place-items:center;flex:none;margin:0 auto}
+@media(prefers-color-scheme:dark){.mik{color:#241009}}
+.mik svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mik.an{animation:pu 1.1s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--akz) 28%,transparent)}}
+@media(prefers-reduced-motion:reduce){.mik.an{animation:none;box-shadow:0 0 0 8px color-mix(in srgb,var(--akz) 35%,transparent)}}
+.fehlt{color:var(--akz);text-decoration:underline;text-underline-offset:4px}.ok{color:var(--gut)}
+.balken{height:6px;background:var(--li)}.balken i{display:block;height:100%;background:var(--akz)}
+.dlg{display:flex;flex-direction:column;height:100dvh}
+.verlauf{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.bl{max-width:86%;padding:10px 14px;border-radius:4px 18px 18px 18px;background:var(--fl);font:19px/1.35 "Noto Serif",Georgia,serif;align-self:flex-start;width:fit-content}
+.bl.ich{align-self:flex-end;background:var(--h);color:#fff;border-radius:18px 4px 18px 18px}
+.bl small{display:block;font:15px/1.4 Roboto,system-ui,sans-serif;margin-top:4px;opacity:.85}
+.bl .zu{font:16px/1.4 Roboto,system-ui,sans-serif;color:var(--ink2)}
+.werk{display:flex;gap:14px;margin-top:4px}.werk button{min-height:44px;padding:0 6px;font:600 14px Roboto,system-ui,sans-serif;color:var(--ht)}
+.unten{border-top:1px solid var(--li);padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:var(--bg);max-height:58dvh;overflow-y:auto}
+.auf{font-weight:600;font-size:17px;margin-bottom:8px}
+.opt{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--li)}
+.opt>button:first-child{flex:1;padding:9px 4px;min-height:48px}.opt .f{font-size:18px;line-height:1.3;font-weight:600}.opt small{display:block;color:var(--ink2);font-size:14px}
+.opt .rund{width:44px;height:44px}
+.steu{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:10px}
+.steu>button:not(.mik){display:grid;justify-items:center;font-size:13px;color:var(--ink2);gap:2px;text-align:center}.steu .mik{width:68px;height:68px}
+.mel{min-height:24px;font-size:15px;text-align:center;color:var(--ink2);margin-top:6px}
+.tipp{display:flex;gap:8px;margin-top:10px}.tipp input,.feld{flex:1;min-height:48px;border:2px solid var(--li);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:17px;width:100%}
+.tipp button{width:auto}
+.lese{font:21px/1.75 "Noto Serif",Georgia,serif}
+.lese .s{display:inline}.lese .s.jetzt{background:var(--sky2)}
+.lese span[data-w]{cursor:pointer;border-radius:4px}.lese .aktiv{background:var(--h);color:#fff}
+.lese em{display:block;font:italic 16px/1.4 Roboto,system-ui,sans-serif;color:var(--ink2);margin:0 0 10px}
+.blatt{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:4px solid var(--h);padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px #0004;max-width:720px;margin:0 auto}
+.zeile{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border-bottom:1px solid var(--li);text-decoration:none;color:inherit}
+.zeile>span{flex:1}.zeile b{display:block;font:600 18px/1.3 "Noto Serif",Georgia,serif}.zeile small{color:var(--ink2);font-size:15px;display:block}
+.hk{color:var(--gut);font-weight:700;font-size:14px;flex:none}
+.karte{background:var(--h2);border-radius:18px;padding:28px 18px;min-height:230px;display:grid;place-content:center;gap:14px;text-align:center}
+.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.zahlen button{background:var(--fl);border-radius:10px;padding:10px;text-align:center;min-height:60px}.zahlen b{display:block;font-size:20px}
+.zw{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--li)}
+.hinw{background:var(--sky2);padding:12px 14px;border-radius:10px;font-size:15px}
+.ab{margin-top:26px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+.wahl2 button{min-height:48px;width:100%;border:2px solid var(--li);border-radius:10px;padding:8px 12px;margin-top:8px}
+.wahl2 .r{border-color:var(--gut);background:var(--h2)}.wahl2 .x{border-color:var(--akz);opacity:.7}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<!-- Dialoge: # Ort | * wichtiger Satz | > Gegenüber | ? Aufgabe | - Antwort {Schlüsselwörter} >> Reaktion | ! Tipp -->
+<script type="text/plain" id="d-dialog-it">
+# bar | Bar | Im Café | Kaffee und etwas Kleines bestellen, dann bezahlen
+* Vorrei un caffè, per favore. = Ich hätte gern einen Kaffee, bitte.
+* Prendo un cornetto. = Ich nehme ein Gipfeli.
+* Quanto costa? = Wie viel kostet es?
+* Posso pagare con la carta? = Kann ich mit Karte bezahlen?
+* Nient'altro, grazie. = Sonst nichts, danke.
+> Buongiorno! Cosa prende? = Guten Tag! Was nehmen Sie?
+? Grüsse und bestelle etwas zu trinken.
+- Buongiorno! Vorrei un caffè, per favore. = Guten Tag! Ich hätte gern einen Kaffee, bitte. {caffè} >> Un caffè, subito. = Ein Kaffee, kommt sofort.
+- Buongiorno! Un cappuccino, per favore. = Guten Tag! Einen Cappuccino, bitte. {cappuccino} >> Un cappuccino, benissimo. = Ein Cappuccino, sehr gut.
+- Buongiorno! Vorrei un succo d'arancia. = Guten Tag! Ich hätte gern einen Orangensaft. {succo|arancia} >> Un succo d'arancia, certo. = Ein Orangensaft, natürlich.
+> E da mangiare? = Und zu essen?
+? Bestelle etwas zu essen oder lehne höflich ab.
+- Prendo un cornetto. = Ich nehme ein Gipfeli. {cornetto} >> I cornetti sono ancora caldi! = Die Gipfeli sind noch warm!
+- Vorrei un panino con il prosciutto. = Ich hätte gern ein Sandwich mit Schinken. {panino|prosciutto} >> Un panino, perfetto. = Ein Sandwich, perfekt.
+- No, grazie. Va bene così. = Nein, danke. Das ist gut so. {no|così} >> D'accordo. = Einverstanden.
+> Al banco o al tavolo? = An der Theke oder am Tisch?
+? Entscheide, wo du deinen Kaffee trinkst.
+- Al banco, grazie. = An der Theke, danke. {banco} >> Ecco a Lei. = Bitte schön.
+- Al tavolo, per favore. = Am Tisch, bitte. {tavolo} >> Si sieda pure, arrivo subito. = Setzen Sie sich ruhig, ich komme gleich.
+> Desidera altro? = Möchten Sie noch etwas?
+? Sag, dass das alles ist, und frage nach dem Preis.
+- Nient'altro, grazie. Quanto costa? = Sonst nichts, danke. Wie viel kostet es? {quanto|niente|nient} >> Sono quattro euro e cinquanta. = Das macht vier Euro fünfzig.
+- No, grazie. Il conto, per favore. = Nein, danke. Die Rechnung, bitte. {conto} >> Certo. Sono quattro euro e cinquanta. = Natürlich. Das macht vier Euro fünfzig.
+> Paga in contanti? = Bezahlen Sie bar?
+? Sag, wie du bezahlen möchtest.
+- Posso pagare con la carta? = Kann ich mit Karte bezahlen? {carta} >> Certo, nessun problema. = Natürlich, kein Problem.
+- Sì, in contanti. Ecco cinque euro. = Ja, bar. Hier sind fünf Euro. {contanti|cinque|sì} >> Grazie. Ecco il resto. = Danke. Hier ist das Rückgeld.
+> Grazie mille e buona giornata! = Vielen Dank und einen schönen Tag!
+? Verabschiede dich.
+- Grazie, arrivederci! = Danke, auf Wiedersehen! {arrivederci|grazie} >> Arrivederci! = Auf Wiedersehen!
+- Buona giornata anche a Lei! = Ihnen auch einen schönen Tag! {giornata|anche} >> Grazie, a presto! = Danke, bis bald!
+! «Un caffè» ist in Italien immer ein Espresso. An der Theke ist er meist günstiger als am Tisch.
+! Cappuccino trinkt man vor allem am Morgen. Nach dem Essen bestellt man eher «un caffè».
+# ristorante | Ristorante | Im Restaurant | Tisch, Essen und Rechnung
+* Un tavolo per due, per favore. = Einen Tisch für zwei, bitte.
+* Che cosa mi consiglia? = Was empfehlen Sie mir?
+* Per me la pasta. = Für mich die Pasta.
+* Sono allergico alle noci. = Ich bin allergisch auf Nüsse. (Frau: allergica)
+* Era tutto buonissimo. = Es war alles sehr gut.
+* Il conto, per favore. = Die Rechnung, bitte.
+> Buonasera! Quante persone siete? = Guten Abend! Wie viele Personen sind Sie?
+? Grüsse und sag, für wie viele Personen du einen Tisch brauchst.
+- Buonasera! Un tavolo per due, per favore. = Guten Abend! Einen Tisch für zwei, bitte. {due} >> Per due, benissimo. = Für zwei, sehr gut.
+- Buonasera! Un tavolo per una persona, per favore. = Guten Abend! Einen Tisch für eine Person, bitte. {una persona|uno} >> Certo, prego. = Natürlich, bitte.
+- Buonasera! Siamo in quattro. = Guten Abend! Wir sind zu viert. {quattro} >> In quattro, perfetto. = Zu viert, perfekt.
+> Preferisce dentro o fuori? = Lieber drinnen oder draussen?
+? Wähle deinen Platz.
+- Fuori, per favore. = Draussen, bitte. {fuori} >> Che bella serata! = Was für ein schöner Abend!
+- Dentro, per favore. = Drinnen, bitte. {dentro} >> Certo, qui è tranquillo. = Natürlich, hier ist es ruhig.
+> Ecco il menù. Che cosa bevete? = Hier ist die Speisekarte. Was trinken Sie?
+? Bestelle etwas zu trinken.
+- Una bottiglia di acqua naturale, per favore. = Eine Flasche stilles Wasser, bitte. {acqua} >> Acqua naturale, bene. = Stilles Wasser, gut.
+- Un bicchiere di vino rosso, per favore. = Ein Glas Rotwein, bitte. {vino|bicchiere} >> Ottima scelta. = Ausgezeichnete Wahl.
+- Una birra, per favore. = Ein Bier, bitte. {birra} >> Una birra fresca, subito. = Ein kühles Bier, sofort.
+> E da mangiare? = Und zu essen?
+? Bestelle ein Gericht oder frage nach einer Empfehlung.
+- Che cosa mi consiglia? = Was empfehlen Sie mir? {consiglia} >> Le consiglio le lasagne della casa. Gliele porto! = Ich empfehle Ihnen die Lasagne des Hauses. Ich bringe sie Ihnen!
+- Per me la pasta al pomodoro. = Für mich die Pasta mit Tomaten. {pasta|pomodoro} >> La nostra pasta è fatta in casa. = Unsere Pasta ist hausgemacht.
+- Vorrei il pesce alla griglia. = Ich hätte gern den Fisch vom Grill. {pesce|griglia} >> Il pesce oggi è freschissimo. = Der Fisch ist heute ganz frisch.
+> Ha qualche allergia? = Haben Sie eine Allergie?
+? Antworte: Erwähne eine Allergie oder sag, dass alles in Ordnung ist.
+- No, nessuna allergia. = Nein, keine Allergie. {no|nessuna} >> Perfetto. = Perfekt.
+- Sì, sono allergico alle noci. = Ja, ich bin allergisch auf Nüsse. (Frau: allergica) {noci|allergico|allergica} >> Va bene, lo dico in cucina. = In Ordnung, ich sage es in der Küche.
+> Buon appetito! ... Allora, tutto bene? = Guten Appetit! ... Und, ist alles gut?
+? Lobe das Essen.
+- Sì, era tutto buonissimo! = Ja, es war alles sehr gut! {buonissimo|buono|tutto} >> Grazie, che gentile! = Danke, wie freundlich!
+- Molto buono, grazie. = Sehr gut, danke. {molto|buono} >> Mi fa piacere. = Das freut mich.
+> Un dolce o un caffè? = Ein Dessert oder einen Kaffee?
+? Bestelle noch etwas oder verlange die Rechnung.
+- Un tiramisù, per favore. E poi il conto. = Ein Tiramisu, bitte. Und dann die Rechnung. {tiramisù|dolce} >> Arriva il tiramisù, e poi il conto. = Das Tiramisu kommt, und dann die Rechnung.
+- No, grazie. Il conto, per favore. = Nein, danke. Die Rechnung, bitte. {conto|no} >> Certo, glielo porto subito. = Natürlich, ich bringe sie Ihnen sofort.
+- Un caffè, per favore. = Einen Kaffee, bitte. {caffè} >> Un caffè, e poi Le porto il conto. = Ein Kaffee, und dann bringe ich Ihnen die Rechnung.
+> Grazie e arrivederci! = Danke und auf Wiedersehen!
+! Auf der Rechnung steht oft «coperto»: eine kleine Pauschale für Gedeck und Brot. Trinkgeld ist freiwillig.
+! «Vorrei» (ich hätte gern) klingt höflicher als «voglio» (ich will).
+# mercato | Mercato | Auf dem Markt | Früchte und Käse einkaufen
+* Vorrei un chilo di mele. = Ich hätte gern ein Kilo Äpfel.
+* Mezzo chilo, per favore. = Ein halbes Kilo, bitte.
+* Posso assaggiare? = Darf ich probieren?
+* È troppo. = Das ist zu viel.
+* Basta così, grazie. = Das ist alles, danke.
+> Buongiorno! Che cosa Le do? = Guten Tag! Was gebe ich Ihnen?
+? Verlange Früchte oder Gemüse.
+- Vorrei un chilo di mele, per favore. = Ich hätte gern ein Kilo Äpfel, bitte. {mele} >> Queste mele sono dolcissime. = Diese Äpfel sind sehr süss.
+- Mezzo chilo di pomodori, per favore. = Ein halbes Kilo Tomaten, bitte. {pomodori} >> I pomodori vengono dalla Sicilia. = Die Tomaten kommen aus Sizilien.
+- Vorrei quattro pesche. = Ich hätte gern vier Pfirsiche. {pesche} >> Le pesche sono di oggi. = Die Pfirsiche sind von heute.
+> Vuole anche un po' di formaggio? = Möchten Sie auch etwas Käse?
+? Frage, ob du probieren darfst, oder lehne ab.
+- Sì. Posso assaggiare? = Ja. Darf ich probieren? {assaggiare|sì} >> Certo! Ecco un pezzo di pecorino. = Natürlich! Hier ist ein Stück Pecorino.
+- No, grazie, oggi no. = Nein, danke, heute nicht. {no} >> Peccato, è molto buono! Assaggi un pezzo, offro io. = Schade, er ist sehr gut! Probieren Sie ein Stück, ich lade Sie ein.
+> Le piace? = Schmeckt er Ihnen?
+? Sag, ob dir der Käse schmeckt, und kaufe eventuell etwas.
+- Sì, mi piace molto. Ne prendo un pezzo. = Ja, er schmeckt mir sehr. Ich nehme ein Stück. {piace|prendo} >> Due etti vanno bene? Ecco. = Sind zweihundert Gramm recht? Hier.
+- È buono, ma è troppo forte per me. = Er ist gut, aber zu stark für mich. {troppo|forte} >> Capisco, nessun problema. = Ich verstehe, kein Problem.
+> Altro? = Noch etwas?
+? Sag, dass das alles ist, und frage nach dem Preis.
+- Basta così, grazie. Quant'è? = Das ist alles, danke. Wie viel macht es? {basta|quanto|quant} >> Sono sette euro. = Das macht sieben Euro.
+- Sì, un po' di basilico. Quanto costa tutto? = Ja, etwas Basilikum. Wie viel kostet alles? {basilico} >> Il basilico è un regalo! Sono sette euro. = Das Basilikum ist ein Geschenk! Das macht sieben Euro.
+> Vuole un sacchetto? = Möchten Sie eine Tüte?
+? Antworte und verabschiede dich.
+- Sì, grazie. Arrivederci! = Ja, danke. Auf Wiedersehen! {sì} >> Ecco il sacchetto. = Hier ist die Tüte.
+- No, grazie, ho una borsa. = Nein, danke, ich habe eine Tasche. {no|borsa} >> Ottimo, meno plastica! = Sehr gut, weniger Plastik!
+> Buona giornata! = Einen schönen Tag!
+! «Un etto» sind 100 Gramm. So bestellt man in Italien Käse und Aufschnitt.
+! Früchte auf dem Markt nicht selbst anfassen, sondern bestellen und einpacken lassen.
+# negozio | Negozio | Im Kleiderladen | Anprobieren, Grösse, Preis
+* Cerco una maglietta. = Ich suche ein T-Shirt.
+* Posso provarlo? = Kann ich es anprobieren?
+* Ha una taglia più grande? = Haben Sie eine grössere Grösse?
+* Quanto costa? = Wie viel kostet es?
+* Lo prendo. = Ich nehme es.
+> Buongiorno, posso aiutarla? = Guten Tag, kann ich Ihnen helfen?
+? Sag, was du suchst, oder dass du nur schaust.
+- Sì, cerco una giacca. = Ja, ich suche eine Jacke. {giacca} >> Le giacche sono qui a destra. = Die Jacken sind hier rechts.
+- Cerco una maglietta. = Ich suche ein T-Shirt. {maglietta} >> Le magliette sono qui a sinistra. = Die T-Shirts sind hier links.
+- Do solo un'occhiata, grazie. = Ich schaue nur, danke. {occhiata|solo} >> Prego, faccia pure. Abbiamo cose nuove! = Bitte, nur zu. Wir haben neue Sachen!
+> Che colore preferisce? = Welche Farbe bevorzugen Sie?
+? Nenne eine Farbe.
+- Preferisco il blu. = Ich bevorzuge Blau. {blu} >> Il blu è molto elegante. = Blau ist sehr elegant.
+- Mi piace il rosso. = Mir gefällt Rot. {rosso} >> Il rosso va di moda. = Rot ist in Mode.
+- Nero, per favore. = Schwarz, bitte. {nero} >> Il nero va con tutto. = Schwarz passt zu allem.
+> Che taglia porta? = Welche Grösse tragen Sie?
+? Nenne deine Grösse und frage, ob du anprobieren kannst.
+- La M. Posso provare? = M. Kann ich anprobieren? {provare|emme|m|media} >> Certo, il camerino è in fondo. = Natürlich, die Kabine ist hinten.
+- La L, credo. Dov'è il camerino? = L, glaube ich. Wo ist die Umkleidekabine? {camerino|elle|l} >> Il camerino è in fondo. = Die Kabine ist hinten.
+> Allora, come va? = Und, wie passt es?
+? Sag, ob es passt.
+- Va benissimo! = Es passt sehr gut! {benissimo|bene} >> Le sta davvero bene! = Es steht Ihnen wirklich gut!
+- È troppo piccolo. Ha una taglia più grande? = Es ist zu klein. Haben Sie eine grössere Grösse? {troppo piccolo|più grande} >> Sì, eccola. Questa va bene! = Ja, hier. Diese passt!
+- È troppo grande. Ha una taglia più piccola? = Es ist zu gross. Haben Sie eine kleinere Grösse? {troppo grande|più piccola} >> Sì, eccola. Questa va bene! = Ja, hier. Diese passt!
+> Le piace? = Gefällt es Ihnen?
+? Frage nach dem Preis.
+- Sì, quanto costa? = Ja, wie viel kostet es? {quanto|costa} >> Costa trentanove euro. = Es kostet neununddreissig Euro.
+- Sì, ma c'è uno sconto? = Ja, aber gibt es einen Rabatt? {sconto} >> Oggi sì! Costa trenta euro. = Heute schon! Es kostet dreissig Euro.
+> Che ne dice? = Was meinen Sie?
+? Kaufe es oder sag, dass du darüber nachdenkst.
+- Va bene, lo prendo. = In Ordnung, ich nehme es. {prendo} >> Benissimo, andiamo alla cassa. = Sehr gut, gehen wir zur Kasse.
+- Grazie, ci penso. = Danke, ich überlege es mir. {penso} >> Certo, con calma. = Natürlich, in Ruhe.
+> Grazie e arrivederci! = Danke und auf Wiedersehen!
+! «Do solo un'occhiata» rettet dich, wenn du nur schauen willst.
+! «Lo prendo» passt, wenn das Kleidungsstück männlich ist (il vestito), «la prendo» bei weiblichen (la giacca). Verstanden wirst du immer.
+# hotel | Hotel | Im Hotel | Einchecken und Fragen zum Zimmer
+* Ho una prenotazione. = Ich habe eine Reservation.
+* Avete una camera libera? = Haben Sie ein freies Zimmer?
+* Per due notti. = Für zwei Nächte.
+* A che ora è la colazione? = Um wie viel Uhr ist das Frühstück?
+* Qual è la password del wifi? = Wie lautet das WLAN-Passwort?
+> Buonasera, benvenuti! = Guten Abend, willkommen!
+? Sag, dass du reserviert hast, oder frage nach einem freien Zimmer.
+- Buonasera, ho una prenotazione. = Guten Abend, ich habe eine Reservation. {prenotazione|prenotato} >> Benissimo. Un momento. Sì, eccola! = Sehr gut. Einen Moment. Ja, hier ist sie!
+- Buonasera, avete una camera libera? = Guten Abend, haben Sie ein freies Zimmer? {camera|libera} >> Sì, abbiamo ancora una camera. = Ja, wir haben noch ein Zimmer.
+> Quante notti resta? = Wie viele Nächte bleiben Sie?
+? Sag, wie lange du bleibst.
+- Due notti. = Zwei Nächte. {due} >> Due notti, perfetto. = Zwei Nächte, perfekt.
+- Solo una notte. = Nur eine Nacht. {una} >> Una notte, va bene. = Eine Nacht, in Ordnung.
+- Una settimana. = Eine Woche. {settimana} >> Una settimana, che bello! = Eine Woche, wie schön!
+> Un documento, per favore. = Einen Ausweis, bitte.
+? Gib deinen Ausweis.
+- Ecco il mio passaporto. = Hier ist mein Pass. {passaporto} >> Grazie. = Danke.
+- Ecco la mia carta d'identità. = Hier ist meine Identitätskarte. {carta|identità} >> Perfetto, grazie. = Perfekt, danke.
+> La Sua camera è la dodici, al primo piano. Ha domande? = Ihr Zimmer ist die Zwölf, im ersten Stock. Haben Sie Fragen?
+? Frage nach dem Frühstück oder dem WLAN.
+- A che ora è la colazione? = Um wie viel Uhr ist das Frühstück? {colazione} >> Dalle sette alle dieci. = Von sieben bis zehn Uhr.
+- Qual è la password del wifi? = Wie lautet das WLAN-Passwort? {password|wifi} >> È scritta sulla chiave. = Es steht auf dem Schlüssel.
+- C'è un parcheggio? = Gibt es einen Parkplatz? {parcheggio} >> Sì, dietro l'hotel. = Ja, hinter dem Hotel.
+> Ha bisogno di altro? = Brauchen Sie noch etwas?
+? Frage nach dem Lift oder sag, dass alles klar ist.
+- Dov'è l'ascensore? = Wo ist der Lift? {ascensore} >> L'ascensore è lì a sinistra. = Der Lift ist dort links.
+- No, grazie, è tutto. = Nein, danke, das ist alles. {no|tutto} >> Ecco la chiave. = Hier ist der Schlüssel.
+> Buon soggiorno! = Schönen Aufenthalt!
+? Bedanke dich.
+- Grazie mille, buonanotte! = Vielen Dank, gute Nacht! {grazie|buonanotte} >> Buonanotte! = Gute Nacht!
+- Grazie, a domani! = Danke, bis morgen! {domani} >> A domani! = Bis morgen!
+! Hotels müssen in Italien deine Personalien aufnehmen. Der Ausweis wird also immer verlangt.
+! «La colazione» ist das Frühstück. Es ist oft süss: Kaffee und Gebäck.
+# stazione | Stazione | Am Bahnhof | Billett kaufen und Gleis finden
+* Un biglietto per Roma, per favore. = Ein Billett nach Rom, bitte.
+* Andata e ritorno. = Hin und zurück.
+* A che ora parte il treno? = Um wie viel Uhr fährt der Zug?
+* Da quale binario? = Von welchem Gleis?
+* Devo cambiare? = Muss ich umsteigen?
+> Buongiorno, dove vuole andare? = Guten Tag, wohin möchten Sie?
+? Verlange ein Billett.
+- Un biglietto per Roma, per favore. = Ein Billett nach Rom, bitte. {roma} >> Per Roma, bene. = Nach Rom, gut.
+- Un biglietto per Firenze, per favore. = Ein Billett nach Florenz, bitte. {firenze} >> Per Firenze, bene. = Nach Florenz, gut.
+- Due biglietti per Napoli, per favore. = Zwei Billette nach Neapel, bitte. {napoli} >> Due per Napoli, bene. = Zwei nach Neapel, gut.
+> Solo andata o andata e ritorno? = Nur hin oder hin und zurück?
+? Entscheide dich.
+- Andata e ritorno, per favore. = Hin und zurück, bitte. {ritorno} >> D'accordo. = Einverstanden.
+- Solo andata, grazie. = Nur hin, danke. {solo} >> Solo andata, va bene. = Nur hin, in Ordnung.
+> Quando vuole partire? = Wann möchten Sie fahren?
+? Sag, wann du fahren willst.
+- Adesso, con il prossimo treno. = Jetzt, mit dem nächsten Zug. {adesso|prossimo} >> Il prossimo treno parte alle dieci e venti. = Der nächste Zug fährt um zwanzig nach zehn.
+- Domani mattina. = Morgen früh. {domani|mattina} >> Domani c'è un treno alle nove. = Morgen gibt es einen Zug um neun.
+- Oggi pomeriggio. = Heute Nachmittag. {pomeriggio} >> C'è un treno alle tre. = Es gibt einen Zug um drei.
+> Va bene? = Ist das recht?
+? Bejahe und frage, ob du umsteigen musst.
+- Sì. Devo cambiare? = Ja. Muss ich umsteigen? {cambiare} >> No, il treno è diretto. = Nein, der Zug ist direkt.
+- Sì, perfetto. Quanto costa? = Ja, perfekt. Wie viel kostet es? {quanto|costa|perfetto} >> Costa ventinove euro. = Es kostet neunundzwanzig Euro.
+> Ecco il biglietto. = Hier ist das Billett.
+? Frage nach dem Gleis.
+- Grazie. Da quale binario parte? = Danke. Von welchem Gleis fährt er? {binario} >> Dal binario cinque. = Von Gleis fünf.
+- Grazie. Dov'è il treno? = Danke. Wo ist der Zug? {dove|treno} >> È al binario cinque. = Er ist auf Gleis fünf.
+> Buon viaggio! = Gute Reise!
+! Papierbilletts für Regionalzüge musst du vor der Fahrt am Automaten auf dem Perron entwerten («convalidare»).
+! Auf der Anzeige: «partenze» = Abfahrten, «arrivi» = Ankünfte, «in ritardo» = verspätet.
+# strada | Strada | Nach dem Weg fragen | Den Weg finden und verstehen
+* Scusi, dov'è il museo? = Entschuldigung, wo ist das Museum?
+* È lontano? = Ist es weit?
+* A destra o a sinistra? = Rechts oder links?
+* Non ho capito. = Ich habe nicht verstanden.
+* Può ripetere, per favore? = Können Sie das bitte wiederholen?
+> Sì? Mi dica. = Ja? Bitte?
+? Sprich die Person höflich an und frage nach einem Ort.
+- Scusi, dov'è il museo? = Entschuldigung, wo ist das Museum? {museo} >> Il museo? È in centro. = Das Museum? Es ist im Zentrum.
+- Scusi, dov'è la spiaggia? = Entschuldigung, wo ist der Strand? {spiaggia} >> La spiaggia? È vicino al porto. = Der Strand? Er ist beim Hafen.
+- Scusi, c'è un bagno qui vicino? = Entschuldigung, gibt es hier in der Nähe eine Toilette? {bagno} >> Un bagno? C'è, vicino alla piazza. = Eine Toilette? Ja, beim Platz.
+> Va a piedi? = Gehen Sie zu Fuss?
+? Bejahe und frage, ob es weit ist, oder frage nach dem Bus.
+- Sì. È lontano? = Ja. Ist es weit? {lontano|sì} >> No, sono dieci minuti. = Nein, es sind zehn Minuten.
+- C'è un autobus? = Gibt es einen Bus? {autobus} >> Sì, ma a piedi sono solo dieci minuti. = Ja, aber zu Fuss sind es nur zehn Minuten.
+> Vada sempre dritto e poi giri a destra. = Gehen Sie immer geradeaus und biegen Sie dann rechts ab.
+? Wiederhole den Weg zur Kontrolle oder sag, dass du nicht verstanden hast.
+- Dritto e poi a destra? = Geradeaus und dann rechts? {destra|dritto} >> Esatto! = Genau!
+- Scusi, non ho capito. = Entschuldigung, ich habe nicht verstanden. {capito} >> Nessun problema. Dritto, e poi a destra. = Kein Problem. Geradeaus und dann rechts.
+> Vede una chiesa grande. È lì di fronte. = Sie sehen eine grosse Kirche. Es ist dort gegenüber.
+? Bestätige, dass du verstanden hast.
+- Di fronte alla chiesa. Ho capito! = Gegenüber der Kirche. Ich habe verstanden! {chiesa|capito|fronte} >> Perfetto! = Perfekt!
+- Va bene, grazie mille. = In Ordnung, vielen Dank. {bene|grazie} >> Di niente! = Gern geschehen!
+> Lei non è di qui, vero? = Sie sind nicht von hier, oder?
+? Sag, woher du kommst, und bedanke dich.
+- No, vengo dalla Svizzera. = Nein, ich komme aus der Schweiz. {svizzera} >> Ah, che bella la Svizzera! = Ah, wie schön ist die Schweiz!
+- No, sono qui in vacanza. = Nein, ich bin hier in den Ferien. {vacanza} >> Allora buona vacanza! = Dann schöne Ferien!
+> Arrivederci! = Auf Wiedersehen!
+! «Scusi» ist höflich (Sie), «scusa» sagst du zu Freunden und Jungen.
+! Wiederhole den Weg laut. So merkst du sofort, ob du richtig verstanden hast.
+# incontro | Piazza | Leute kennenlernen | Sich vorstellen und plaudern
+* Ciao, mi chiamo ... = Hallo, ich heisse ...
+* Piacere! = Freut mich!
+* Vengo dalla Svizzera. = Ich komme aus der Schweiz.
+* E tu? = Und du?
+* Sto imparando l'italiano. = Ich lerne gerade Italienisch.
+* Nel tempo libero faccio sport. = In der Freizeit mache ich Sport.
+> Ciao! Io sono Giulia. E tu come ti chiami? = Hallo! Ich bin Giulia. Und wie heisst du?
+? Stell dich vor (mit deinem Namen).
+- Ciao, mi chiamo ... Piacere! = Hallo, ich heisse ... Freut mich! {chiamo|piacere} >> Piacere mio! = Ganz meinerseits!
+- Ciao, io sono ... = Hallo, ich bin ... {sono} >> Che bel nome! = Was für ein schöner Name!
+> Di dove sei? = Woher bist du?
+? Sag, woher du kommst.
+- Vengo dalla Svizzera. = Ich komme aus der Schweiz. {svizzera} >> Che bello! Mi piacciono le montagne. = Wie schön! Ich mag die Berge.
+- Abito vicino a Basilea. E tu? = Ich wohne in der Nähe von Basel. Und du? {basilea} >> Io sono di Bologna. = Ich bin aus Bologna.
+> Parli bene l'italiano! = Du sprichst gut Italienisch!
+? Reagiere bescheiden oder sag, dass du lernst.
+- Grazie! Sto imparando l'italiano. = Danke! Ich lerne gerade Italienisch. {imparando|imparo|grazie} >> Fantastico, continua così! = Super, mach weiter so!
+- Solo un po'. Parla piano, per favore. = Nur ein bisschen. Sprich bitte langsam. {po|piano} >> Certo, parlo piano. = Natürlich, ich spreche langsam.
+> Che lavoro fai? = Was arbeitest du?
+? Erzähle von deinem Beruf.
+- Insegno in una scuola. = Ich unterrichte an einer Schule. {insegno|insegnante|scuola} >> Che lavoro importante! = Was für ein wichtiger Beruf!
+- Lavoro in un ufficio. = Ich arbeite in einem Büro. {ufficio} >> Anch'io lavoro in ufficio. = Ich arbeite auch im Büro.
+- Oggi non lavoro, sono in vacanza! = Heute arbeite ich nicht, ich bin in den Ferien! {vacanza} >> Beato chi è in vacanza! = Glücklich, wer Ferien hat!
+> E cosa fai nel tempo libero? = Und was machst du in der Freizeit?
+? Nenne ein Hobby.
+- Faccio sport. = Ich mache Sport. {sport} >> Anch'io! Gioco a pallavolo. = Ich auch! Ich spiele Volleyball.
+- Mi piace cucinare. = Ich koche gern. {cucinare} >> Allora vieni a cena da noi! = Dann komm zu uns zum Abendessen!
+- Leggo molto. = Ich lese viel. {leggo|leggere} >> Anche a me piace leggere. = Ich lese auch gern.
+> Prendiamo un gelato? = Nehmen wir ein Glace?
+? Sag zu oder lehne freundlich ab.
+- Volentieri! = Gern! {volentieri|sì} >> Perfetto, conosco un posto buonissimo. = Perfekt, ich kenne einen sehr guten Ort.
+- Oggi non posso, magari domani. = Heute kann ich nicht, vielleicht morgen. {domani|posso} >> Va bene, a domani! = In Ordnung, bis morgen!
+> Ciao, ci vediamo! = Tschüss, wir sehen uns!
+! Unter Gleichaltrigen in der Freizeit sagt man meist gleich «tu». Bei älteren Personen beginne mit «Lei».
+! «Ciao» heisst hallo und tschüss, aber nur, wenn man sich duzt.
+# farmacia | Farmacia | In der Apotheke | Schmerzen beschreiben, Medikament kaufen
+* Non mi sento bene. = Ich fühle mich nicht gut.
+* Ho mal di testa. = Ich habe Kopfschmerzen.
+* Mi fa male la gola. = Der Hals tut mir weh.
+* Da ieri. = Seit gestern.
+* Quante volte al giorno? = Wie oft pro Tag?
+> Buongiorno, come posso aiutarla? = Guten Tag, wie kann ich Ihnen helfen?
+? Beschreibe, was dir wehtut.
+- Buongiorno, ho mal di testa. = Guten Tag, ich habe Kopfschmerzen. {testa} >> Mal di testa, mi dispiace. = Kopfschmerzen, das tut mir leid.
+- Buongiorno, mi fa male la gola. = Guten Tag, mir tut der Hals weh. {gola} >> La gola, capisco. = Der Hals, ich verstehe.
+- Buongiorno, ho mal di pancia. = Guten Tag, ich habe Bauchschmerzen. {pancia} >> Mal di pancia, mi dispiace. = Bauchschmerzen, das tut mir leid.
+> Da quanto tempo? = Seit wann?
+? Sag, seit wann.
+- Da ieri. = Seit gestern. {ieri} >> Da ieri, va bene. = Seit gestern, in Ordnung.
+- Da due giorni. = Seit zwei Tagen. {due|giorni} >> Due giorni, capisco. = Zwei Tage, ich verstehe.
+- Da stamattina. = Seit heute Morgen. {stamattina} >> Da stamattina, bene. = Seit heute Morgen, gut.
+> Ha anche la febbre? = Haben Sie auch Fieber?
+? Antworte.
+- No, non ho la febbre. = Nein, ich habe kein Fieber. {no|non} >> Meno male. = Zum Glück.
+- Sì, un po' di febbre. = Ja, ein wenig Fieber. {sì|po} >> Allora si riposi e beva molto. = Dann ruhen Sie sich aus und trinken Sie viel.
+> Prende altre medicine? = Nehmen Sie andere Medikamente?
+? Antworte oder erwähne eine Allergie.
+- No, nessuna. = Nein, keine. {no|nessuna} >> Perfetto. = Perfekt.
+- Sono allergico alla penicillina. = Ich bin allergisch auf Penicillin. (Frau: allergica) {penicillina|allergico|allergica} >> Grazie, è importante saperlo. = Danke, das ist wichtig zu wissen.
+> Le do queste compresse. = Ich gebe Ihnen diese Tabletten.
+? Frage, wie du sie nehmen sollst.
+- Quante volte al giorno? = Wie oft pro Tag? {volte|quante} >> Tutto è scritto qui sulla scatola. = Alles steht hier auf der Schachtel.
+- Prima o dopo i pasti? = Vor oder nach dem Essen? {prima|dopo|pasti} >> Dopo i pasti, con molta acqua. = Nach dem Essen, mit viel Wasser.
+> Se non passa, vada dal medico. = Wenn es nicht besser wird, gehen Sie zum Arzt.
+? Bedanke dich.
+- Va bene, grazie mille. = In Ordnung, vielen Dank. {grazie|bene} >> Prego. = Bitte.
+- Dov'è un medico qui vicino? = Wo gibt es hier in der Nähe einen Arzt? {medico} >> C'è uno studio medico qui di fronte. = Es gibt eine Arztpraxis hier gegenüber.
+> Buona guarigione! = Gute Besserung!
+! Notruf in ganz Europa: 112. Sag zuerst, wo du bist: «Sono in via ...».
+! Das grüne Kreuz zeigt eine Apotheke. Nachts hängt aus, welche «di turno» (im Dienst) ist.
+# smarrito | Polizia | Etwas verloren | Verlust melden und beschreiben
+* Ho perso il telefono. = Ich habe das Telefon verloren.
+* Mi hanno rubato la borsa. = Man hat mir die Tasche gestohlen.
+* Può aiutarmi? = Können Sie mir helfen?
+* È nero e piccolo. = Es ist schwarz und klein.
+* Ho bisogno di aiuto. = Ich brauche Hilfe.
+> Buongiorno, che cosa è successo? = Guten Tag, was ist passiert?
+? Erkläre, was dir fehlt.
+- Ho perso il telefono. = Ich habe das Telefon verloren. {telefono} >> Il telefono, capisco. = Das Telefon, ich verstehe.
+- Mi hanno rubato la borsa. = Man hat mir die Tasche gestohlen. {borsa|rubato} >> La borsa, mi dispiace. = Die Tasche, das tut mir leid.
+- Non trovo più il portafoglio. = Ich finde das Portemonnaie nicht mehr. {portafoglio} >> Il portafoglio, mi dispiace. = Das Portemonnaie, das tut mir leid.
+> Dove è successo? = Wo ist es passiert?
+? Sag, wo es war.
+- In autobus. = Im Bus. {autobus} >> In autobus, capita spesso. = Im Bus, das passiert oft.
+- Alla stazione. = Am Bahnhof. {stazione} >> Alla stazione, va bene. = Am Bahnhof, in Ordnung.
+- Non lo so. Forse al mercato. = Ich weiss es nicht. Vielleicht auf dem Markt. {mercato|so} >> Il mercato è sempre pieno. = Der Markt ist immer voll.
+> E quando? = Und wann?
+? Sag, wann es war.
+- Un'ora fa. = Vor einer Stunde. {ora} >> Un'ora fa, bene. = Vor einer Stunde, gut.
+- Stamattina. = Heute Morgen. {stamattina|mattina} >> Stamattina, ho capito. = Heute Morgen, verstanden.
+- Ieri sera. = Gestern Abend. {ieri|sera} >> Ieri sera, ho capito. = Gestern Abend, verstanden.
+> Può descrivere l'oggetto? = Können Sie den Gegenstand beschreiben?
+? Beschreibe Farbe oder Grösse.
+- È nero e piccolo. = Er ist schwarz und klein. {nero|piccolo} >> Nero e piccolo, lo scrivo. = Schwarz und klein, ich schreibe es auf.
+- È rosso e quasi nuovo. = Er ist rot und fast neu. {rosso|nuovo} >> Rosso, quasi nuovo, lo scrivo. = Rot, fast neu, ich schreibe es auf.
+> Aspetti ... Hanno trovato qualcosa! È questo? = Warten Sie ... Man hat etwas gefunden! Ist es das?
+? Reagiere: Ja oder nein.
+- Sì, è mio! Grazie mille! = Ja, das gehört mir! Vielen Dank! {sì|mio|grazie} >> Che fortuna! = Was für ein Glück!
+- No, non è mio. = Nein, das gehört mir nicht. {no|non} >> Peccato. Lasci il Suo numero, La chiamiamo. = Schade. Lassen Sie Ihre Nummer da, wir rufen Sie an.
+> Una firma qui, per favore. = Eine Unterschrift hier, bitte.
+? Reagiere und verabschiede dich.
+- Certo. Grazie per l'aiuto! = Natürlich. Danke für die Hilfe! {grazie|aiuto|certo} >> È il nostro lavoro. = Das ist unsere Arbeit.
+- Ha una penna, per favore? = Haben Sie bitte einen Stift? {penna} >> Ecco la penna. = Hier ist der Stift.
+> Buona giornata! = Einen schönen Tag!
+! Bei Diebstahl brauchst du für die Versicherung eine «denuncia» (Anzeige) von der Polizei.
+! «Aiuto!» ist der Hilferuf für echte Notfälle. Für eine Bitte sagst du «Può aiutarmi?».
+</script>
+<!-- Dialoge: # Ort | * wichtiger Satz | > Gegenüber | ? Aufgabe | - Antwort {Schlüsselwörter} >> Reaktion | ! Tipp -->
+<script type="text/plain" id="d-dialog-es">
+# bar | Bar | Im Café | Kaffee und etwas Kleines bestellen, dann bezahlen
+* Un café con leche, por favor. = Einen Milchkaffee, bitte.
+* Para mí, una tostada. = Für mich einen Toast.
+* ¿Cuánto es? = Wie viel macht es?
+* ¿Puedo pagar con tarjeta? = Kann ich mit Karte bezahlen?
+* Nada más, gracias. = Sonst nichts, danke.
+> ¡Buenos días! ¿Qué le pongo? = Guten Morgen! Was darf ich Ihnen bringen?
+? Grüsse und bestelle etwas zu trinken.
+- ¡Buenos días! Un café con leche, por favor. = Guten Morgen! Einen Milchkaffee, bitte. {café|leche} >> Un café con leche, enseguida. = Ein Milchkaffee, sofort.
+- ¡Hola! Un zumo de naranja, por favor. = Hallo! Einen Orangensaft, bitte. {zumo|naranja} >> Un zumo natural, muy bien. = Ein frischer Saft, sehr gut.
+- ¡Hola! Quiero un té, por favor. = Hallo! Ich möchte einen Tee, bitte. {té} >> Un té, perfecto. = Ein Tee, perfekt.
+> ¿Y para comer? = Und zu essen?
+? Bestelle etwas zu essen oder lehne höflich ab.
+- Para mí, una tostada con tomate. = Für mich einen Toast mit Tomate. {tostada|tomate} >> ¡Muy típico! = Sehr typisch!
+- Un cruasán, por favor. = Ein Gipfeli, bitte. {cruasán} >> Los cruasanes están recién hechos. = Die Gipfeli sind frisch gemacht.
+- No, gracias. Está bien así. = Nein, danke. Das ist gut so. {no|así} >> De acuerdo. = Einverstanden.
+> ¿En la barra o en la mesa? = An der Theke oder am Tisch?
+? Entscheide, wo du sitzen möchtest.
+- En la barra, gracias. = An der Theke, danke. {barra} >> Aquí tiene. = Bitte schön.
+- En la mesa, por favor. = Am Tisch, bitte. {mesa} >> Siéntese, ahora voy. = Setzen Sie sich, ich komme gleich.
+> ¿Algo más? = Noch etwas?
+? Sag, dass das alles ist, und frage nach dem Preis.
+- Nada más, gracias. ¿Cuánto es? = Sonst nichts, danke. Wie viel macht es? {nada|cuánto} >> Son cuatro euros con cincuenta. = Das macht vier Euro fünfzig.
+- No, gracias. La cuenta, por favor. = Nein, danke. Die Rechnung, bitte. {cuenta} >> Claro. Son cuatro euros con cincuenta. = Natürlich. Das macht vier Euro fünfzig.
+> ¿Paga en efectivo? = Bezahlen Sie bar?
+? Sag, wie du bezahlen möchtest.
+- ¿Puedo pagar con tarjeta? = Kann ich mit Karte bezahlen? {tarjeta} >> Claro, sin problema. = Natürlich, kein Problem.
+- Sí, en efectivo. Aquí tiene cinco euros. = Ja, bar. Hier sind fünf Euro. {efectivo|cinco|sí} >> Gracias. Aquí tiene el cambio. = Danke. Hier ist das Rückgeld.
+> ¡Muchas gracias y buen día! = Vielen Dank und einen schönen Tag!
+? Verabschiede dich.
+- ¡Gracias, adiós! = Danke, auf Wiedersehen! {adiós|gracias} >> ¡Adiós! = Auf Wiedersehen!
+- ¡Igualmente, hasta luego! = Gleichfalls, bis dann! {igualmente|luego} >> ¡Hasta luego! = Bis dann!
+! «Hasta luego» sagt man in Spanien fast immer zum Abschied, auch wenn man sich nicht wiedersieht.
+! Ein «cortado» ist ein Espresso mit wenig Milch, ein «café solo» ist ein Espresso.
+# ristorante | Restaurante | Im Restaurant | Tisch, Essen und Rechnung
+* Una mesa para dos, por favor. = Einen Tisch für zwei, bitte.
+* ¿Qué me recomienda? = Was empfehlen Sie mir?
+* Para mí, la paella. = Für mich die Paella.
+* Soy alérgico a las nueces. = Ich bin allergisch auf Nüsse. (Frau: alérgica)
+* Todo estaba muy rico. = Es war alles sehr lecker.
+* La cuenta, por favor. = Die Rechnung, bitte.
+> ¡Buenas noches! ¿Cuántas personas son? = Guten Abend! Wie viele Personen sind Sie?
+? Grüsse und sag, für wie viele Personen du einen Tisch brauchst.
+- ¡Buenas noches! Una mesa para dos, por favor. = Guten Abend! Einen Tisch für zwei, bitte. {dos} >> Para dos, muy bien. = Für zwei, sehr gut.
+- ¡Buenas noches! Una mesa para una persona, por favor. = Guten Abend! Einen Tisch für eine Person, bitte. {una persona|uno} >> Claro, adelante. = Natürlich, bitte sehr.
+- ¡Buenas noches! Somos cuatro. = Guten Abend! Wir sind vier. {cuatro} >> Cuatro, perfecto. = Vier, perfekt.
+> ¿Prefiere dentro o fuera? = Lieber drinnen oder draussen?
+? Wähle deinen Platz.
+- Fuera, por favor. = Draussen, bitte. {fuera} >> ¡Qué noche tan bonita! = Was für ein schöner Abend!
+- Dentro, por favor. = Drinnen, bitte. {dentro} >> Claro, aquí se está tranquilo. = Natürlich, hier ist es ruhig.
+> Aquí tiene la carta. ¿Para beber? = Hier ist die Speisekarte. Zu trinken?
+? Bestelle etwas zu trinken.
+- Una botella de agua sin gas, por favor. = Eine Flasche Wasser ohne Kohlensäure, bitte. {agua} >> Agua sin gas, bien. = Wasser ohne Kohlensäure, gut.
+- Una copa de vino tinto, por favor. = Ein Glas Rotwein, bitte. {vino|copa} >> Muy buena elección. = Sehr gute Wahl.
+- Una cerveza, por favor. = Ein Bier, bitte. {cerveza} >> Una cerveza bien fría, enseguida. = Ein schön kühles Bier, sofort.
+> ¿Y para comer? = Und zu essen?
+? Bestelle ein Gericht oder frage nach einer Empfehlung.
+- ¿Qué me recomienda? = Was empfehlen Sie mir? {recomienda} >> Le recomiendo la paella de la casa. ¡Se la traigo! = Ich empfehle Ihnen die Paella des Hauses. Ich bringe sie Ihnen!
+- Para mí, la paella. = Für mich die Paella. {paella} >> Nuestra paella es famosa. = Unsere Paella ist berühmt.
+- Quiero el pescado a la plancha. = Ich möchte den Fisch vom Grill. {pescado|plancha} >> El pescado de hoy es muy fresco. = Der Fisch von heute ist sehr frisch.
+> ¿Tiene alguna alergia? = Haben Sie eine Allergie?
+? Antworte: Erwähne eine Allergie oder sag, dass alles in Ordnung ist.
+- No, ninguna alergia. = Nein, keine Allergie. {no|ninguna} >> Perfecto. = Perfekt.
+- Sí, soy alérgico a las nueces. = Ja, ich bin allergisch auf Nüsse. (Frau: alérgica) {nueces|alérgico|alérgica} >> Vale, lo digo en la cocina. = In Ordnung, ich sage es in der Küche.
+> ¡Buen provecho! ... Bueno, ¿todo bien? = Guten Appetit! ... Und, ist alles gut?
+? Lobe das Essen.
+- Sí, todo estaba muy rico. = Ja, es war alles sehr lecker. {rico|todo} >> ¡Gracias, qué amable! = Danke, wie freundlich!
+- Muy bueno, gracias. = Sehr gut, danke. {muy|bueno} >> Me alegro mucho. = Das freut mich sehr.
+> ¿Quiere un postre o un café? = Möchten Sie ein Dessert oder einen Kaffee?
+? Bestelle noch etwas oder verlange die Rechnung.
+- Un flan, por favor. Y después la cuenta. = Einen Flan, bitte. Und danach die Rechnung. {flan|postre} >> Un flan, y después la cuenta. = Ein Flan, und danach die Rechnung.
+- No, gracias. La cuenta, por favor. = Nein, danke. Die Rechnung, bitte. {cuenta|no} >> Claro, ahora mismo. = Natürlich, sofort.
+- Un café solo, por favor. = Einen Espresso, bitte. {café} >> Un café solo, y después la cuenta. = Ein Espresso, und danach die Rechnung.
+> ¡Gracias y hasta pronto! = Danke und bis bald!
+! In Spanien isst man spät: Mittagessen gegen 14 Uhr, Abendessen ab 21 Uhr.
+! Das «menú del día» am Mittag ist meist ein günstiges Menü mit mehreren Gängen. Die Speisekarte heisst «la carta».
+# mercato | Mercado | Auf dem Markt | Früchte und Käse einkaufen
+* Quiero un kilo de manzanas. = Ich möchte ein Kilo Äpfel.
+* Medio kilo, por favor. = Ein halbes Kilo, bitte.
+* ¿Puedo probar? = Darf ich probieren?
+* Es demasiado. = Das ist zu viel.
+* Eso es todo, gracias. = Das ist alles, danke.
+> ¡Hola, buenos días! ¿Qué le pongo? = Hallo, guten Tag! Was darf es sein?
+? Verlange Früchte oder Gemüse.
+- Un kilo de manzanas, por favor. = Ein Kilo Äpfel, bitte. {manzanas} >> Estas manzanas son muy dulces. = Diese Äpfel sind sehr süss.
+- Medio kilo de tomates, por favor. = Ein halbes Kilo Tomaten, bitte. {tomates} >> Los tomates son de Almería. = Die Tomaten sind aus Almería.
+- Quiero cuatro melocotones. = Ich möchte vier Pfirsiche. {melocotones} >> Los melocotones son de hoy. = Die Pfirsiche sind von heute.
+> ¿Quiere también un poco de queso? = Möchten Sie auch etwas Käse?
+? Frage, ob du probieren darfst, oder lehne ab.
+- Sí. ¿Puedo probar? = Ja. Darf ich probieren? {probar|sí} >> ¡Claro! Un trozo de queso manchego. = Natürlich! Ein Stück Manchego-Käse.
+- No, gracias, hoy no. = Nein, danke, heute nicht. {no} >> ¡Qué pena, está muy bueno! Pruebe un trozo, invito yo. = Schade, er ist sehr gut! Probieren Sie ein Stück, ich lade Sie ein.
+> ¿Le gusta? = Schmeckt er Ihnen?
+? Sag, ob dir der Käse schmeckt, und kaufe eventuell etwas.
+- Sí, me gusta mucho. Quiero un trozo. = Ja, er schmeckt mir sehr. Ich möchte ein Stück. {gusta|quiero} >> ¿Doscientos gramos está bien? Aquí tiene. = Sind zweihundert Gramm recht? Hier, bitte.
+- Está bueno, pero es demasiado fuerte para mí. = Er ist gut, aber zu stark für mich. {demasiado|fuerte} >> Entiendo, no pasa nada. = Ich verstehe, macht nichts.
+> ¿Algo más? = Noch etwas?
+? Sag, dass das alles ist, und frage nach dem Preis.
+- Eso es todo, gracias. ¿Cuánto es? = Das ist alles, danke. Wie viel macht es? {todo|cuánto} >> Son siete euros. = Das macht sieben Euro.
+- Sí, un poco de perejil. ¿Cuánto cuesta todo? = Ja, etwas Petersilie. Wie viel kostet alles? {perejil} >> ¡El perejil es un regalo! Son siete euros. = Die Petersilie ist ein Geschenk! Das macht sieben Euro.
+> ¿Quiere una bolsa? = Möchten Sie eine Tüte?
+? Antworte und verabschiede dich.
+- Sí, gracias. ¡Adiós! = Ja, danke. Auf Wiedersehen! {sí} >> Aquí tiene la bolsa. = Hier ist die Tüte.
+- No, gracias, tengo una bolsa. = Nein, danke, ich habe eine Tasche. {no|tengo} >> ¡Muy bien, menos plástico! = Sehr gut, weniger Plastik!
+> ¡Que tenga un buen día! = Einen schönen Tag!
+! Am Marktstand fragt man oft «¿Quién es el último?» (Wer ist der Letzte?) und merkt sich, nach wem man an der Reihe ist.
+! «¿Qué le pongo?» heisst wörtlich «Was lege ich Ihnen hin?» und bedeutet «Was darf es sein?».
+# negozio | Tienda | Im Kleiderladen | Anprobieren, Grösse, Preis
+* Busco una camiseta. = Ich suche ein T-Shirt.
+* ¿Me lo puedo probar? = Kann ich es anprobieren?
+* ¿Tiene una talla más grande? = Haben Sie eine grössere Grösse?
+* ¿Cuánto cuesta? = Wie viel kostet es?
+* Me lo llevo. = Ich nehme es.
+> Hola, ¿le puedo ayudar? = Hallo, kann ich Ihnen helfen?
+? Sag, was du suchst, oder dass du nur schaust.
+- Sí, busco una chaqueta. = Ja, ich suche eine Jacke. {chaqueta} >> Las chaquetas están aquí a la derecha. = Die Jacken sind hier rechts.
+- Busco una camiseta. = Ich suche ein T-Shirt. {camiseta} >> Las camisetas están aquí a la izquierda. = Die T-Shirts sind hier links.
+- Solo estoy mirando, gracias. = Ich schaue nur, danke. {mirando|solo} >> Muy bien. ¡Tenemos cosas nuevas! = Sehr gut. Wir haben neue Sachen!
+> ¿Qué color prefiere? = Welche Farbe bevorzugen Sie?
+? Nenne eine Farbe.
+- Prefiero el azul. = Ich bevorzuge Blau. {azul} >> El azul es muy elegante. = Blau ist sehr elegant.
+- Me gusta el rojo. = Mir gefällt Rot. {rojo} >> El rojo está de moda. = Rot ist in Mode.
+- Negro, por favor. = Schwarz, bitte. {negro} >> El negro va con todo. = Schwarz passt zu allem.
+> ¿Qué talla tiene? = Welche Grösse haben Sie?
+? Nenne deine Grösse und frage, ob du anprobieren kannst.
+- La M. ¿Me lo puedo probar? = M. Kann ich es anprobieren? {probar|eme|m|media} >> Claro, el probador está al fondo. = Natürlich, die Kabine ist hinten.
+- La L, creo. ¿Dónde está el probador? = L, glaube ich. Wo ist die Umkleidekabine? {probador|ele|l} >> El probador está al fondo. = Die Kabine ist hinten.
+> Bueno, ¿qué tal le queda? = Und, wie passt es?
+? Sag, ob es passt.
+- ¡Me queda muy bien! = Es passt mir sehr gut! {bien} >> ¡Le queda genial! = Es steht Ihnen super!
+- Es demasiado pequeño. ¿Tiene una talla más grande? = Es ist zu klein. Haben Sie eine grössere Grösse? {demasiado pequeño|más grande} >> Sí, aquí tiene. ¡Esta le queda bien! = Ja, hier, bitte. Diese passt Ihnen!
+- Es demasiado grande. ¿Tiene una talla más pequeña? = Es ist zu gross. Haben Sie eine kleinere Grösse? {demasiado grande|más pequeña} >> Sí, aquí tiene. ¡Esta le queda bien! = Ja, hier, bitte. Diese passt Ihnen!
+> ¿Le gusta? = Gefällt es Ihnen?
+? Frage nach dem Preis.
+- Sí, ¿cuánto cuesta? = Ja, wie viel kostet es? {cuánto|cuesta} >> Cuesta treinta y nueve euros. = Es kostet neununddreissig Euro.
+- Sí, pero ¿hay un descuento? = Ja, aber gibt es einen Rabatt? {descuento} >> ¡Hoy sí! Cuesta treinta euros. = Heute schon! Es kostet dreissig Euro.
+> ¿Se lo lleva? = Nehmen Sie es?
+? Kaufe es oder sag, dass du darüber nachdenkst.
+- Sí, me lo llevo. = Ja, ich nehme es. {llevo|sí} >> Perfecto, vamos a la caja. = Perfekt, gehen wir zur Kasse.
+- Gracias, me lo pienso. = Danke, ich überlege es mir. {pienso} >> Claro, sin prisa. = Natürlich, keine Eile.
+> ¡Gracias y hasta luego! = Danke und bis dann!
+! Viele kleine Läden schliessen am Nachmittag, etwa von 14 bis 17 Uhr.
+! «Me lo llevo» passt, wenn das Kleidungsstück männlich ist (el vestido), «me la llevo» bei weiblichen (la chaqueta). Verstanden wirst du immer.
+# hotel | Hotel | Im Hotel | Einchecken und Fragen zum Zimmer
+* Tengo una reserva. = Ich habe eine Reservation.
+* ¿Tienen una habitación libre? = Haben Sie ein freies Zimmer?
+* Para dos noches. = Für zwei Nächte.
+* ¿A qué hora es el desayuno? = Um wie viel Uhr ist das Frühstück?
+* ¿Cuál es la contraseña del wifi? = Wie lautet das WLAN-Passwort?
+> ¡Buenas tardes, bienvenidos! = Guten Tag, willkommen!
+? Sag, dass du reserviert hast, oder frage nach einem freien Zimmer.
+- Buenas tardes, tengo una reserva. = Guten Tag, ich habe eine Reservation. {reserva} >> Muy bien. Un momento. Sí, aquí está. = Sehr gut. Einen Moment. Ja, hier ist sie.
+- Buenas tardes, ¿tienen una habitación libre? = Guten Tag, haben Sie ein freies Zimmer? {habitación|libre} >> Sí, todavía tenemos una habitación. = Ja, wir haben noch ein Zimmer.
+> ¿Cuántas noches se queda? = Wie viele Nächte bleiben Sie?
+? Sag, wie lange du bleibst.
+- Dos noches. = Zwei Nächte. {dos} >> Dos noches, perfecto. = Zwei Nächte, perfekt.
+- Solo una noche. = Nur eine Nacht. {una} >> Una noche, muy bien. = Eine Nacht, sehr gut.
+- Una semana. = Eine Woche. {semana} >> ¡Una semana, qué bien! = Eine Woche, wie schön!
+> Su documento, por favor. = Ihren Ausweis, bitte.
+? Gib deinen Ausweis.
+- Aquí está mi pasaporte. = Hier ist mein Pass. {pasaporte} >> Gracias. = Danke.
+- Aquí está mi carné de identidad. = Hier ist meine Identitätskarte. {carné|identidad} >> Perfecto, gracias. = Perfekt, danke.
+> Su habitación es la doce, en la primera planta. ¿Tiene alguna pregunta? = Ihr Zimmer ist die Zwölf, im ersten Stock. Haben Sie eine Frage?
+? Frage nach dem Frühstück oder dem WLAN.
+- ¿A qué hora es el desayuno? = Um wie viel Uhr ist das Frühstück? {desayuno} >> De siete a diez. = Von sieben bis zehn Uhr.
+- ¿Cuál es la contraseña del wifi? = Wie lautet das WLAN-Passwort? {contraseña|wifi} >> Está escrita en la llave. = Es steht auf dem Schlüssel.
+- ¿Hay un aparcamiento? = Gibt es einen Parkplatz? {aparcamiento} >> Sí, detrás del hotel. = Ja, hinter dem Hotel.
+> ¿Necesita algo más? = Brauchen Sie noch etwas?
+? Frage nach dem Lift oder sag, dass alles klar ist.
+- ¿Dónde está el ascensor? = Wo ist der Lift? {ascensor} >> El ascensor está allí a la izquierda. = Der Lift ist dort links.
+- No, gracias, eso es todo. = Nein, danke, das ist alles. {no|todo} >> Aquí tiene la llave. = Hier ist der Schlüssel.
+> ¡Feliz estancia! = Schönen Aufenthalt!
+? Bedanke dich.
+- ¡Muchas gracias, buenas noches! = Vielen Dank, gute Nacht! {gracias|noches} >> ¡Buenas noches! = Gute Nacht!
+- ¡Gracias, hasta mañana! = Danke, bis morgen! {mañana} >> ¡Hasta mañana! = Bis morgen!
+! «Buenas tardes» sagt man nach dem Mittagessen bis zum Einbruch der Dunkelheit, danach «buenas noches».
+! Das Erdgeschoss heisst «planta baja» (PB), die «primera planta» ist der erste Stock.
+# stazione | Estación | Am Bahnhof | Billett kaufen und Gleis finden
+* Un billete para Sevilla, por favor. = Ein Billett nach Sevilla, bitte.
+* Ida y vuelta. = Hin und zurück.
+* ¿A qué hora sale el tren? = Um wie viel Uhr fährt der Zug?
+* ¿De qué andén? = Von welchem Perron?
+* ¿Tengo que cambiar? = Muss ich umsteigen?
+> Buenos días, ¿adónde quiere ir? = Guten Tag, wohin möchten Sie?
+? Verlange ein Billett.
+- Un billete para Sevilla, por favor. = Ein Billett nach Sevilla, bitte. {sevilla} >> Para Sevilla, bien. = Nach Sevilla, gut.
+- Un billete para Valencia, por favor. = Ein Billett nach Valencia, bitte. {valencia} >> Para Valencia, bien. = Nach Valencia, gut.
+- Dos billetes para Barcelona, por favor. = Zwei Billette nach Barcelona, bitte. {barcelona} >> Dos para Barcelona, bien. = Zwei nach Barcelona, gut.
+> ¿Solo ida o ida y vuelta? = Nur hin oder hin und zurück?
+? Entscheide dich.
+- Ida y vuelta, por favor. = Hin und zurück, bitte. {vuelta} >> De acuerdo. = Einverstanden.
+- Solo ida, gracias. = Nur hin, danke. {solo} >> Solo ida, muy bien. = Nur hin, sehr gut.
+> ¿Cuándo quiere viajar? = Wann möchten Sie reisen?
+? Sag, wann du fahren willst.
+- Ahora, en el próximo tren. = Jetzt, mit dem nächsten Zug. {ahora|próximo} >> El próximo tren sale a las diez y veinte. = Der nächste Zug fährt um zwanzig nach zehn.
+- Mañana por la mañana. = Morgen früh. {mañana} >> Mañana hay un tren a las nueve. = Morgen gibt es einen Zug um neun.
+- Esta tarde. = Heute Nachmittag. {tarde} >> Hay un tren a las tres. = Es gibt einen Zug um drei.
+> ¿Le va bien? = Passt Ihnen das?
+? Bejahe und frage, ob du umsteigen musst.
+- Sí. ¿Tengo que cambiar? = Ja. Muss ich umsteigen? {cambiar} >> No, el tren es directo. = Nein, der Zug ist direkt.
+- Sí, perfecto. ¿Cuánto cuesta? = Ja, perfekt. Wie viel kostet es? {cuánto|cuesta|perfecto} >> Cuesta veintinueve euros. = Es kostet neunundzwanzig Euro.
+> Aquí tiene el billete. = Hier ist das Billett.
+? Frage nach dem Perron.
+- Gracias. ¿De qué andén sale? = Danke. Von welchem Perron fährt er? {andén} >> Del andén cinco. = Von Perron fünf.
+- Gracias. ¿Dónde está el tren? = Danke. Wo ist der Zug? {dónde|tren} >> Está en el andén cinco. = Er ist auf Perron fünf.
+> ¡Buen viaje! = Gute Reise!
+! Für Schnellzüge (AVE) gibt es eine Gepäckkontrolle. Sei etwa 30 Minuten vorher dort.
+! Auf der Anzeige: «salidas» = Abfahrten, «llegadas» = Ankünfte, «retraso» = Verspätung, «vía» = Gleis.
+# strada | Calle | Nach dem Weg fragen | Den Weg finden und verstehen
+* Perdone, ¿dónde está el museo? = Entschuldigung, wo ist das Museum?
+* ¿Está lejos? = Ist es weit?
+* ¿A la derecha o a la izquierda? = Rechts oder links?
+* No he entendido. = Ich habe nicht verstanden.
+* ¿Puede repetir, por favor? = Können Sie das bitte wiederholen?
+> ¿Sí? Dígame. = Ja? Bitte?
+? Sprich die Person höflich an und frage nach einem Ort.
+- Perdone, ¿dónde está el museo? = Entschuldigung, wo ist das Museum? {museo} >> ¿El museo? Está en el centro. = Das Museum? Es ist im Zentrum.
+- Perdone, ¿dónde está la playa? = Entschuldigung, wo ist der Strand? {playa} >> ¿La playa? Está cerca del puerto. = Der Strand? Er ist beim Hafen.
+- Perdone, ¿hay un baño por aquí? = Entschuldigung, gibt es hier in der Nähe eine Toilette? {baño} >> ¿Un baño? Sí, cerca de la plaza. = Eine Toilette? Ja, beim Platz.
+> ¿Va a pie? = Gehen Sie zu Fuss?
+? Bejahe und frage, ob es weit ist, oder frage nach dem Bus.
+- Sí. ¿Está lejos? = Ja. Ist es weit? {lejos|sí} >> No, son diez minutos. = Nein, es sind zehn Minuten.
+- ¿Hay un autobús? = Gibt es einen Bus? {autobús} >> Sí, pero a pie son solo diez minutos. = Ja, aber zu Fuss sind es nur zehn Minuten.
+> Siga todo recto y luego gire a la derecha. = Gehen Sie immer geradeaus und biegen Sie dann rechts ab.
+? Wiederhole den Weg zur Kontrolle oder sag, dass du nicht verstanden hast.
+- ¿Todo recto y luego a la derecha? = Geradeaus und dann rechts? {derecha|recto} >> ¡Exacto! = Genau!
+- Perdone, no he entendido. = Entschuldigung, ich habe nicht verstanden. {entendido|entiendo} >> No pasa nada. Todo recto, y luego a la derecha. = Macht nichts. Geradeaus und dann rechts.
+> Va a ver una iglesia grande. Está allí enfrente. = Sie werden eine grosse Kirche sehen. Es ist dort gegenüber.
+? Bestätige, dass du verstanden hast.
+- Enfrente de la iglesia. ¡Entendido! = Gegenüber der Kirche. Verstanden! {iglesia|entendido|enfrente} >> ¡Perfecto! = Perfekt!
+- Vale, muchas gracias. = In Ordnung, vielen Dank. {vale|gracias} >> ¡De nada! = Gern geschehen!
+> Usted no es de aquí, ¿verdad? = Sie sind nicht von hier, oder?
+? Sag, woher du kommst, und bedanke dich.
+- No, soy de Suiza. = Nein, ich bin aus der Schweiz. {suiza} >> ¡Ah, qué bonita es Suiza! = Ah, wie schön ist die Schweiz!
+- No, estoy aquí de vacaciones. = Nein, ich bin hier in den Ferien. {vacaciones} >> ¡Pues felices vacaciones! = Na dann, schöne Ferien!
+> ¡Adiós! = Auf Wiedersehen!
+! «Derecha» (rechts) und «derecho» (in Lateinamerika: geradeaus) klingen fast gleich. In Spanien sagt man «todo recto».
+! Wiederhole den Weg laut. So merkst du sofort, ob du richtig verstanden hast.
+# incontro | Plaza | Leute kennenlernen | Sich vorstellen und plaudern
+* Hola, me llamo ... = Hallo, ich heisse ...
+* ¡Mucho gusto! = Freut mich!
+* Soy de Suiza. = Ich bin aus der Schweiz.
+* ¿Y tú? = Und du?
+* Estoy aprendiendo español. = Ich lerne gerade Spanisch.
+* En mi tiempo libre hago deporte. = In meiner Freizeit mache ich Sport.
+> ¡Hola! Soy Lucía. ¿Y tú, cómo te llamas? = Hallo! Ich bin Lucía. Und wie heisst du?
+? Stell dich vor (mit deinem Namen).
+- Hola, me llamo ... ¡Mucho gusto! = Hallo, ich heisse ... Freut mich! {llamo|gusto} >> ¡Igualmente! = Gleichfalls!
+- Hola, yo soy ... = Hallo, ich bin ... {soy} >> ¡Qué nombre tan bonito! = Was für ein schöner Name!
+> ¿De dónde eres? = Woher bist du?
+? Sag, woher du kommst.
+- Soy de Suiza. = Ich bin aus der Schweiz. {suiza} >> ¡Qué bien! Me gustan las montañas. = Wie schön! Ich mag die Berge.
+- Vivo cerca de Basilea. ¿Y tú? = Ich wohne in der Nähe von Basel. Und du? {basilea} >> Yo soy de Granada. = Ich bin aus Granada.
+> ¡Hablas bien español! = Du sprichst gut Spanisch!
+? Reagiere bescheiden oder sag, dass du lernst.
+- ¡Gracias! Estoy aprendiendo español. = Danke! Ich lerne gerade Spanisch. {aprendiendo|aprendo|gracias} >> ¡Genial, sigue así! = Super, mach weiter so!
+- Solo un poco. Habla despacio, por favor. = Nur ein bisschen. Sprich bitte langsam. {poco|despacio} >> Claro, hablo despacio. = Natürlich, ich spreche langsam.
+> ¿En qué trabajas? = Was arbeitest du?
+? Erzähle von deinem Beruf.
+- Doy clases en una escuela. = Ich unterrichte an einer Schule. {clases|escuela|colegio} >> ¡Qué trabajo tan importante! = Was für ein wichtiger Beruf!
+- Trabajo en una oficina. = Ich arbeite in einem Büro. {oficina} >> Yo también trabajo en una oficina. = Ich arbeite auch in einem Büro.
+- Hoy no trabajo, ¡estoy de vacaciones! = Heute arbeite ich nicht, ich bin in den Ferien! {vacaciones} >> ¡Qué suerte! = Was für ein Glück!
+> ¿Y qué haces en tu tiempo libre? = Und was machst du in deiner Freizeit?
+? Nenne ein Hobby.
+- Hago deporte. = Ich mache Sport. {deporte} >> ¡Yo también! Juego al voleibol. = Ich auch! Ich spiele Volleyball.
+- Me gusta cocinar. = Ich koche gern. {cocinar} >> ¡Entonces ven a cenar con nosotros! = Dann komm mit uns zu Abend essen!
+- Leo mucho. = Ich lese viel. {leo|leer} >> A mí también me gusta leer. = Ich lese auch gern.
+> ¿Tomamos un helado? = Nehmen wir ein Glace?
+? Sag zu oder lehne freundlich ab.
+- ¡Con mucho gusto! = Sehr gern! {gusto|sí} >> Perfecto, conozco un sitio muy bueno. = Perfekt, ich kenne einen sehr guten Ort.
+- Hoy no puedo, quizás mañana. = Heute kann ich nicht, vielleicht morgen. {mañana|puedo} >> ¡Vale, hasta mañana! = In Ordnung, bis morgen!
+> ¡Hasta luego, nos vemos! = Tschüss, wir sehen uns!
+! In Spanien duzt man sich schnell, auch in vielen Bars und Läden. «Usted» passt bei älteren Personen und Behörden.
+! Zur Begrüssung gibt man sich oft zwei Küsschen.
+# farmacia | Farmacia | In der Apotheke | Schmerzen beschreiben, Medikament kaufen
+* No me siento bien. = Ich fühle mich nicht gut.
+* Me duele la cabeza. = Der Kopf tut mir weh.
+* Me duele la garganta. = Der Hals tut mir weh.
+* Desde ayer. = Seit gestern.
+* ¿Cuántas veces al día? = Wie oft pro Tag?
+> Buenos días, ¿en qué puedo ayudarle? = Guten Tag, wie kann ich Ihnen helfen?
+? Beschreibe, was dir wehtut.
+- Buenos días, me duele la cabeza. = Guten Tag, mir tut der Kopf weh. {cabeza} >> La cabeza, lo siento. = Der Kopf, das tut mir leid.
+- Buenos días, me duele la garganta. = Guten Tag, mir tut der Hals weh. {garganta} >> La garganta, entiendo. = Der Hals, ich verstehe.
+- Buenos días, me duele la barriga. = Guten Tag, mir tut der Bauch weh. {barriga|estómago} >> La barriga, lo siento. = Der Bauch, das tut mir leid.
+> ¿Desde cuándo? = Seit wann?
+? Sag, seit wann.
+- Desde ayer. = Seit gestern. {ayer} >> Desde ayer, vale. = Seit gestern, in Ordnung.
+- Desde hace dos días. = Seit zwei Tagen. {dos|días} >> Dos días, entiendo. = Zwei Tage, ich verstehe.
+- Desde esta mañana. = Seit heute Morgen. {mañana} >> Desde esta mañana, bien. = Seit heute Morgen, gut.
+> ¿Tiene también fiebre? = Haben Sie auch Fieber?
+? Antworte.
+- No, no tengo fiebre. = Nein, ich habe kein Fieber. {no} >> Menos mal. = Zum Glück.
+- Sí, un poco de fiebre. = Ja, ein wenig Fieber. {sí|poco} >> Entonces descanse y beba mucho. = Dann ruhen Sie sich aus und trinken Sie viel.
+> ¿Toma otros medicamentos? = Nehmen Sie andere Medikamente?
+? Antworte oder erwähne eine Allergie.
+- No, ninguno. = Nein, keine. {no|ninguno} >> Perfecto. = Perfekt.
+- Soy alérgico a la penicilina. = Ich bin allergisch auf Penicillin. (Frau: alérgica) {penicilina|alérgico|alérgica} >> Gracias, es importante saberlo. = Danke, das ist wichtig zu wissen.
+> Le doy estas pastillas. = Ich gebe Ihnen diese Tabletten.
+? Frage, wie du sie nehmen sollst.
+- ¿Cuántas veces al día? = Wie oft pro Tag? {veces|cuántas} >> Todo está escrito aquí en la caja. = Alles steht hier auf der Schachtel.
+- ¿Antes o después de comer? = Vor oder nach dem Essen? {antes|después|comer} >> Después de comer, con mucha agua. = Nach dem Essen, mit viel Wasser.
+> Si no mejora, vaya al médico. = Wenn es nicht besser wird, gehen Sie zum Arzt.
+? Bedanke dich.
+- Vale, muchas gracias. = In Ordnung, vielen Dank. {gracias|vale} >> De nada. = Gern geschehen.
+- ¿Dónde hay un médico por aquí? = Wo gibt es hier in der Nähe einen Arzt? {médico} >> Hay un centro de salud aquí enfrente. = Es gibt ein Gesundheitszentrum hier gegenüber.
+> ¡Que se mejore! = Gute Besserung!
+! Notruf in ganz Europa: 112. Sag zuerst, wo du bist: «Estoy en la calle ...».
+! «Estoy constipado» heisst «Ich bin erkältet» und nicht «verstopft».
+# smarrito | Policía | Etwas verloren | Verlust melden und beschreiben
+* He perdido el móvil. = Ich habe das Handy verloren.
+* Me han robado el bolso. = Man hat mir die Tasche gestohlen.
+* ¿Me puede ayudar? = Können Sie mir helfen?
+* Es negro y pequeño. = Es ist schwarz und klein.
+* Necesito ayuda. = Ich brauche Hilfe.
+> Buenos días, ¿qué ha pasado? = Guten Tag, was ist passiert?
+? Erkläre, was dir fehlt.
+- He perdido el móvil. = Ich habe das Handy verloren. {móvil|teléfono} >> El móvil, entiendo. = Das Handy, ich verstehe.
+- Me han robado el bolso. = Man hat mir die Tasche gestohlen. {bolso|robado} >> El bolso, lo siento. = Die Tasche, das tut mir leid.
+- No encuentro mi cartera. = Ich finde mein Portemonnaie nicht. {cartera} >> La cartera, lo siento. = Das Portemonnaie, das tut mir leid.
+> ¿Dónde ha pasado? = Wo ist es passiert?
+? Sag, wo es war.
+- En el autobús. = Im Bus. {autobús} >> En el autobús, pasa mucho. = Im Bus, das passiert oft.
+- En la estación. = Am Bahnhof. {estación} >> En la estación, vale. = Am Bahnhof, in Ordnung.
+- No lo sé. Quizás en el mercado. = Ich weiss es nicht. Vielleicht auf dem Markt. {mercado|sé} >> El mercado siempre está lleno. = Der Markt ist immer voll.
+> ¿Y cuándo? = Und wann?
+? Sag, wann es war.
+- Hace una hora. = Vor einer Stunde. {hora} >> Hace una hora, bien. = Vor einer Stunde, gut.
+- Esta mañana. = Heute Morgen. {mañana} >> Esta mañana, entendido. = Heute Morgen, verstanden.
+- Ayer por la noche. = Gestern Abend. {ayer|noche} >> Ayer por la noche, entendido. = Gestern Abend, verstanden.
+> ¿Puede describir el objeto? = Können Sie den Gegenstand beschreiben?
+? Beschreibe Farbe oder Grösse.
+- Es negro y pequeño. = Er ist schwarz und klein. {negro|pequeño} >> Negro y pequeño, lo apunto. = Schwarz und klein, ich notiere es.
+- Es rojo y casi nuevo. = Er ist rot und fast neu. {rojo|nuevo} >> Rojo, casi nuevo, lo apunto. = Rot, fast neu, ich notiere es.
+> Espere ... ¡Han encontrado algo! ¿Es esto? = Warten Sie ... Man hat etwas gefunden! Ist es das?
+? Reagiere: Ja oder nein.
+- ¡Sí, es mío! ¡Muchas gracias! = Ja, das gehört mir! Vielen Dank! {sí|mío|gracias} >> ¡Qué suerte! = Was für ein Glück!
+- No, no es mío. = Nein, das gehört mir nicht. {no} >> Qué pena. Deje su número y le llamamos. = Schade. Lassen Sie Ihre Nummer da, wir rufen Sie an.
+> Una firma aquí, por favor. = Eine Unterschrift hier, bitte.
+? Reagiere und verabschiede dich.
+- Claro. ¡Gracias por la ayuda! = Natürlich. Danke für die Hilfe! {gracias|ayuda|claro} >> Es nuestro trabajo. = Das ist unsere Arbeit.
+- ¿Tiene un bolígrafo, por favor? = Haben Sie bitte einen Stift? {bolígrafo} >> Aquí tiene el bolígrafo. = Hier ist der Stift.
+> ¡Que tenga un buen día! = Einen schönen Tag!
+! Bei Diebstahl brauchst du für die Versicherung eine «denuncia» (Anzeige) von der Polizei.
+! «¡Socorro!» ist der Hilferuf für echte Notfälle. Für eine Bitte sagst du «¿Me puede ayudar?».
+</script>
+<!-- Texte: # Titel | Satz = Übersetzung | ? Frage | richtig | falsch | falsch -->
+<script type="text/plain" id="d-text-it">
+# s1 | La casa nuova | Das neue Haus | g
+Lena è svizzera e ha trent'anni. = Lena ist Schweizerin und dreissig Jahre alt.
+Oggi arriva a Bologna con una valigia grande. = Heute kommt sie mit einem grossen Koffer in Bologna an.
+Resta qui per un mese. = Sie bleibt für einen Monat hier.
+La casa è vecchia, ma molto bella. = Das Haus ist alt, aber sehr schön.
+Lena abita al terzo piano, senza ascensore. = Lena wohnt im dritten Stock, ohne Lift.
+Sulla scala incontra un uomo con un cane piccolo. = Auf der Treppe trifft sie einen Mann mit einem kleinen Hund.
+«Buongiorno, io sono Bruno», dice l'uomo. = «Guten Tag, ich bin Bruno», sagt der Mann.
+«E questo è Pippo. Lui è il capo della casa!» = «Und das ist Pippo. Er ist der Chef des Hauses!»
+Lena ride. Il cane guarda la valigia. = Lena lacht. Der Hund schaut den Koffer an.
+? Wie lange bleibt Lena in Bologna? | einen Monat | eine Woche | ein Jahr
+? Wer ist Pippo? | der Hund | der Nachbar | Lenas Bruder
+# s2 | Un caffè con Bruno | Ein Kaffee mit Bruno | g
+La mattina Lena va al bar sotto casa. = Am Morgen geht Lena in die Bar unter dem Haus.
+Bruno è già lì e legge il giornale. = Bruno ist schon dort und liest die Zeitung.
+«Un cappuccino, per favore», dice Lena. = «Einen Cappuccino, bitte», sagt Lena.
+Bruno prende un caffè e un cornetto. = Bruno nimmt einen Kaffee und ein Gipfeli.
+«Dov'è Pippo?», chiede Lena. = «Wo ist Pippo?», fragt Lena.
+Bruno guarda sotto il tavolo. Pippo non c'è. = Bruno schaut unter den Tisch. Pippo ist nicht da.
+Anche il cornetto non c'è più! = Auch das Gipfeli ist nicht mehr da!
+Sulla sedia vicino alla porta c'è un cane molto felice. = Auf dem Stuhl neben der Tür sitzt ein sehr glücklicher Hund.
+? Was macht Bruno, als Lena kommt? | Er liest Zeitung | Er telefoniert | Er sucht den Hund
+? Was ist mit dem Gipfeli passiert? | Pippo hat es gefressen | Lena hat es gegessen | Es ist noch da
+# s3 | La chiave | Der Schlüssel | g
+È sera e piove molto. = Es ist Abend und es regnet stark.
+Lena torna a casa, ma non trova la chiave. = Lena kommt nach Hause, findet aber den Schlüssel nicht.
+Cerca nella borsa: un libro, una penna, una mela. = Sie sucht in der Tasche: ein Buch, ein Stift, ein Apfel.
+La chiave non c'è! = Der Schlüssel ist nicht da!
+Lena bussa alla porta di Bruno. = Lena klopft an Brunos Tür.
+«Entra, sei tutta bagnata!», dice lui. = «Komm herein, du bist ganz nass!», sagt er.
+Bruno prepara un tè caldo. = Bruno macht einen heissen Tee.
+Pippo porta qualcosa in bocca e guarda Lena. = Pippo trägt etwas im Maul und schaut Lena an.
+È la chiave! = Es ist der Schlüssel!
+? Wie ist das Wetter? | Es regnet | Es schneit | Es ist sonnig
+? Wer findet den Schlüssel? | Pippo | Bruno | Lena
+# s4 | Il mercato | Der Markt | g
+Sabato Lena e Bruno vanno al mercato. = Am Samstag gehen Lena und Bruno auf den Markt.
+Vogliono cucinare insieme. = Sie wollen zusammen kochen.
+Lena compra i pomodori, l'aglio e il basilico. = Lena kauft die Tomaten, den Knoblauch und das Basilikum.
+«Quanto costa il formaggio?», chiede Bruno. = «Wie viel kostet der Käse?», fragt Bruno.
+«Otto euro», risponde la donna. = «Acht Euro», antwortet die Frau.
+«Otto? È troppo!» = «Acht? Das ist zu viel!»
+La donna guarda Pippo e sorride. = Die Frau schaut Pippo an und lächelt.
+«Per un cane così bello, solo sei.» = «Für einen so schönen Hund nur sechs.»
+Bruno è contento. Pippo ancora di più. = Bruno ist zufrieden. Pippo noch mehr.
+? Was kauft Lena? | Tomaten, Knoblauch, Basilikum | Fisch und Brot | Käse und Wein
+? Wie viel bezahlt Bruno am Schluss? | sechs Euro | acht Euro | vier Euro
+# s5 | La cena | Das Abendessen | g
+La sera la cucina è piena di gente. = Am Abend ist die Küche voller Leute.
+Ci sono i vicini, gli amici e naturalmente Pippo. = Da sind die Nachbarn, die Freunde und natürlich Pippo.
+Lena porta la pasta in tavola. = Lena bringt die Pasta auf den Tisch.
+Tutti mangiano, parlano e ridono. = Alle essen, reden und lachen.
+Lena capisce quasi tutto e parla anche lei. = Lena versteht fast alles und spricht auch selbst.
+«Domani torni in Svizzera?», chiede Bruno. = «Gehst du morgen zurück in die Schweiz?», fragt Bruno.
+Lena guarda la strada, le luci e gli amici. = Lena schaut auf die Strasse, die Lichter und die Freunde.
+«No», dice. «Resto ancora un mese.» = «Nein», sagt sie. «Ich bleibe noch einen Monat.»
+Pippo dorme già sulla sua valigia. = Pippo schläft schon auf ihrem Koffer.
+? Was gibt es zu essen? | Pasta | Pizza | Fisch
+? Was entscheidet Lena? | Sie bleibt noch einen Monat | Sie reist morgen ab | Sie kauft das Haus
+# l1 | Il caffè in Italia | Der Kaffee in Italien | l
+In Italia il caffè è molto importante. = In Italien ist der Kaffee sehr wichtig.
+La mattina molte persone vanno al bar. = Am Morgen gehen viele Leute in die Bar.
+Bevono un cappuccino e mangiano un cornetto. = Sie trinken einen Cappuccino und essen ein Gipfeli.
+Molti restano in piedi al banco. = Viele bleiben an der Theke stehen.
+Dopo pranzo bevono solo un caffè piccolo e forte. = Nach dem Mittagessen trinken sie nur einen kleinen, starken Kaffee.
+Un cappuccino dopo cena? È un po' strano! = Ein Cappuccino nach dem Abendessen? Das ist etwas seltsam!
+Il caffè è veloce, ma il momento è bello. = Der Kaffee geht schnell, aber der Moment ist schön.
+? Wann trinkt man meistens Cappuccino? | am Morgen | nach dem Mittagessen | nach dem Abendessen
+? Wo trinken viele ihren Kaffee? | stehend an der Theke | im Auto | im Bett
+# l2 | Napoli e la pizza | Neapel und die Pizza | l
+Napoli è una città grande nel sud dell'Italia. = Neapel ist eine grosse Stadt im Süden Italiens.
+È vicino al mare e a un vulcano, il Vesuvio. = Sie liegt am Meer und bei einem Vulkan, dem Vesuv.
+La pizza di Napoli è famosa in tutto il mondo. = Die Pizza aus Neapel ist auf der ganzen Welt berühmt.
+La pizza Margherita ha tre colori: rosso, bianco e verde. = Die Pizza Margherita hat drei Farben: Rot, Weiss und Grün.
+Sono i colori della bandiera italiana. = Das sind die Farben der italienischen Fahne.
+Il forno è molto caldo. = Der Ofen ist sehr heiss.
+La pizza è pronta in un minuto o due. = Die Pizza ist in ein, zwei Minuten fertig.
+? Was liegt in der Nähe von Neapel? | ein Vulkan | ein Gletscher | eine Wüste
+? Welche Farben hat die Margherita? | Rot, Weiss, Grün | Rot, Gelb, Blau | Weiss, Grün, Schwarz
+# l3 | In treno | Im Zug | l
+Viaggiare in treno in Italia è comodo. = Mit dem Zug zu reisen ist in Italien bequem.
+Da Milano a Roma ci vogliono circa tre ore. = Von Mailand nach Rom braucht man etwa drei Stunden.
+Dalla finestra vedi campi, case e montagne. = Aus dem Fenster siehst du Felder, Häuser und Berge.
+I treni regionali sono lenti, ma costano poco. = Die Regionalzüge sind langsam, kosten aber wenig.
+Si fermano anche nei paesi piccoli. = Sie halten auch in den kleinen Dörfern.
+Compra il biglietto prima di partire. = Kauf das Billett vor der Abfahrt.
+E porta sempre un po' d'acqua! = Und nimm immer etwas Wasser mit!
+? Wie lange dauert die Fahrt von Mailand nach Rom etwa? | drei Stunden | eine Stunde | acht Stunden
+? Wie sind die Regionalzüge? | langsam und günstig | schnell und teuer | immer voll
+</script>
+<!-- Texte: # Titel | Satz = Übersetzung | ? Frage | richtig | falsch | falsch -->
+<script type="text/plain" id="d-text-es">
+# s1 | La receta | Das Rezept | g
+Tom es suizo y vive ahora en Valencia. = Tom ist Schweizer und wohnt jetzt in Valencia.
+Su piso es pequeño, pero tiene mucho sol. = Seine Wohnung ist klein, hat aber viel Sonne.
+En la cocina hay un armario viejo. = In der Küche gibt es einen alten Schrank.
+Tom abre el armario y encuentra un papel. = Tom öffnet den Schrank und findet ein Papier.
+Es una receta: «La paella de Carmen». = Es ist ein Rezept: «Die Paella von Carmen».
+Hay arroz, pollo, verduras y una cosa secreta. = Es gibt Reis, Poulet, Gemüse und eine geheime Sache.
+Pero falta un trozo del papel. = Aber ein Stück des Papiers fehlt.
+«¿Quién es Carmen?», pregunta Tom. = «Wer ist Carmen?», fragt Tom.
+? Was findet Tom im Schrank? | ein Rezept | Geld | einen Schlüssel
+? Was ist das Problem mit dem Papier? | Ein Stück fehlt | Es ist nass | Es ist leer
+# s2 | La vecina | Die Nachbarin | g
+Por la tarde Tom habla con su vecina Pilar. = Am Nachmittag spricht Tom mit seiner Nachbarin Pilar.
+Pilar tiene setenta años y un loro verde. = Pilar ist siebzig Jahre alt und hat einen grünen Papagei.
+«¿Conoces a Carmen?», pregunta Tom. = «Kennst du Carmen?», fragt Tom.
+«¡Claro! Antes vivía en tu piso», dice Pilar. = «Natürlich! Früher wohnte sie in deiner Wohnung», sagt Pilar.
+«Ahora tiene un puesto en el mercado.» = «Jetzt hat sie einen Stand auf dem Markt.»
+El loro mira a Tom y grita: «¡Limón, limón!» = Der Papagei schaut Tom an und schreit: «Zitrone, Zitrone!»
+«Siempre dice lo mismo», dice Pilar. = «Er sagt immer dasselbe», sagt Pilar.
+Tom ríe, pero no entiende nada. = Tom lacht, versteht aber nichts.
+? Wo arbeitet Carmen jetzt? | auf dem Markt | in einer Schule | im Hotel
+? Was schreit der Papagei? | Zitrone | Reis | Hallo
+# s3 | En el mercado | Auf dem Markt | g
+El sábado Tom va al mercado muy temprano. = Am Samstag geht Tom sehr früh auf den Markt.
+Hay mucha gente y mucho ruido. = Es hat viele Leute und viel Lärm.
+«Busco a Carmen», dice Tom a un hombre. = «Ich suche Carmen», sagt Tom zu einem Mann.
+«Está allí, al lado del pescado.» = «Sie ist dort, neben dem Fisch.»
+Carmen vende fruta y lleva un sombrero rojo. = Carmen verkauft Früchte und trägt einen roten Hut.
+Tom le da el papel. Carmen está muy contenta. = Tom gibt ihr das Papier. Carmen ist sehr zufrieden.
+«¡Mi receta! ¿Quieres saber el secreto?» = «Mein Rezept! Willst du das Geheimnis wissen?»
+«Entonces ven a mi casa el domingo.» = «Dann komm am Sonntag zu mir nach Hause.»
+? Was trägt Carmen? | einen roten Hut | eine grüne Jacke | eine Brille
+? Wann soll Tom kommen? | am Sonntag | am Samstag | am Montag
+# s4 | El autobús | Der Bus | g
+El domingo Tom espera el autobús. = Am Sonntag wartet Tom auf den Bus.
+Hace mucho calor y el autobús no viene. = Es ist sehr heiss und der Bus kommt nicht.
+Una chica dice: «Hoy no hay autobús, es fiesta.» = Eine junge Frau sagt: «Heute fährt kein Bus, es ist Feiertag.»
+«¡Ay, no! La casa está lejos», dice Tom. = «Oh nein! Das Haus ist weit weg», sagt Tom.
+La chica tiene dos bicicletas. = Die junge Frau hat zwei Velos.
+«¿Adónde vas?» «A casa de Carmen.» = «Wohin gehst du?» «Zu Carmen.»
+«¿Carmen? ¡Es mi abuela! Ven conmigo.» = «Carmen? Das ist meine Grossmutter! Komm mit mir.»
+Tom y Alba van juntos por la playa. = Tom und Alba fahren zusammen am Strand entlang.
+? Warum kommt kein Bus? | Es ist Feiertag | Er ist kaputt | Es regnet
+? Wer ist die junge Frau? | Carmens Enkelin | Toms Schwester | Pilars Tochter
+# s5 | El secreto | Das Geheimnis | g
+En casa de Carmen toda la familia cocina. = Bei Carmen kocht die ganze Familie.
+Alba corta las verduras y Tom lava el arroz. = Alba schneidet das Gemüse und Tom wäscht den Reis.
+«¡No! El arroz no se lava», dice Carmen. = «Nein! Den Reis wäscht man nicht», sagt Carmen.
+Todos ríen. = Alle lachen.
+Después Carmen pone una cosa amarilla en la paella. = Danach gibt Carmen etwas Gelbes in die Paella.
+«¡Limón!», dice Tom. «¡El loro lo sabe!» = «Zitrone!», sagt Tom. «Der Papagei weiss es!»
+«Claro», dice Carmen. «Antes era mi loro.» = «Natürlich», sagt Carmen. «Früher war es mein Papagei.»
+Comen juntos hasta la noche. = Sie essen zusammen bis in die Nacht.
+Ahora Tom tiene una receta y muchos amigos. = Jetzt hat Tom ein Rezept und viele Freunde.
+? Was macht Tom falsch? | Er wäscht den Reis | Er schneidet den Fisch | Er vergisst das Salz
+? Was ist das Geheimnis? | Zitrone | Zucker | Käse
+# l1 | Las tapas | Die Tapas | l
+En España la gente come tarde. = In Spanien isst man spät.
+Antes de la cena muchos toman tapas. = Vor dem Abendessen nehmen viele Tapas.
+Las tapas son platos pequeños. = Tapas sind kleine Gerichte.
+Hay tortilla, queso, aceitunas y jamón. = Es gibt Tortilla, Käse, Oliven und Schinken.
+Los amigos comen del mismo plato. = Die Freunde essen vom gleichen Teller.
+Después van a otro bar y piden más. = Danach gehen sie in eine andere Bar und bestellen mehr.
+En Granada la tapa es muchas veces gratis con la bebida. = In Granada ist die Tapa oft gratis zum Getränk.
+? Was sind Tapas? | kleine Gerichte | Süssspeisen | Getränke
+? Was ist in Granada oft gratis? | die Tapa zum Getränk | das Getränk | das Abendessen
+# l2 | Una noche en Sevilla | Ein Abend in Sevilla | l
+Sevilla es una ciudad en el sur de España. = Sevilla ist eine Stadt im Süden Spaniens.
+En verano hace mucho calor, a veces cuarenta grados. = Im Sommer ist es sehr heiss, manchmal vierzig Grad.
+Por la tarde las calles están vacías. = Am Nachmittag sind die Strassen leer.
+Por la noche todo cambia. = Am Abend ändert sich alles.
+Las familias salen y los niños juegan en la plaza. = Die Familien gehen hinaus und die Kinder spielen auf dem Platz.
+En un bar pequeño una mujer canta flamenco. = In einer kleinen Bar singt eine Frau Flamenco.
+Un hombre toca la guitarra. = Ein Mann spielt Gitarre.
+Nadie quiere ir a casa. = Niemand will nach Hause gehen.
+? Wann sind die Strassen leer? | am Nachmittag | am Abend | am Morgen
+? Was macht die Frau in der Bar? | Sie singt | Sie tanzt | Sie kocht
+# l3 | El Camino de Santiago | Der Jakobsweg | l
+El Camino de Santiago es muy famoso. = Der Jakobsweg ist sehr berühmt.
+Muchas personas caminan por el norte de España. = Viele Menschen wandern durch den Norden Spaniens.
+El camino francés tiene casi ochocientos kilómetros. = Der französische Weg ist fast achthundert Kilometer lang.
+Caminan cada día unas cinco o seis horas. = Sie wandern jeden Tag etwa fünf oder sechs Stunden.
+Por la noche duermen en casas sencillas. = In der Nacht schlafen sie in einfachen Häusern.
+Una flecha amarilla muestra el camino. = Ein gelber Pfeil zeigt den Weg.
+Todos dicen: «¡Buen camino!» = Alle sagen: «Guten Weg!»
+? Wie lang ist der französische Weg etwa? | 800 Kilometer | 80 Kilometer | 3000 Kilometer
+? Was zeigt den Weg? | ein gelber Pfeil | ein rotes Kreuz | eine Fahne
+</script>
+<!-- Wörterbuch zu den Texten -->
+<script type="text/plain" id="d-gloss-it">
+a=in, nach, um; abita=wohnt; acqua=Wasser; aglio=Knoblauch; al=am, zum; alla=an der, zur; amici=Freunde; anche=auch; ancora=noch; anni=Jahre; arriva=kommt an; ascensore=Lift; bagnata=nass; banco=Theke; bandiera=Fahne; bar=Bar, Café; basilico=Basilikum; bella=schön; bello=schön; bevono=sie trinken; bianco=weiss; biglietto=Billett; bocca=Mund, Maul; bologna=Bologna; borsa=Tasche; bruno=Bruno (Name); buongiorno=guten Tag; bussa=klopft; c'=da, dort (c'è = es gibt); caffè=Kaffee; caldo=heiss, warm; campi=Felder; cane=Hund; capisce=versteht; capo=Chef; cappuccino=Cappuccino; casa=Haus, Zuhause; case=Häuser; cena=Abendessen; cerca=sucht; chiave=Schlüssel; chiede=fragt; ci=da, dort (ci sono = es gibt); circa=ungefähr; città=Stadt; colori=Farben; comodo=bequem; compra=kauft, kauf!; con=mit; contento=zufrieden; cornetto=Gipfeli; costa=kostet; costano=sie kosten; così=so; cucina=Küche; cucinare=kochen; d'=von; da=von, zu; dalla=von der, aus dem; dell'=von der, des; della=von der, des; di=von; dice=sagt; domani=morgen; donna=Frau; dopo=nach, danach; dorme=schläft; dov'=wo; due=zwei; e=und; entra=komm herein; euro=Euro; famosa=berühmt; favore=Gefallen (per favore = bitte); felice=glücklich; fermano=sie halten; finestra=Fenster; formaggio=Käse; forno=Ofen; forte=stark; gente=Leute; giornale=Zeitung; già=schon; gli=die (Mehrzahl); grande=gross; guarda=schaut an; ha=hat; i=die (Mehrzahl); il=der, das; importante=wichtig; in=in; incontra=trifft; insieme=zusammen; io=ich; italia=Italien; italiana=italienisch; l'=der, die, das; la=die; le=die (Mehrzahl); legge=liest; lei=sie; lena=Lena (Name); lenti=langsam; libro=Buch; luci=Lichter; lui=er; lì=dort; ma=aber; mangiano=sie essen; mare=Meer; margherita=Margherita (Name); mattina=Morgen; mela=Apfel; mercato=Markt; mese=Monat; milano=Mailand; minuto=Minute; molte=viele; molti=viele; molto=sehr, viel; momento=Moment; mondo=Welt; montagne=Berge; napoli=Neapel; naturalmente=natürlich; nei=in den; nel=im; nella=in der; no=nein; non=nicht; o=oder; oggi=heute; ore=Stunden; otto=acht; paesi=Dörfer, Länder; parla=spricht; parlano=sie reden; partire=abfahren; pasta=Pasta, Teigwaren; penna=Stift; per=für; persone=Personen, Leute; piano=Stock, langsam; piccoli=klein; piccolo=klein; piedi=Füsse (in piedi = stehend); piena=voll; piove=es regnet; pippo=Pippo (Name); pizza=Pizza; più=mehr; po'=ein wenig; poco=wenig; pomodori=Tomaten; porta=Tür / bringt, trägt; pranzo=Mittagessen; prende=nimmt; prepara=bereitet zu; prima=vorher (prima di = bevor); pronta=fertig; qualcosa=etwas; quanto=wie viel; quasi=fast; questo=das, dieser; qui=hier; regionali=regional; resta=bleibt; restano=sie bleiben; resto=ich bleibe; ride=lacht; ridono=sie lachen; risponde=antwortet; roma=Rom; rosso=rot; sabato=Samstag; scala=Treppe; sedia=Stuhl; sei=sechs / du bist; sempre=immer; senza=ohne; sera=Abend; si=sich; solo=nur; sono=ich bin, sie sind; sorride=lächelt; sotto=unter; strada=Strasse; strano=seltsam; sua=ihr, sein; sud=Süden; sulla=auf der; svizzera=Schweiz, Schweizerin; tavola=Esstisch (in tavola = auf den Tisch); tavolo=Tisch; terzo=dritter; torna=kehrt zurück; torni=du kehrst zurück; tre=drei; treni=Züge; treno=Zug; trent'=dreissig; troppo=zu viel; trova=findet; tutta=ganz; tutti=alle; tutto=alles, ganz; tè=Tee; un=ein; una=eine; uomo=Mann; va=geht; valigia=Koffer; vanno=sie gehen; vecchia=alt; vedi=du siehst; veloce=schnell; verde=grün; vesuvio=Vesuv; viaggiare=reisen; vicini=Nachbarn; vicino=nahe, neben; vogliono=sie wollen (ci vogliono = man braucht); vulcano=Vulkan; è=ist
+</script>
+<!-- Wörterbuch zu den Texten -->
+<script type="text/plain" id="d-gloss-es">
+a=zu, nach, an; abre=öffnet; abuela=Grossmutter; aceitunas=Oliven; adónde=wohin; ahora=jetzt; al=zum, auf den; alba=Alba (Name); allí=dort; amarilla=gelb; amigos=Freunde; antes=früher, vorher; armario=Schrank; arroz=Reis; autobús=Bus; ay=oh, ach; años=Jahre; bar=Bar; bebida=Getränk; bicicletas=Velos; buen=gut; busco=ich suche; cada=jeder; calles=Strassen; calor=Hitze (hace calor = es ist heiss); cambia=ändert sich; caminan=sie wandern; camino=Weg; canta=singt; carmen=Carmen (Name); casa=Haus, Zuhause; casas=Häuser; casi=fast; cena=Abendessen; chica=junge Frau; cinco=fünf; ciudad=Stadt; claro=klar, natürlich; cocina=Küche / kocht; come=isst; comen=sie essen; con=mit; conmigo=mit mir; conoces=du kennst; contenta=zufrieden; corta=schneidet; cosa=Sache; cuarenta=vierzig; da=gibt; de=von, aus; del=von dem, des; después=danach; dice=sagt; dicen=sie sagen; domingo=Sonntag; dos=zwei; duermen=sie schlafen; día=Tag; el=der, das; en=in, auf; encuentra=findet; entiende=versteht; entonces=dann, also; era=war; es=ist; españa=Spanien; espera=wartet; está=ist, befindet sich; están=sie sind; falta=fehlt; familia=Familie; familias=Familien; famoso=berühmt; fiesta=Fest, Feiertag; flamenco=Flamenco; flecha=Pfeil; francés=französisch; fruta=Früchte, Obst; gente=Leute; grados=Grad; granada=Granada (Stadt); gratis=gratis; grita=schreit; guitarra=Gitarre; habla=spricht; hace=macht (hace calor = es ist heiss); hasta=bis; hay=es gibt; hombre=Mann; horas=Stunden; hoy=heute; ir=gehen; jamón=Schinken; juegan=sie spielen; juntos=zusammen; kilómetros=Kilometer; la=die; lado=Seite (al lado de = neben); las=die (Mehrzahl); lava=wäscht; le=ihm, ihr; lejos=weit weg; limón=Zitrone; lleva=trägt; lo=es, das; loro=Papagei; los=die (Mehrzahl); mercado=Markt; mi=mein, meine; mira=schaut an; mismo=dasselbe, gleich; mucha=viel; muchas=viele; mucho=viel; muchos=viele; muestra=zeigt; mujer=Frau; muy=sehr; más=mehr; nada=nichts; nadie=niemand; niños=Kinder; no=nein, nicht; noche=Nacht, Abend; norte=Norden; o=oder; ochocientos=achthundert; otro=anderer; paella=Paella; papel=Papier; pequeño=klein; pequeños=klein; pero=aber; personas=Personen; pescado=Fisch (zum Essen); piden=sie bestellen; pilar=Pilar (Name); piso=Wohnung; plato=Teller; platos=Gerichte, Teller; playa=Strand; plaza=Platz; pollo=Poulet; pone=legt, gibt hinein; por=durch, an (por la noche = am Abend); pregunta=fragt; puesto=Stand; queso=Käse; quiere=will; quieres=du willst; quién=wer; receta=Rezept; rojo=rot; ruido=Lärm; ríe=lacht; ríen=sie lachen; sabe=weiss; saber=wissen; salen=sie gehen hinaus; santiago=Santiago (Stadt); se=sich, man; secreta=geheim; secreto=Geheimnis; seis=sechs; sencillas=einfach; setenta=siebzig; sevilla=Sevilla (Stadt); siempre=immer; sol=Sonne; sombrero=Hut; son=sie sind; su=sein, ihr; suizo=Schweizer; sur=Süden; sábado=Samstag; tapa=Tapa (Häppchen); tapas=Tapas (Häppchen); tarde=Nachmittag / spät; temprano=früh; tiene=hat; toca=spielt (Instrument), berührt; toda=ganze; todo=alles; todos=alle; tom=Tom (Name); toman=sie nehmen; tortilla=Kartoffelomelett; trozo=Stück; tu=dein, deine; un=ein; una=eine; unas=etwa, einige; va=geht; vacías=leer; valencia=Valencia (Stadt); van=sie gehen; vas=du gehst; veces=Male (a veces = manchmal); vecina=Nachbarin; ven=komm!; vende=verkauft; verano=Sommer; verde=grün; verduras=Gemüse; viejo=alt; viene=kommt; vive=wohnt; vivía=wohnte; y=und
+</script>
+<!-- Grundlagen -->
+<script type="text/plain" id="d-basis-it">
+# Aussprache
+c + e, i | wie «tsch» | ciao | hallo
+ch | immer wie «k» | chiave | Schlüssel
+g + e, i | wie «dsch» | gelato | Glace
+gh | wie «g» in «gut» | funghi | Pilze
+gli | wie «lj» | famiglia | Familie
+gn | wie «nj» | bagno | Bad
+sc + e, i | wie «sch» | pesce | Fisch
+z | «ts» oder «ds» | pizza | Pizza
+Doppellaut | deutlich lang: nonno (Grossvater), nicht nono (neunter) | nonno | Grossvater
+h | immer stumm | hotel | Hotel
+# Rettungssätze
+Non ho capito. = Ich habe nicht verstanden.
+Può ripetere, per favore? = Können Sie das bitte wiederholen?
+Più lentamente, per favore. = Langsamer, bitte.
+Come si dice in italiano? = Wie sagt man das auf Italienisch?
+Che cosa significa? = Was bedeutet das?
+Parla inglese o tedesco? = Sprechen Sie Englisch oder Deutsch?
+Un momento, per favore. = Einen Moment, bitte.
+Mi dispiace. = Es tut mir leid.
+Può scriverlo? = Können Sie es aufschreiben?
+# Zahlen
+uno = 1
+due = 2
+tre = 3
+quattro = 4
+cinque = 5
+sei = 6
+sette = 7
+otto = 8
+nove = 9
+dieci = 10
+undici = 11
+dodici = 12
+quindici = 15
+venti = 20
+trenta = 30
+quaranta = 40
+cinquanta = 50
+cento = 100
+</script>
+<!-- Grundlagen -->
+<script type="text/plain" id="d-basis-es">
+# Aussprache
+j, g + e, i | wie «ch» in «Bach» | naranja | Orange
+z, c + e, i | gelispelt wie englisch «th» (in Lateinamerika «s») | cerveza | Bier
+ll | wie «j» | calle | Strasse
+ñ | wie «nj» | mañana | morgen
+ch | wie «tsch» | leche | Milch
+h | immer stumm | hola | hallo
+qu | wie «k» | queso | Käse
+v | wie ein weiches «b» | vino | Wein
+rr | kräftig gerollt: perro (Hund), nicht pero (aber) | perro | Hund
+gü | das ü wird gesprochen: «gw» | pingüino | Pinguin
+# Rettungssätze
+No he entendido. = Ich habe nicht verstanden.
+¿Puede repetir, por favor? = Können Sie das bitte wiederholen?
+Más despacio, por favor. = Langsamer, bitte.
+¿Cómo se dice en español? = Wie sagt man das auf Spanisch?
+¿Qué significa? = Was bedeutet das?
+¿Habla inglés o alemán? = Sprechen Sie Englisch oder Deutsch?
+Un momento, por favor. = Einen Moment, bitte.
+Lo siento. = Es tut mir leid.
+¿Puede escribirlo? = Können Sie es aufschreiben?
+# Zahlen
+uno = 1
+dos = 2
+tres = 3
+cuatro = 4
+cinco = 5
+seis = 6
+siete = 7
+ocho = 8
+nueve = 9
+diez = 10
+once = 11
+doce = 12
+quince = 15
+veinte = 20
+treinta = 30
+cuarenta = 40
+cincuenta = 50
+cien = 100
+</script>
+<script type="text/plain" id="d-zwillinge">
+burro | Butter | burro | Esel
+salire | hinaufgehen, einsteigen | salir | hinausgehen
+guardare | anschauen | guardar | aufbewahren
+gamba | Bein | gamba | Garnele
+caldo | heiss | caldo | Brühe
+largo | breit | largo | lang
+subire | erleiden | subir | hinaufgehen
+topo | Maus | topo | Maulwurf
+camino | Kamin | camino | Weg
+imbarazzata | verlegen | embarazada | schwanger
+aceto | Essig | aceite | Öl
+carta | Papier, Karte | carta | Brief, Speisekarte
+</script>
+<script>
+"use strict";
+{
+const $=(s,e=document)=>e.querySelector(s), app=$('#app'), VERSION='v2026-12-29.1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const roh=id=>$('#'+id).textContent.trim().split('\n');
+const paar=s=>{const i=s.indexOf(' = ');return {t:s.slice(0,i).trim(),de:s.slice(i+3).trim()}};
+
+/* ---------- Inhalte einlesen (Format siehe Datenblöcke oben) ---------- */
+const D={it:{},es:{}};
+for(const l of ['it','es']){
+  const orte=[];let o,z;
+  for(const x of roh('d-dialog-'+l)){const c=x[0],r=x.slice(2);
+    if(c==='#'){const [id,n,de,ziel]=r.split(' | ');orte.push(o={id,n,de,ziel,phr:[],zuege:[],tipps:[]})}
+    else if(c==='*')o.phr.push(paar(r));
+    else if(c==='>')o.zuege.push(z={npc:paar(r),task:'',opts:[]});
+    else if(c==='?')z.task=r;
+    else if(c==='-'){const [a,b]=r.split(' >> '),k=a.match(/\{(.+)\}\s*$/);z.opts.push({...paar(a.replace(k[0],'')),kw:k[1].split('|'),re:paar(b)})}
+    else if(c==='!')o.tipps.push(r)}
+  const texte=[];let t;
+  for(const x of roh('d-text-'+l)){const c=x[0];
+    if(c==='#'){const [id,n,de,art]=x.slice(2).split(' | ');texte.push(t={id,n,de,art,s:[],q:[]})}
+    else if(c==='?'){const [f,...a]=x.slice(2).split(' | ');t.q.push({f,a})}
+    else t.s.push(paar(x))}
+  const gl={};for(const x of $('#d-gloss-'+l).textContent.split(';')){const i=x.indexOf('=');gl[x.slice(0,i).trim()]=x.slice(i+1).trim()}
+  const bs={};let k;for(const x of roh('d-basis-'+l)){if(x[0]==='#')bs[k=x.slice(2)]=[];else bs[k].push(x)}
+  D[l]={orte,texte,gl,bs};
+}
+const ZW=roh('d-zwillinge').map(x=>x.split(' | '));
+const L={it:{n:'Italiano',de:'Italienisch',tag:'it-IT',platz:'Piazza',nix:{t:'Scusi, non ho capito. Può ripetere?',de:'Entschuldigung, ich habe nicht verstanden. Können Sie das wiederholen?'},bitte:'Può ripetere, per favore?'},
+ es:{n:'Español',de:'Spanisch',tag:'es-ES',platz:'Plaza',nix:{t:'Perdone, no le he entendido. ¿Puede repetir?',de:'Entschuldigung, ich habe Sie nicht verstanden. Können Sie das wiederholen?'},bitte:'¿Puede repetir, por favor?'}};
+
+/* ---------- Spielstand ---------- */
+const KEY='piazza-v1', leer=()=>({ort:{},text:{},karten:{}});
+let S={l:'it',name:'',g:'',tempo:.9,it:leer(),es:leer()};
+const uebernimm=x=>{if(!x||typeof x!=='object'||!x.it||!x.es)return false;
+  S={...S,...x,it:{...leer(),...x.it},es:{...leer(),...x.es}};if(!L[S.l])S.l='it';S.tempo=Number(S.tempo)||.9;return true};
+try{uebernimm(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const speichern=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const M=()=>S[S.l], heute=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const IV=[0,1,3,7,16,35,70];
+const karteDazu=(t,de)=>{if(!Object.hasOwn(M().karten,t)){M().karten[t]={de,b:0,d:heute()};return 1}return 0};
+const faellig=()=>Object.entries(M().karten).filter(([,k])=>k.d<=heute());
+
+/* Eigene Sätze: Name einsetzen, Form allergico/allergica wählen */
+const mein=p=>{let {t,de}=p;
+  if(S.name&&/(chiamo|sono|llamo|soy) \.\.\./.test(t)){t=t.replace('...',S.name+(/\.\.\. [A-Z¡]/.test(t)?'.':''));de=de.replace('...',S.name+(/\.\.\. [A-Z]/.test(de)?'.':''))}
+  if(S.g==='f')t=t.replace('allergico','allergica').replace('alérgico','alérgica');
+  if(S.g)de=de.replace(/ \(Frau:.*?\)/,'');
+  return {...p,t,de}};
+
+/* ---------- Sprechen (Vorlesen) ---------- */
+let sprichNr=0;
+const stimme=tag=>{const v=speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(tag.slice(0,2)));
+  return v.find(x=>x.lang.replace('_','-')===tag&&/google|natural|premium|enhanced/i.test(x.name))||v.find(x=>x.lang.replace('_','-')===tag)||v[0]};
+const kannSprechen=()=>'speechSynthesis' in window;
+function still(){sprichNr++;if(kannSprechen())speechSynthesis.cancel()}
+function sag(text,{langsam=false,sprache=S.l}={}){
+  return new Promise(ok=>{
+    if(!kannSprechen())return ok(false);
+    still();const nr=sprichNr,tag=L[sprache].tag,u=new SpeechSynthesisUtterance(text.replace(/\s*\.\.\.\s*/g,', ').replace(/[«»]/g,''));
+    u.lang=tag;const v=stimme(tag);if(v)u.voice=v;u.rate=langsam?.55:S.tempo;
+    let fertig=false;const ende=()=>{if(!fertig){fertig=true;clearTimeout(w);ok(nr===sprichNr)}};
+    const w=setTimeout(ende,3500+text.length*(langsam?190:120)); // Android meldet das Ende nicht immer
+    u.onend=u.onerror=ende;sag.u=u; // Referenz halten, sonst räumt Chrome sie weg
+    setTimeout(()=>{if(nr===sprichNr)speechSynthesis.speak(u);else ende()},40);
+  })}
+if(kannSprechen())speechSynthesis.getVoices();
+
+/* ---------- Zuhören (Spracherkennung) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null;
+const FEHLER={'not-allowed':'Mikrofon nicht erlaubt. Tippe in Chrome auf das Symbol neben der Adresse und erlaube das Mikrofon.','service-not-allowed':'Spracherkennung ist hier gesperrt. Öffne die App in Chrome.','network':'Für die Spracherkennung braucht es Internet. Tippen geht auch offline.','audio-capture':'Kein Mikrofon gefunden.','language-not-supported':'Diese Sprache wird von der Spracherkennung hier nicht unterstützt.','no-speech':'Nichts gehört. Tippe aufs Mikrofon und sprich gleich los.'};
+function hoerAuf(){if(rec){const r=rec;rec=null;r.onresult=r.onerror=r.onend=null;try{r.abort()}catch(e){}}}
+function hoer(teil){
+  return new Promise(ok=>{
+    if(!SR)return ok({fehler:'Dieser Browser hat keine Spracherkennung. Öffne die App in Chrome oder tippe die Antwort.'});
+    still();hoerAuf();
+    const r=rec=new SR();let alts=[],letzt='',f='';
+    r.lang=L[S.l].tag;r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
+    const w=setTimeout(()=>{try{r.stop()}catch(e){}},12000);
+    const schluss=()=>{clearTimeout(w);clearTimeout(w2);if(rec===r)rec=null;
+      const a=alts.length?alts:letzt?[letzt]:[];ok(a.length?{alts:a}:{fehler:f==='aborted'?'':FEHLER[f]||FEHLER['no-speech']})};
+    const w2=setTimeout(()=>{r.onend=null;try{r.abort()}catch(e){}schluss()},16000);
+    r.onresult=e=>{const x=e.results[e.results.length-1];letzt=x[0].transcript.trim();teil&&teil(letzt);
+      if(x.isFinal)alts=[...x].map(a=>a.transcript.trim()).filter(Boolean)};
+    r.onerror=e=>{f=e.error};r.onend=schluss;
+    try{r.start()}catch(e){f='no-speech';schluss()}
+  })}
+
+/* ---------- Vergleichen ---------- */
+const ZA={it:'zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove venti'.split(' '),
+ es:'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte'.split(' ')};
+const FUELL={it:new Set('per favore grazie un una uno il lo la i gli le l di a al e buongiorno buonasera scusi ciao'.split(' ')),es:new Set('por favor gracias un una el la los las de a al y buenos dias buenas tardes noches hola perdone'.split(' '))};
+const norm=(s,l=S.l)=>s.toLowerCase().replace(/\d+/g,n=>ZA[l][n]||n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
+function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let v=[i];for(let j=1;j<=b.length;j++)v[j]=Math.min(p[j]+1,v[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=v}return p[b.length]}
+const gleich=(a,b)=>a===b||(Math.min(a.length,b.length)>=5&&lev(a,b)<=(Math.min(a.length,b.length)>=8?2:1));
+/* Anteil der Wörter des Mustersatzes, die gehört wurden */
+function treffer(muster,gehoert,l=S.l,nurInhalt=true){
+  const g=norm(gehoert,l);let m=norm(muster,l);
+  if(nurInhalt){const i=m.filter(w=>!FUELL[l].has(w));if(i.length)m=i}
+  return m.length?m.filter(w=>g.some(x=>gleich(w,x))).length/m.length:0}
+/* Gemeinsame Wortpaare: trennt «troppo grande … più piccola» von «troppo piccolo … più grande» */
+const wortpaare=(a,b)=>{const f=x=>x.slice(1).map((w,i)=>x[i]+' '+w),q=f(b);return f(a).filter(x=>q.includes(x)).length};
+function waehle(opts,alts,l=S.l){
+  let best=null;
+  alts.forEach((a,ai)=>{const g=norm(a,l);opts.forEach((o,i)=>{
+    const kw=o.kw.some(k=>norm(k,l).every(w=>g.some(x=>gleich(w,x)))),r=treffer(o.t,a,l),r2=treffer(o.t,a,l,false);
+    if(kw||r>=.6){const p=r+(kw?1:0)+r2*.1+wortpaare(norm(o.t,l),g)*.1-ai*.05;if(!best||p>best.p)best={p,i,a}}})});
+  return best}
+const BITTE=/\b(ripetere|ripeta|ripeti|lentamente|repetir|repita|repite|despacio|capito|entendido|entiendo)\b/;
+const willWiederholen=(opts,alts)=>{const t=norm(alts[0]).join(' ').match(BITTE);return !!t&&!opts.some(o=>norm(o.t).includes(t[0]))};
+const markiert=(muster,gehoert)=>{const g=norm(gehoert);return muster.split(/(\s+)/).map(w=>{const n=norm(w);
+  return !n.length||n.every(x=>g.some(y=>gleich(x,y)))?esc(w):`<span class="fehlt">${esc(w)}</span>`}).join('')};
+
+/* ---------- Symbole ---------- */
+const I=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const IC={ton:I('<path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'),mik:I('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
+ tast:I('<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>'),hilfe:I('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"/>'),
+ zur:I('<path d="M15 5l-7 7 7 7"/>'),vor:I('<path d="M9 5l7 7-7 7"/>'),rad:I('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
+ haus:I('<path d="M4 21V9l8-6 8 6v12zM10 21v-6h4v6"/>'),buch:I('<path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/>'),kart:I('<rect x="3" y="7" width="14" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v10"/>'),
+ abc:I('<path d="M3 18l4-11 4 11M4.5 14h5M14 7h4a2.5 2.5 0 0 1 0 5h-4zM14 12h4.500a3 3 0 0 1 0 6H14z"/>'),schnecke:I('<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>')};
+
+/* ---------- Häuser: jedes Fenster ist eine geschaffte Stufe ---------- */
+const ZEI={bar:'<path d="M-9-6h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM5-4h3a3 3 0 0 1 0 6H5"/>',ristorante:'<path d="M-6-9v6a3 3 0 0 0 6 0v-6M-3-9V9M7-9c-4 2-4 8-1 9V9"/>',mercato:'<path d="M0-4c-4-4-10-1-9 5 1 5 5 8 9 6 4 2 8-1 9-6 1-6-5-9-9-5zM0-4c0-3 1-5 4-6"/>',
+ negozio:'<path d="M-4-8l-7 4 2 5 3-1v9H6V0l3 1 2-5-7-4c-1 3-7 3-8 0z"/>',hotel:'<circle cx="-5" cy="0" r="4"/><path d="M-1 0H10v4M6 0v3"/>',stazione:'<rect x="-7" y="-9" width="14" height="14" rx="3"/><path d="M-7-1H7M-4 5l-3 4M4 5l3 4M-3 2h.1M3 2h.1"/>',
+ strada:'<path d="M0 9V-9M0-7h8l3 3-3 3H0M0 1h-7l-3 3 3 3h7"/>',incontro:'<path d="M-10-7H4v9h-8l-4 4V2h-2zM7-2h3v7H8v3L4 5h-4"/>',farmacia:'<path d="M-3-9h6v6h6v6H3v6h-6V3h-6v-6h6z"/>',smarrito:'<path d="M0-9l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10v-5z"/>'};
+const WAND={it:['#d9603b','#e9a13b','#c94f4f','#efc07a','#b8705a'],es:['#f4f1e6','#e88a3a','#3f7fc4','#f0c750','#e9e2cf']};
+function hausBild(o,i,st){
+  const w=WAND[S.l][(i*3+(i>4?1:0))%5],la=S.l==='it'?'#2e6b50':'#1d3c9c',ho=[34,18,44,26,38][i%5],f=[30,80,130];
+  const dach=S.l==='it'?`<path d="M4 ${ho+8}L16 ${ho-8}H144L156 ${ho+8}z" fill="#8e3b26"/>`:`<path d="M6 ${ho}h148v10H6z" fill="${i%2?'#1d3c9c':'#a3441c'}"/><path d="M14 ${ho}v-8h12v8M134 ${ho}v-8h12v8" fill="${w}"/>`;
+  const streif=[...Array(8)].map((_,k)=>`<path d="M${20+k*15} 118h15v14a7.500 7.500 0 0 1-15 0z" fill="${k%2?'#fff':la}"/>`).join('');
+  return `<svg viewBox="0 0 160 186" aria-hidden="true"><path d="M8 ${ho}h144V186H8z" fill="${w}"/>${dach}
+  ${f.map((x,k)=>`<g transform="translate(${x-1} 66)"><path d="M-11 34V0a11 11 0 0 1 22 0v34z" fill="${st[k]?'#ffe070':'#33465c'}" stroke="#fff" stroke-width="2.500"/><path d="M0-10v44M-11 12h22" stroke="${st[k]?'#c9912a':'#8194aa'}" stroke-width="1.500"/><path d="M-19 0h6v34h-6zM13 0h6v34h-6z" fill="${la}"/></g>`).join('')}
+  <path d="M20 118h120v68H20z" fill="#2b2430"/><path d="M26 142h50v34H26z" fill="#ffe9b8"/><path d="M92 142h36v44H92z" fill="${la}"/><circle cx="98" cy="165" r="2" fill="#ffd34d"/>${streif}
+  <g transform="translate(51 159)" fill="none" stroke="#2b2430" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round">${ZEI[o.id]}</g></svg>`}
+const SIL={it:'<circle cx="300" cy="34" r="20" fill="#fff6dc" opacity=".85"/><path d="M0 96V70h40V58h34v12h26V30l10-14 10 14v40h50V56a26 26 0 0 1 52 0v14h40v-8h50v10h58v24z" fill="#a9452c"/><path d="M20 96c-7-20-5-44 0-58 5 14 7 38 0 58zM246 96c-7-20-5-40 0-54 5 14 7 34 0 54zM334 96c-7-16-5-32 0-44 5 12 7 28 0 44z" fill="#1f5b45"/><path d="M106 34h8v12h-8z" fill="#ffd9c4"/>',
+ es:'<circle cx="296" cy="32" r="20" fill="#fff" opacity=".85"/><path d="M0 96V62h70V44h40v18h40V22l12-12 12 12v40h76V50h50v12h60v34z" fill="#1d3c9c"/><path d="M8 96V80a8 8 0 0 1 16 0v16zM34 96V80a8 8 0 0 1 16 0v16zM186 96V80a8 8 0 0 1 16 0v16zM212 96V80a8 8 0 0 1 16 0v16zM156 40v-8a6 6 0 0 1 12 0v8z" fill="#ffe48f"/><path d="M320 96V60h5v36z" fill="#6b3b1d"/><circle cx="322" cy="52" r="20" fill="#2f7d47"/><g fill="#ff8a1f"><circle cx="314" cy="46" r="3.500"/><circle cx="328" cy="56" r="3.500"/><circle cx="326" cy="42" r="3.500"/><circle cx="314" cy="60" r="3.500"/></g>'};
+
+/* ---------- Ansichten ---------- */
+const geh=h=>{location.hash=h};
+const stufen=id=>M().ort[id]||(M().ort[id]=[0,0,0]);
+const SN=['Vorbereiten','Gespräch mit Hilfe','Gespräch ohne Hilfe'],SK=['ueben','hilfe','frei'];
+const nav=a=>`<nav aria-label="Hauptmenü">${[['orte','Orte',IC.haus],['lesen','Lesen',IC.buch],['woerter','Wörter',IC.kart],['basis','Grundlagen',IC.abc]].map(([h,n,i])=>`<a href="#${h}"${h===a?' aria-current="page"':''}>${i}${n}</a>`).join('')}</nav>`;
+const oben=(t,u,z)=>`<header class="oben"><button class="rund" data-geh="${z}" aria-label="Zurück">${IC.zur}</button><div><b>${esc(t)}</b><small>${esc(u)}</small></div></header>`;
+const zeige=(h,voll)=>{app.className=voll?'voll':'';app.innerHTML=h;scrollTo(0,0)};
+const tonKnopf=(t,l)=>`<button class="rund" data-ton="${esc(t)}"${l?` data-sp="${l}"`:''} aria-label="Anhören: ${esc(t)}">${IC.ton}</button>`;
+
+function naechstes(){
+  const f=faellig().length;if(f>=8)return {t:'Wörter wiederholen',u:f+' Karten sind heute fällig',h:'wdh'};
+  for(const o of D[S.l].orte){const k=stufen(o.id).indexOf(0);if(k>=0)return {t:o.n+': '+SN[k],u:o.de,h:`ort-${o.id}-${SK[k]}`}}
+  return f?{t:'Wörter wiederholen',u:f+' Karten sind heute fällig',h:'wdh'}:{t:'Alle Lichter brennen',u:'Wiederhole ein Gespräch ohne Hilfe',h:'ort-ristorante-frei'}}
+function vOrte(){
+  const n=naechstes();
+  zeige(`<div class="kopf"><div class="reihe"><h1>${L[S.l].platz}</h1><button class="rund" data-geh="einst" aria-label="Einstellungen">${IC.rad}</button></div>
+  <div class="wahl" role="group" aria-label="Sprache">${['it','es'].map(l=>`<button data-l2="${l}" aria-pressed="${l===S.l}">${L[l].n}</button>`).join('')}</div>
+  <svg class="sil" viewBox="0 0 360 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SIL[S.l]}</svg></div>
+  <button class="weiter" data-geh="${n.h}"><span><small>Als Nächstes</small><b>${esc(n.t)}</b><small>${esc(n.u)}</small></span><span style="flex:none" class="knopfpfeil">${'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500"><path d="M9 5l7 7-7 7"/></svg>'}</span></button>
+  <div class="platz">${D[S.l].orte.map((o,i)=>{const st=stufen(o.id),a=st.filter(Boolean).length;return `<button class="haus" data-geh="ort-${o.id}" aria-label="${esc(o.n)}, ${esc(o.de)}, ${a} von 3 Stufen geschafft">${hausBild(o,i,st)}<span><b>${esc(o.n)}</b><small>${esc(o.de)}</small></span></button>`}).join('')}</div>
+  <p class="p kl">Jedes Haus hat drei Fenster. Mit jeder geschafften Stufe geht ein Licht an.</p>`+nav('orte'))}
+
+function vOrt(o){
+  const st=stufen(o.id),T=['Die wichtigsten Sätze hören und nachsprechen','Du siehst mögliche Antworten und sprichst eine davon','Du hörst nur zu und antwortest frei'];
+  zeige(oben(o.n,o.de,'orte')+`<div class="p"><p>${esc(o.ziel)}.</p>
+  ${SN.map((n,i)=>`<button class="stufe" data-geh="ort-${o.id}-${SK[i]}"><i class="${st[i]?'an':''}"></i><span style="flex:1"><b>${n}</b><small>${T[i]}</small></span>${st[i]?'<span class="hk">geschafft</span>':''}</button>`).join('')}
+  <h3 class="ab">Wichtige Sätze</h3>${o.phr.map(mein).map(p=>`<div class="zeile"><span><b>${esc(p.t)}</b><small>${esc(p.de)}</small></span>${tonKnopf(p.t)}</div>`).join('')}
+  <h3 class="ab">Gut zu wissen</h3>${o.tipps.map(t=>`<p style="margin-top:10px">${esc(t)}</p>`).join('')}</div>`+nav('orte'))}
+
+/* Aufnahme mit Knopf und Meldezeile; liefert Varianten oder null */
+async function aufnehmen(kn,mel){
+  if(rec){try{rec.stop()}catch(e){}return null}
+  kn.classList.add('an');mel.textContent='Ich höre zu …';
+  const r=await hoer(t=>{mel.textContent=t});
+  if(!kn.isConnected)return null;
+  kn.classList.remove('an');mel.textContent=r.fehler||'';return r.alts||null}
+
+function vUeben(o){
+  const ph=o.phr.map(mein);let i=0;
+  const male=()=>{const p=ph[i];
+    zeige(oben(o.n,'Vorbereiten','ort-'+o.id)+`<div class="balken"><i style="width:${i/ph.length*100}%"></i></div>
+    <div class="p stapel mitte" style="gap:18px;padding-top:34px"><p class="satz" id="satz">${esc(p.t)}</p><p>${esc(p.de)}</p>
+    <div class="reihe" style="justify-content:center">${tonKnopf(p.t)}<button class="rund" id="lang" aria-label="Langsam anhören">${IC.schnecke}</button></div>
+    <button class="mik" id="mik" aria-label="Nachsprechen">${IC.mik}</button><p class="mel" id="mel" aria-live="polite">Hör zu und sprich nach</p>
+    <button class="knopf" id="w">${i<ph.length-1?'Nächster Satz':'Fertig'}</button></div>`,1);
+    sag(p.t);$('#lang').onclick=()=>sag(p.t,{langsam:true});
+    $('#mik').onclick=async e=>{const a=await aufnehmen(e.currentTarget,$('#mel'));if(!a)return;
+      const b=a.reduce((x,y)=>treffer(p.t,y,S.l,false)>treffer(p.t,x,S.l,false)?y:x),q=treffer(p.t,b,S.l,false);
+      $('#satz').innerHTML=markiert(p.t,b);$('#mel').innerHTML=q>=.99?'<b class="ok">Alles verstanden!</b>':q>=.6?'Gut verstanden. Die unterstrichenen Wörter kamen nicht klar an.':`Gehört: «${esc(b)}». Hör nochmals langsam zu.`};
+    $('#w').onclick=()=>{if(++i<ph.length)return male();
+      const n=o.phr.reduce((s,p)=>s+karteDazu(p.t,p.de),0);stufen(o.id)[0]=1;speichern();
+      zeige(oben(o.n,'Vorbereiten','ort-'+o.id)+`<div class="p stapel"><h2>Das erste Licht brennt</h2><p>${n?n+' Sätze liegen jetzt bei deinen Wörtern und kommen zur Wiederholung.':'Die Sätze sind schon bei deinen Wörtern.'}</p>
+      <button class="knopf" data-geh="ort-${o.id}-hilfe">Zum Gespräch</button><button class="knopf z" data-geh="orte">Zurück zum Platz</button></div>`,1)}};
+  male()}
+
+function vGespraech(o,frei){
+  const Z=o.zuege.map(z=>({...z,opts:z.opts.map(mein)})),log=[];let i=0,fehl=0,hilfe=!frei,tippen=!SR,ende=false;
+  zeige(`<div class="dlg">${oben(o.n,frei?'Gespräch ohne Hilfe':'Gespräch mit Hilfe','ort-'+o.id)}<div class="verlauf" id="vl" aria-live="polite"></div><div class="unten" id="un"></div></div>`,1);
+  const vl=$('#vl'),un=$('#un');
+  const blase=(p,ich)=>{const d=document.createElement('div');d.className='bl'+(ich?' ich':'');vl.append(d);
+    if(ich)d.innerHTML=esc(p.t);
+    else{let zu=frei&&kannSprechen(),de=false;
+      const m=()=>{d.innerHTML=(zu?'<span class="zu">Hör zu, was die Person sagt.</span>':esc(p.t))+(de?`<small>${esc(p.de)}</small>`:'')+`<div class="werk"><button data-x="t">Anhören</button><button data-x="s">Langsam</button>${zu?'<button data-x="z">Text</button>':`<button data-x="d">${de?'Ohne Deutsch':'Deutsch'}</button>`}</div>`};
+      m();d.onclick=e=>{const x=e.target.dataset.x;if(!x)return;if(x==='t')sag(p.t);if(x==='s')sag(p.t,{langsam:true});if(x==='z'){zu=false;m()}if(x==='d'){de=!de;m()}vl.scrollTop=1e6}}
+    vl.scrollTop=1e6};
+  const npc=p=>{blase(p);sag(p.t)};
+  const verb=(a,b)=>b?{t:a.t+' '+b.t,de:a.de+' '+b.de}:a;
+  const antwort=(k,wie,geh2)=>{
+    const op=Z[i].opts[k];log.push({op,wie,geh:geh2});blase({t:wie==='wahl'?op.t:geh2},1);
+    i++;fehl=0;hilfe=!frei;const z=Z[i];ende=!z||!z.opts.length;npc(verb(op.re,z&&z.npc));male()};
+  const pruefe=(alts,wie)=>{
+    if(willWiederholen(Z[i].opts,alts)){blase({t:alts[0]},1);blase(Z[i].npc);sag(Z[i].npc.t,{langsam:true});return}
+    const b=waehle(Z[i].opts,alts);
+    if(b)return antwort(b.i,wie,b.a);
+    fehl++;blase({t:alts[0]},1);npc(L[S.l].nix);if(fehl>1)hilfe=true;male()};
+  function male(){
+    if(ende){un.innerHTML='<button class="knopf" id="aus">Gespräch ansehen</button>';$('#aus').onclick=()=>auswertung(o,frei,log);return}
+    const z=Z[i];
+    un.innerHTML=`<p class="auf">${esc(z.task)}</p>${hilfe?z.opts.map((x,k)=>`<div class="opt"><button data-k="${k}"><span class="f">${esc(x.t)}</span><small>${esc(x.de)}</small></button>${tonKnopf(x.t)}</div>`).join(''):''}
+    ${tippen?`<form class="tipp"><input id="ein" aria-label="Antwort tippen" autocomplete="off" autocapitalize="off" lang="${S.l}" placeholder="${S.l==='it'?'Scrivi qui':'Escribe aquí'}"><button class="knopf">Senden</button></form>`:''}
+    <div class="steu"><button id="ta">${`<span class="rund">${IC.tast}</span>`}Tippen</button><button class="mik" id="mik" aria-label="Sprechen">${IC.mik}</button><button id="hi">${`<span class="rund">${IC.hilfe}</span>`}${hilfe?'Wie bitte?':'Hilfe'}</button></div><p class="mel" id="mel" aria-live="polite">${fehl>1?'Sprich eine der Antworten oder tippe sie an, dann geht es weiter.':hilfe&&!log.length?'Aufs Mikrofon tippen und eine Antwort sagen':''}</p>`;
+    un.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{hoerAuf();antwort(+b.dataset.k,'wahl')});
+    const f=$('form',un);if(f)f.onsubmit=e=>{e.preventDefault();const v=$('#ein').value.trim();if(v)pruefe([v],'text')};
+    $('#ta').onclick=()=>{tippen=!tippen;hoerAuf();male();if(tippen)$('#ein').focus()};
+    $('#hi').onclick=()=>{hoerAuf();if(!hilfe){hilfe=true;return male()}blase({t:L[S.l].bitte},1);blase(z.npc);sag(z.npc.t,{langsam:true})};
+    $('#mik').onclick=async e=>{const a=await aufnehmen(e.currentTarget,$('#mel'));if(a)pruefe(a,'stimme')};
+    vl.scrollTop=1e6}
+  npc(Z[0].npc);male()}
+
+function auswertung(o,frei,log){
+  still();stufen(o.id)[frei?2:1]=1;let neu=0,gesagt=0;
+  const teile=log.map(x=>{const g=x.wie==='wahl'?null:x.geh,q=g?treffer(x.op.t,g,S.l,false):0;if(g)gesagt++;
+    const gut=g&&q>=.85;if(!gut)neu+=karteDazu(x.op.t.replace(S.name||'\0','...'),x.op.de.replace(S.name||'\0','...'));
+    return `<div class="zeile"><span>${gut?`<b>${esc(x.op.t)}</b><small class="ok">${x.wie==='text'?'Richtig getippt':'Klar verstanden'}</small>`:g?`<small>Du: «${esc(g)}»</small><b>${markiert(x.op.t,g)}</b><small>Du wurdest verstanden. So klingt der ganze Satz.</small>`:`<b>${esc(x.op.t)}</b><small>Angetippt. Sprich ihn beim nächsten Mal laut.</small>`}<small>${esc(x.op.de)}</small></span>${tonKnopf(x.op.t)}</div>`}).join('');
+  speichern();
+  zeige(oben(o.n,'Rückblick','ort-'+o.id)+`<div class="p"><h2>${frei?'Ohne Hilfe geschafft':'Gespräch geschafft'}</h2><p style="margin-top:8px">${gesagt} von ${log.length} Antworten hast du selbst formuliert.${neu?` ${neu} ${neu>1?'Sätze liegen':'Satz liegt'} jetzt bei deinen Wörtern.`:''}</p>
+  ${teile}<h3 class="ab">Gut zu wissen</h3>${o.tipps.map(t=>`<p style="margin-top:8px">${esc(t)}</p>`).join('')}
+  <p class="kl" style="margin:18px 0">Die Spracherkennung prüft, welche Wörter ankommen. Feinheiten der Aussprache und Grammatikfehler erkennt sie nicht.</p>
+  <div class="stapel">${frei?'':`<button class="knopf" data-geh="ort-${o.id}-frei">Ohne Hilfe versuchen</button>`}<button class="knopf z" data-geh="orte">Zurück zum Platz</button></div></div>`,1)}
+
+/* Lesen */
+function vLesen(){
+  const gr=(a,t,u)=>`<h3 class="ab">${t}</h3><p class="kl">${u}</p>`+D[S.l].texte.filter(x=>x.art===a).map(x=>`<a class="zeile" href="#text-${x.id}"><span><b>${esc(x.n)}</b><small>${esc(x.de)}</small></span>${M().text[x.id]?'<span class="hk">gelesen</span>':IC.vor.replace('<svg','<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"')}</a>`).join('');
+  zeige(`<div class="p"><h2>Lesen</h2>${gr('g',S.l==='it'?'Lena in Bologna':'Tom in Valencia','Eine Geschichte in fünf Teilen')}${gr('l','Land und Leute','Reisen, Städte und Essen')}</div>`+nav('lesen'))}
+function vText(t){
+  let de=false,laeuft=0;const gl=D[S.l].gl;
+  const worte=s=>s.split(/([\p{L}]+['’]?)/u).map(w=>/\p{L}/u.test(w)?`<span data-w="${esc(w)}">${esc(w)}</span>`:esc(w)).join('');
+  zeige(oben(t.n,t.de,'lesen')+`<div class="p"><div class="reihe" style="margin-bottom:16px"><button class="knopf" id="vor">${IC.ton}<span>Vorlesen</span></button><button class="knopf z" id="deu">Deutsch zeigen</button></div>
+  <div class="lese" id="le"></div><p class="kl" style="margin-top:14px">Tippe auf ein Wort für die Übersetzung.</p>
+  <h3 class="ab">Verstanden?</h3><div id="fr"></div></div>`,1);
+  const le=$('#le');
+  const mt=()=>{le.innerHTML=t.s.map((s,i)=>`<span class="s" data-i="${i}">${worte(s.t)} </span>${de?`<em>${esc(s.de)}</em>`:''}`).join('')};mt();
+  const stopp=()=>{laeuft++;still();le.querySelectorAll('.jetzt').forEach(x=>x.classList.remove('jetzt'));$('#vor span').textContent='Vorlesen';$('#vor').dataset.an=''};
+  $('#deu').onclick=e=>{stopp();zu();de=!de;mt();e.currentTarget.textContent=de?'Deutsch ausblenden':'Deutsch zeigen'};
+  $('#vor').onclick=async e=>{if(e.currentTarget.dataset.an)return stopp();zu();const nr=++laeuft;e.currentTarget.dataset.an=1;$('#vor span').textContent='Stopp';
+    for(let i=0;i<t.s.length;i++){if(!le.isConnected||nr!==laeuft)return;le.querySelectorAll('.s').forEach((x,k)=>x.classList.toggle('jetzt',k===i));le.querySelectorAll('.s')[i].scrollIntoView({block:'nearest'});await sag(t.s[i].t);if(nr!==laeuft)return}
+    if(le.isConnected)stopp()};
+  function zu(){const b=$('.blatt');if(b)b.remove();le.querySelectorAll('.aktiv').forEach(x=>x.classList.remove('aktiv'))}
+  le.onclick=e=>{const w=e.target.closest('[data-w]');if(!w)return;stopp();zu();w.classList.add('aktiv');
+    const wort=w.dataset.w,s=t.s[w.closest('.s').dataset.i],g=gl[wort.toLowerCase().replace('’',"'")]||'',da=Object.hasOwn(M().karten,wort.toLowerCase());
+    const b=document.createElement('div');b.className='blatt stapel';
+    b.innerHTML=`<div class="reihe"><div style="flex:1"><b class="satz">${esc(wort)}</b><p style="font-size:18px">${esc(g)}</p></div>${tonKnopf(wort)}<button class="rund" id="zu" aria-label="Schliessen">${I('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
+    <div class="reihe" style="border-top:1px solid var(--li);padding-top:10px"><p style="flex:1"><span class="f" id="ss">${esc(s.t)}</span><br><span class="kl">${esc(s.de)}</span></p>${tonKnopf(s.t)}<button class="rund" id="mik" aria-label="Satz nachsprechen">${IC.mik}</button></div><p class="mel" id="mel" aria-live="polite"></p>
+    <button class="knopf" id="dazu" ${da?'disabled':''}>${da?'Bei deinen Wörtern':'Zu meinen Wörtern'}</button>`;
+    app.append(b);sag(wort);$('#zu').onclick=zu;
+    $('#dazu').onclick=x=>{karteDazu(wort.toLowerCase(),g);speichern();x.currentTarget.disabled=true;x.currentTarget.textContent='Bei deinen Wörtern'};
+    $('#mik',b).onclick=async x=>{const a=await aufnehmen(x.currentTarget,$('#mel',b));if(a){const c=a.reduce((p,q)=>treffer(s.t,q,S.l,false)>treffer(s.t,p,S.l,false)?q:p);$('#ss',b).innerHTML=markiert(s.t,c);$('#mel',b).textContent=treffer(s.t,c,S.l,false)>=.99?'Alles verstanden!':'Unterstrichen: kam nicht klar an.'}}};
+  const ok=new Set(),fr=$('#fr');
+  t.q.forEach((q,i)=>{const d=document.createElement('div');d.className='wahl2';d.style.marginTop='16px';const a=q.a.map((x,k)=>({x,k})).sort(()=>Math.random()-.5);
+    d.innerHTML=`<b>${esc(q.f)}</b>`+a.map(y=>`<button data-k="${y.k}">${esc(y.x)}</button>`).join('');fr.append(d);
+    d.onclick=e=>{const k=e.target.dataset.k;if(k===undefined||ok.has(i))return;if(k!=='0'){e.target.classList.add('x');return}
+      e.target.classList.add('r');ok.add(i);if(ok.size===t.q.length){M().text[t.id]=1;speichern();const T=D[S.l].texte,n=T[T.indexOf(t)+1];
+        fr.insertAdjacentHTML('beforeend',`<div class="stapel ab"><p class="ok"><b>Text verstanden!</b></p>${n?`<button class="knopf" data-geh="text-${n.id}">Weiter: ${esc(n.n)}</button>`:''}<button class="knopf z" data-geh="lesen">Alle Texte</button></div>`)}}})}
+
+/* Wörter */
+function vWoerter(){
+  const k=Object.entries(M().karten),f=faellig().length;
+  zeige(`<div class="p"><h2>Deine Wörter</h2><p style="margin:8px 0 16px">${k.length?`${k.length} Karten in ${L[S.l].de}. ${f?f+' sind heute fällig.':'Heute ist nichts mehr fällig.'}`:'Noch leer. Sätze aus «Vorbereiten» und Wörter, die du beim Lesen antippst und speicherst, kommen hierher.'}</p>
+  ${k.length?`<button class="knopf" data-geh="wdh" ${f?'':'disabled'}>Wiederholen</button><div style="margin-top:14px">${k.map(([t,x])=>`<div class="zeile"><span><b>${esc(t)}</b><small>${esc(x.de)}</small></span>${tonKnopf(mein({t,de:''}).t)}<button class="rund" data-weg="${esc(t)}" aria-label="Entfernen: ${esc(t)}">${I('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>`).join('')}</div>`:`<button class="knopf" data-geh="ort-bar-ueben">Mit dem Café beginnen</button>`}</div>`+nav('woerter'));
+  app.querySelectorAll('[data-weg]').forEach(b=>b.onclick=()=>{if(b.dataset.s){delete M().karten[b.dataset.weg];speichern();const z=b.closest('.zeile');z.remove()}else{b.dataset.s=1;b.style.background='var(--akz)';b.style.color='#fff';b.setAttribute('aria-label','Wirklich entfernen')}})}
+function vWdh(){
+  const q=faellig().sort((a,b)=>a[1].d-b[1].d).slice(0,12).map(x=>x[0]),n=q.length;let fertig=0;
+  const male=()=>{
+    if(!q.length)return zeige(oben('Wiederholen','Fertig','woerter')+`<div class="p stapel"><h2>${n?'Für jetzt fertig':'Heute ist nichts fällig'}</h2><p>${n?`${n} Karten wiederholt. Was du konntest, kommt in grösseren Abständen wieder.`:'Neue Karten entstehen beim Üben und Lesen.'}</p>${faellig().length?'<button class="knopf" id="mehr">Weitere Karten</button>':''}<button class="knopf z" data-geh="orte">Zurück zum Platz</button></div>`,1),$('#mehr')&&($('#mehr').onclick=vWdh);
+    const t=q[0],k=M().karten[t],p=mein({t,de:k.de});
+    zeige(oben('Wiederholen',`Noch ${q.length}`,'woerter')+`<div class="balken"><i style="width:${fertig/n*100}%"></i></div><div class="p stapel" style="gap:16px"><div class="karte"><p style="font-size:21px;font-weight:600">${esc(p.de)}</p><p class="satz" id="lo" hidden></p></div>
+    <button class="mik" id="mik" aria-label="Auf ${L[S.l].de} sagen">${IC.mik}</button><p class="mel" id="mel" aria-live="polite">Sag es auf ${L[S.l].de}</p><div id="kn"><button class="knopf z" id="auf">Lösung zeigen</button></div></div>`,1);
+    const auf=(h)=>{const lo=$('#lo');lo.hidden=false;lo.innerHTML=h||esc(p.t);sag(p.t);
+      $('#kn').innerHTML='<div class="reihe"><button class="knopf z" id="no">Nochmals</button><button class="knopf" id="ja">Gewusst</button></div>';
+      $('#no').onclick=()=>{k.b=0;k.d=heute();q.push(q.shift());speichern();male()};
+      $('#ja').onclick=()=>{k.b=Math.min(k.b+1,IV.length-1);k.d=heute()+IV[k.b];q.shift();fertig++;speichern();male()}};
+    $('#auf').onclick=()=>auf();
+    $('#mik').onclick=async e=>{const a=await aufnehmen(e.currentTarget,$('#mel'));if(!a)return;const b=a.reduce((x,y)=>treffer(p.t,y,S.l,false)>treffer(p.t,x,S.l,false)?y:x),r=treffer(p.t,b,S.l,false);
+      auf(markiert(p.t,b));$('#mel').innerHTML=r>=.85?'<b class="ok">Richtig!</b>':`Gehört: «${esc(b)}»`}};
+  male()}
+
+/* Grundlagen */
+function vBasis(){
+  const b=D[S.l].bs;
+  zeige(`<div class="p"><h2>Grundlagen</h2><h3 class="ab">Rettungssätze</h3><p class="kl">Diese Sätze helfen in jedem Gespräch weiter.</p>${b['Rettungssätze'].map(paar).map(p=>`<div class="zeile"><span><b>${esc(p.t)}</b><small>${esc(p.de)}</small></span>${tonKnopf(p.t)}</div>`).join('')}
+  <h3 class="ab">Aussprache</h3>${b.Aussprache.map(x=>x.split(' | ')).map(([s,r,w,d])=>`<div class="zeile"><span><b>${esc(s)}</b><small>${esc(r)}</small><small><span class="f" style="color:var(--ink);font-weight:600">${esc(w)}</span> (${esc(d)})</small></span>${tonKnopf(w)}</div>`).join('')}
+  <h3 class="ab" style="margin-bottom:10px">Zahlen</h3><div class="zahlen">${b.Zahlen.map(paar).map(p=>`<button data-ton="${esc(p.t)}"><b>${p.de}</b><span class="f">${esc(p.t)}</span></button>`).join('')}</div>
+  <h3 class="ab">Falsche Zwillinge</h3><p class="kl">Diese Wörter verwechselt man leicht, wenn man beide Sprachen lernt.</p><div class="zw kl"><span>Italienisch</span><span>Spanisch</span></div>
+  ${ZW.map(z=>`<div class="zw"><button data-ton="${z[0]}" data-sp="it"><b class="f">${z[0]}</b><br>${z[1]}</button><button data-ton="${z[2]}" data-sp="es"><b class="f">${z[2]}</b><br>${z[3]}</button></div>`).join('')}</div>`+nav('basis'))}
+
+/* Einstellungen */
+function vEinst(){
+  const vs=kannSprechen()?['it','es'].filter(l=>!stimme(L[l].tag)):['it','es'];
+  zeige(oben('Einstellungen','','orte')+`<div class="p">
+  <label for="na">Dein Vorname</label><input class="feld" id="na" value="${esc(S.name)}" autocomplete="off" maxlength="30"><p class="kl">Wird beim Vorstellen eingesetzt und bleibt auf diesem Gerät.</p>
+  <label for="ge">Ich spreche von mir als</label><select class="feld" id="ge"><option value="">beide Formen zeigen</option><option value="m">Mann (allergico, alérgico)</option><option value="f">Frau (allergica, alérgica)</option></select>
+  <label for="te">Sprechtempo</label><select class="feld" id="te"><option value="0.7">langsam</option><option value="0.9">gemütlich</option><option value="1">normal</option></select>
+  <h3 class="ab">Stimme und Mikrofon</h3>
+  <p style="margin:8px 0">${SR?'Spracherkennung ist in diesem Browser vorhanden.':'Dieser Browser hat keine Spracherkennung. Öffne die App in Chrome.'} ${vs.length?`Teste unten beide Stimmen. Hörst du nichts oder klingt es falsch (${vs.map(l=>L[l].de).join(', ')}), lade die Sprache in den Android-Einstellungen unter «Text-in-Sprache» herunter.`:'Stimmen für beide Sprachen sind da.'}</p>
+  <div class="reihe"><button class="knopf z" data-ton="Ciao! Come stai?" data-sp="it">Italienisch testen</button><button class="knopf z" data-ton="¡Hola! ¿Qué tal?" data-sp="es">Spanisch testen</button></div>
+  <p class="kl" style="margin-top:10px">Beim Sprechen schickt der Browser die Aufnahme meist an seinen Erkennungsdienst (bei Chrome: Google). Die App selbst speichert keine Aufnahmen.</p>
+  <h3 class="ab">Lernstand sichern</h3><p class="kl" style="margin:6px 0">Der Lernstand liegt nur auf diesem Gerät. Kopiere den Text, um ihn zu sichern oder auf ein anderes Gerät zu nehmen.</p>
+  <textarea class="feld" id="si" rows="4" aria-label="Lernstand"></textarea><div class="reihe" style="margin-top:8px"><button class="knopf z" id="ko">Kopieren</button><button class="knopf z" id="ei">Einlesen</button></div><p class="mel" id="mel" aria-live="polite"></p>
+  <p class="kl ab">Piazza <span id="appVersionLabel">${VERSION}</span></p></div>`,1);
+  $('#ge').value=S.g;$('#te').value=String(S.tempo);$('#si').value=JSON.stringify(S);
+  const neu=()=>{speichern();$('#si').value=JSON.stringify(S)};
+  $('#na').oninput=e=>{S.name=e.target.value.trim();neu()};$('#ge').onchange=e=>{S.g=e.target.value;neu()};$('#te').onchange=e=>{S.tempo=+e.target.value;neu();sag(S.l==='it'?'Buongiorno, come va?':'Buenos días, ¿qué tal?')};
+  $('#ko').onclick=async()=>{try{await navigator.clipboard.writeText($('#si').value);$('#mel').textContent='Kopiert.'}catch(e){$('#si').select();$('#mel').textContent='Text ist markiert, bitte selbst kopieren.'}};
+  $('#ei').onclick=()=>{let ok=false;try{ok=uebernimm(JSON.parse($('#si').value))}catch(e){}if(ok){speichern();vEinst()}$('#mel').textContent=ok?'Lernstand übernommen.':'Das ist kein gültiger Lernstand.'}}
+
+/* ---------- Navigation (Hash, damit die Zurück-Taste von Android funktioniert) ---------- */
+function route(){
+  still();hoerAuf();document.documentElement.dataset.l=S.l;$('meta[name=theme-color]').content=S.l==='it'?'#0b5d4b':'#1d3c9c';
+  const [a,b,c]=location.hash.slice(1).split('-'),o=D[S.l].orte.find(x=>x.id===b),t=D[S.l].texte.find(x=>x.id===b);
+  if(a==='ort'&&o)return c==='ueben'?vUeben(o):c==='hilfe'?vGespraech(o,false):c==='frei'?vGespraech(o,true):vOrt(o);
+  if(a==='text'&&t)return vText(t);
+  ({lesen:vLesen,woerter:vWoerter,wdh:vWdh,basis:vBasis,einst:vEinst}[a]||vOrte)()}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-geh]');if(g&&!g.disabled){if(location.hash==='#'+g.dataset.geh)route();else geh(g.dataset.geh);return}
+  const t=e.target.closest('[data-ton]');if(t){hoerAuf();sag(t.dataset.ton,{sprache:t.dataset.sp||S.l});return}
+  const l=e.target.closest('[data-l2]');if(l){S.l=l.dataset.l2;speichern();route()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){still();hoerAuf()}});
+if(kannSprechen())speechSynthesis.onvoiceschanged=()=>{if(location.hash==='#einst'&&document.activeElement===document.body)vEinst()};
+addEventListener('hashchange',route);route();
+window.PIAZZA={D,L,waehle,norm,treffer,mein,willWiederholen}; // für Tests
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
